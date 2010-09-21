@@ -1,0 +1,41 @@
+h2. MAD lib meeting:
+
+- Date:         Sep 20, 2010
+- Attendees:     Joe, Steven, Gavin, Aleks
+- Purpose:         Initial discussion on the high-level and technical aspects of the MAD lib project.
+
+h2. Project vision:
+
+Goal: The general goal is to create a public forum for collaborating on in-database analytics. For Greenplum, there is a subsidiary goal: to promote the concept of Greenplum as a platform for MAD analytics.
+
+Phase I:
+* initial set of in-database analytical functions/recipes 
+  (approximate counting, k-means clustering, logistic regression, linear regression, random sampling, maybe sparse vectors)
+* standards and structure defined: directory structure, tests and documentation, naming standards, etc.
+* simple package mgmt: install/uninstall/versioning capabilities
+* limited audience: some GP folks, some faculty and students, some business users
+    
+Phase II:
+* including community contributions 
+* increasing audience to more academic and business users
+* marketing activities to solicit feedback and new requirements
+* implementing more complex package management 
+* extending to other platforms
+* defining a MAD lib benchmark (performance and scalability)
+* ready for broader Greenplum marketing promotion of MAD lib
+
+h2. Action items - leading to a Technical Design Document:
+
+1. Defining package management (hacking PGXS to serve both PostgreSQL and GP platforms - for now).
+2. Defining directory structure, installation targets/schema.
+3. Defining coding standards ( C: Postgres style, SQL ?, other langs ? )
+4. Defining documentation: HTML and PDF targets.
+5. Defining testing approach.
+6. Defining the MAD lib ‘API’
+
+h2. Help from Gavin:
+
+* Dig up / record existing ideas on package management in Postgres 
+* Give an overview of coding style, documentation style, testing style, open source style that I’m going to recommend for the project 
+* Basic outline of what I think we should do on package management 
+* Overview of PGXS and proposal for directory layout
