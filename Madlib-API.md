@@ -6,6 +6,8 @@ Summary:
 2) External UDFs.
 3) Instructions only.
 
+NOTE: we should also add "view coercion" as a coding style, and iterative/recursive methods as a requirement.
+
 Details:
 
 ** 1. Internal UDFs/UDAs: **
