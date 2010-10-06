@@ -26,7 +26,7 @@ Phase II:
 
 h2. Action items - leading to a Technical Design Document:
 
-1. Defining package management -(hacking PGXS to serve both PostgreSQL and GP platforms for now)- based on an existing solution like pypi or RubyGems.
+1. Defining package management -(hacking PGXS to serve both PostgreSQL and GP platforms for now)- based on an existing solution like python distutils or RubyGems.
 2. Defining directory structure, installation targets/schema.
 3. Defining coding standards ( C: Postgres style, SQL ?, other langs ? )
 4. Defining documentation: HTML and PDF targets.
