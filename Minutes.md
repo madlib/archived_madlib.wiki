@@ -1,3 +1,18 @@
+## Mon 10/18/2010 (Gavin,Aleks,Steven)
+
+* talk to Caleb about the internal functions vs madlib code changes
+* methods for ver 1.0:
+  * approximate counting (in works - Joe)
+  * k-means (in works - Aleks)
+  * random sampling (in works - Aleks)
+  * linear regression - shared code GP/madlib (in queue)
+  * naive-bayes - shared code GP/madlib (in queue)
+  * sparse vector - shared code GP/madlib (in queue)
+  * logistic regression (in queue)
+* ongoing code review (critical!)
+* code review software (github plugin ?)
+* package manager ver1.0 specs (Gavin)
+
 ## Tues 10/5/2010
 
 * Joe to drive todo list
