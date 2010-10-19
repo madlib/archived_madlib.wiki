@@ -10,6 +10,8 @@
   * sparse vector - shared code GP/madlib (in queue)
   * logistic regression (in queue)
 * ongoing code review (critical!)
+  * all of the above methods should be reviewed by at least two of Aleks/Gavin/Caleb
+  * review for performance, code standards, code structure, file/directory structure, tests, documentation
 * code review software (github plugin ?)
 * package manager ver1.0 specs (Gavin)
 
