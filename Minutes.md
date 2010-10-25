@@ -1,3 +1,20 @@
+## Mon 10/25/2010 (Joe, Aleks, Kee-Siong, Florian, Eugene, Gavin)
+* Status
+  * Joe: CountMin mods for Frequent Values in the works, challenge is parallelization
+  * Florian to begin port/checkin of linear regression
+  * Kee-Siong to begin port/checkin of sparse vectors, linking to lapack
+  * Eugene to begin port/checkin of decision trees (and to send out a technical ref to the algorithm)
+  * Gavin to send out a preliminary package mgr design doc
+  * Aleks to begin port/checking of k-means
+  * General note: as a group we need to gain experience/design pointers on writing "vanilla SQL" with external drivers in lieu of PL/PGSQL.
+* Test harness to be postponed until more experience gathered
+* Code review/QA process:
+  * Gavin has 4 hours/week to do code reviews (once he returns)
+  * When Gavin in San Mateo (week of 11/22) he will drive import of MadLib into GP QA process
+* Questions remain on deploying PL/C to GP customers
+* Brief discussion of API, including the Oracle way of passing parameters via table insertion.  Some sense that we don't like that but it merits more discussion and experience
+* GitHub seems week on issue tracking, etc.  We need a solution to that before we release to public.
+
 ## Mon 10/18/2010 (Gavin,Aleks,Steven)
 
 * talk to Caleb about the internal functions vs madlib code changes
