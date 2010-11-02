@@ -1,9 +1,23 @@
 **Code ownership and development status:**
 
-* approximate counting (Joe : started)
-* k-means (Aleks : first version checked in, but still in the works)
-* random sampling (Aleks : not started)
-* linear regression (Florian : received GP code)
-* naive-bayes (Florian : received GP code)
-* sparse vector (Kee Siong : received GP code)
-* logistic regression (Joe : not started)
+* approximate counting
+  - development: Joe (on-going)
+  - 1st review: ...
+* k-means clustering
+  - development: Aleks (first version checked in, but still in the works)
+  - 1st review: ...
+* random sampling
+  - development: Aleks (not started)
+  - 1st review: ...
+* linear regression
+  - development: Florian
+  - 1st review: ...
+* naive-bayes 
+  - development: Florian (received GP code, not started)
+  - 1st review: ...
+* sparse vector
+  - development: Kee Siong (received GP code, started)
+  - 1st review: ...
+* logistic regression
+  - development: Joe (not started)
+  - 1st review: ...
