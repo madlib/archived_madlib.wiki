@@ -1,6 +1,6 @@
 ## Mon 11/8/2010 (Joe, Aleks, Kee-Siong, Florian, Eugene, Gavin)
 
-* Dev status: see [[Development Status]]
+* [[Development Status]] page
 * Joe to pursue pkg mgr experiments
 * Joe to ponder: python is for what?  loops, 2nd order. 
 * Gavin points out: output stuff and testing.
