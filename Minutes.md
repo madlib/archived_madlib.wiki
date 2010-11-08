@@ -1,4 +1,13 @@
+## Mon 11/8/2010 (Joe, Aleks, Kee-Siong, Florian, Eugene, Gavin)
+
+* Dev status: see [[Development Status]]
+* Joe to pursue pkg mgr experiments
+* Joe to ponder: python is for what?  loops, 2nd order. 
+* Gavin points out: output stuff and testing.
+* Aleks to coordinate setup of Fisheye/Crucible/Github environment for the team.
+
 ## Mon 10/25/2010 (Joe, Aleks, Kee-Siong, Florian, Eugene, Gavin)
+
 * Status
   * Joe: CountMin mods for Frequent Values in the works, challenge is parallelization
   * Florian to begin port/checkin of linear regression
