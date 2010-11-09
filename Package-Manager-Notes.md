@@ -17,4 +17,8 @@
 
 ** Followup, end of 11/9 **
 
-It's trivial to set up an RPM or whatnot.  The issue is to write an *installer* framework once we're local -- something to replace the usual "configure;make install" commands.  I.e. a simple standard for scripting or config-files that will connect to the DBMS, run SQL scripts, shovel files off to remote nodes, etc. Then we need to be able to detect *what we've installed in the database*.  This requires something like Rails' config/database.yml to connect, and something like Rails migrations to do the install/uninstall. Maybe we look at Django?
+* It's trivial to set up an RPM or whatnot.  The issue is to write an *installer* framework once we're local -- something to replace the usual "configure;make install" commands.  I.e. a simple standard for scripting or config-files that will connect to the DBMS, run SQL scripts, shovel files off to remote nodes, etc. Then we need to be able to detect *what we've installed in the database*.  This requires something like Rails' config/database.yml to connect, and maybe something like Rails migrations to do install/uninstall. Maybe we look at Django?
+
+* Django is standardizing on a migrations package called South.  That's fine, but more than we need.  We don't really need migrations in full, in the sense that we don't need to rollback to arbitrary past states.  We just want a couple simple things:
+  * The DBMS should be self-documenting w.r.t. the madlib version currently installed, so the installer can interrogate and see what's there.
+  * Like migrations, we need a framework for uninstall scripts that complement install scripts.  This can be a simple coding convention, I think, perhaps by subclassing in Python.
