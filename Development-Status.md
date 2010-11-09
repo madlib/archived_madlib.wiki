@@ -7,17 +7,17 @@
   - development: Aleks (first version checked in, but still in the works)
   - 1st review: ...
 * linear regression
-  - development: Florian
+  - development: Florian (checked in)
   - 1st review: ...
 * logistic regression
   - development: Joe (not started)
   - 1st review: ...
 * naive-bayes 
-  - development: Florian (received GP code, not started)
+  - development: Florian (stared)
   - 1st review: ...
 * random sampling
   - development: Aleks (not started)
   - 1st review: ...
 * sparse vector
-  - development: Kee Siong (received GP code, started)
+  - development: Kee Siong (started)
   - 1st review: ...
