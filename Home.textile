@@ -4,3 +4,4 @@ Threads:
 * [[Minutes]]
 * [[Technical-Design]]
 * [[Development Status]]
+* [[Installer notes]]
