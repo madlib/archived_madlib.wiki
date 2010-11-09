@@ -14,4 +14,6 @@
 
 * I sure would like to support OS X without having to support two package managers.  It's only really important at the low end, so we could abandon it, but that would bum me out.
 
-* Current plan: play with bundling an rpm, then play with bundling a pip package.
+
+** Followup, end of 11/9 **
+* It's trivial to set up an RPM or whatnot.  The issue is to write an *installer* framework once we're local -- something to replace the usual "configure;make install" commands.  I.e. a simple standard for scripting or config-files that will connect to the DBMS, run SQL scripts, shovel files off to remote nodes, etc. Then we need to be able to detect *what we've installed in the database*.  This requires something like Rails' config/database.yml to connect, and something like Rails migrations to do the install/uninstall. Maybe we look at Django?
