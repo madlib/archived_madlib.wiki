@@ -22,3 +22,5 @@
 * Django is standardizing on a migrations package called South.  That's fine, but more than we need.  We don't really need migrations in full, in the sense that we don't need to rollback to arbitrary past states.  We just want a couple simple things:
   * The DBMS should be self-documenting w.r.t. the madlib version currently installed, so the installer can interrogate and see what's there.
   * Like migrations, we need a framework for uninstall scripts that complement install scripts.  This can be a simple coding convention, I think, perhaps by subclassing in Python.
+  * See [[this link|http://docs.djangoproject.com/en/dev/topics/db/sql/#executing-custom-sql-directly]] for discussion/examples on using Django for raw DB connectivity.
+* Maybe the [[Python DB:API|http://www.python.org/dev/peps/pep-0249/]] is sufficiently standard that we can count on people knowing how to configure their DBMS with it?
