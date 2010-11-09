@@ -2,11 +2,16 @@
 
 **JMH Notes, 11/9**
 
-* There is uncertainty in the Python package management world, which includes [[pypi|http://pypi.python.org]], [[pip|http://pip.openplans.org]], and a new entrant: [[pypm|http://code.activestate.com/pypm]].  Although I suggest we embrace Python as our scripting environment, I think we'd best avoid its package managers for now.
+* We have a basic fork in the road: OS package manager, or scripting-language (i.e. Python) package manager.  The former will make it annoying to port to OS X and other platforms.  The latter is annoying because Python has a bad ecosystem for package management (relative to, say, Perl and Ruby.)
 
-* Python has a nice thing called [[Virtualenv|http://pypi.python.org/pypi/virtualenv]] that allows you to set up an "installation sandbox" with your own versions of stuff.  I think we should stick with this general notion if possible: allow for custom install dirs, schemas, etc.  The main gotcha is the security of C extensions, which compromise the entire DB installation.
+* There is uncertainty in the Python package management world, which includes [[pypi|http://pypi.python.org]], [[pip|http://pip.openplans.org]], and a new commercial entrant: [[pypm|http://code.activestate.com/pypm]].  Looks like pypm is only available as part of ActivePython, so it's a non-starter.  There is a plan to add some new distutils version in the upcoming version of Python.  So pip is probably the best choice for now, but there's lots of churn.
 
-* In linux package manager land, we pick two things: the package format (rpm vs. deb) and the repository tools (rpm, yum, apt, dpkg, up2date).
+* As an aside, python has a nice thing called [[Virtualenv|http://pypi.python.org/pypi/virtualenv]] that allows you to set up an "installation sandbox" with your own versions of stuff.  I think we should stick with this general notion if possible: allow for custom install dirs, schemas, etc.  The main gotcha is the security of C extensions, which compromise the entire DB installation.
+
+* In linux package manager land, we pick two things: the package format (rpm vs. deb) and the repository tools (rpm, yum, apt, dpkg, up2date).  Sounds like rpm is the winner for enterprise installations, and likely the right choice if we go that route.
 
 * The typical linux package managers orchestrate shell scripts, and hence we can fire up make or python at install/uninstall time.  My general inclination is to go for rpm or apt packages, but with a stylized installer harness written in python to do database access, testing, etc.  Then that harness can be extended via python inheritance to be customized to different platforms.
 
+* I sure would like to support OS X without having to support two package managers.  It's only really important at the low end, so we could abandon it, but that would bum me out.
+
+* Current plan: play with bundling an rpm, then play with bundling a pip package.
