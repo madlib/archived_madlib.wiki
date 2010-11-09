@@ -13,7 +13,7 @@
   - development: Joe (not started)
   - 1st review: ...
 * naive-bayes 
-  - development: Florian (stared)
+  - development: Florian (started)
   - 1st review: ...
 * random sampling
   - development: Aleks (not started)
