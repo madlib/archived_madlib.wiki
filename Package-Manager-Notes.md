@@ -1,4 +1,4 @@
-[[Gavin's excellent design document|doc/package_manager]] lays out a number of the issues we need to wrestle with.  We should keep updating that document as we move forward.  This wiki is for notes and discussion.
+[[Gavin's excellent design document|https://github.com/madlib/madlib-contrib/tree/master/doc/package_manager/]] lays out a number of the issues we need to wrestle with.  We should keep updating that document as we move forward.  This wiki is for notes and discussion.
 
 **JMH Notes, 11/9**
 
