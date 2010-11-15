@@ -24,3 +24,7 @@
   * Like migrations, we need a framework for uninstall scripts that complement install scripts.  This can be a simple coding convention, I think, perhaps by subclassing in Python.
   * See [[this link|http://docs.djangoproject.com/en/dev/topics/db/sql/#executing-custom-sql-directly]] for discussion/examples on using Django for raw DB connectivity.
 * Maybe the [[Python DB:API|http://www.python.org/dev/peps/pep-0249/]] is sufficiently standard that we can count on people knowing how to configure their DBMS with it?
+
+** Short-term plan **
+
+Using South as a syntax model, write a standalone template for invertable SQL installations.  Once that works, try an rpm that builds, installs, and uninstalls profile and sketch.  Then break it down to separate methods: do the same for just sketch, and then for just profile (but profile requires sketch and drags it in as a dependency.)
