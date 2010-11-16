@@ -8,7 +8,8 @@
   * will look at logistic regression plpgsql code by Steven & Luke
 * Eugene to look at the Decision Tree
 * Kee Siong will talk to Jeff and Caleb about SVEC road map and dev plan.
-* Caleb will be reviewing code as soon as reviews are created.
+* Caleb made github accessible from internal network (Yay!)
+  * will be reviewing code as soon as reviews are created.
 * Aleks to schedule initial reviews using Fisheye/Crucible
   * finishing up k-means clustering (multi-user support, doc)
   * need to "materialize" RelEng resource anytime now
