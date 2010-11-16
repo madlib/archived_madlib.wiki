@@ -1,23 +1,23 @@
 **By method:**
 
 * approximate counting
-  - development: Joe (on-going)
+  - development: Joe (finishing up, still to do: handling of type-independent equality)
   - 1st review: ...
 * k-means clustering
-  - development: Aleks (first version checked in, but still in the works)
+  - development: Aleks (Python version done, working on multi-user and doc)
   - 1st review: ...
 * linear regression
-  - development: Florian (checked in)
+  - development: Florian (done)
   - 1st review: ...
 * logistic regression
   - development: Joe (not started)
   - 1st review: ...
 * naive-bayes 
-  - development: Florian (started)
+  - development: Florian (working on the API)
   - 1st review: ...
 * random sampling
-  - development: Aleks (not started)
+  - development: Aleks/Euegen (not started)
   - 1st review: ...
 * sparse vector
-  - development: Kee Siong (started)
+  - development: Kee Siong (phase 1, discussion with Caleb and Jeff)
   - 1st review: ...
