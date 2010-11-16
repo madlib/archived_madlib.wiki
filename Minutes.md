@@ -1,6 +1,6 @@
 ## Mon 11/15/2010 (Joe, Aleks, Kee-Siong, Florian, Eugene, Caleb)
 
-* Joe thoughts on package management ([[Package Manager Notes]]) >> will use RPM and port it to Mac OS
+* Joe's thoughts on package management ([[Package Manager Notes]]) >> will use RPM and port it to Mac OS
   * thinking through DB migrations
   * polishing approximate counting
 * Florian replaced Cephes library by own implementation for computing Student-t distribution (nice!) 
