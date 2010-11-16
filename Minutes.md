@@ -1,3 +1,19 @@
+## Mon 11/15/2010 (Joe, Aleks, Kee-Siong, Florian, Eugene, Caleb)
+
+* Joe thoughts on package management ([[Package Manager Notes]]) >> will use RPM and port it to Mac OS
+  * thinking through DB migrations
+  * polishing approximate counting
+* Florian replaced Cephes library by own implementation for computing Student-t distribution (nice!) 
+  * is working on at Naive-Bayes interface and SQL only code
+  * will look at logistic regression plpgsql code by Steven & Luke
+* Eugene to look at the Decision Tree
+* Kee Siong will talk to Jeff and Caleb about SVEC road map and dev plan.
+* Caleb will be reviewing code as soon as reviews are created.
+* Aleks to schedule initial reviews using Fisheye/Crucible
+  * finishing up k-means clustering (multi-user support, doc)
+  * need to "materialize" RelEng resource anytime now
+  * start discussing cooperation with GP QA
+
 ## Mon 11/8/2010 (Joe, Aleks, Kee-Siong, Florian, Eugene, Gavin)
 
 * [[Development Status]] page
