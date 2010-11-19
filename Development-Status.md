@@ -4,11 +4,11 @@
   - development: Joe (finishing up, still to do: handling of type-independent equality)
   - 1st review: ...
 * k-means clustering
-  - development: Aleks (Python version done, working on multi-user and doc)
+  - development: Aleks (done)
   - 1st review: ...
 * linear regression
   - development: Florian (done)
-  - 1st review: ...
+  - review: Caleb (...)
 * logistic regression
   - development: Joe (not started)
   - 1st review: ...
