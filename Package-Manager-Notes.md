@@ -69,6 +69,6 @@ In order to have your module included in the installation, you need to do the fo
 
 **IMPLEMENTATION/FEATURES**
 
-This thing is inspired by the [http://south.aeracode.org/|South migration package for Django] though I wrote it from scratch.  There's a South-like table called madlib.migrationhistory that tracks every script file that's been installed.  You can roll forward or back based on the numeric prefix of the script file name.  (This is also how Ruby on Rails migrations work.)  Version information is taken from the Version.yml file in the config directory and embedded in the filenames for the migration scripts.  Hence the script directory can have installer/uninstaller files for multiple madlib versions, and in principle roll forward or back at will.  
+This thing is inspired by the [[South migration package for Django|http://south.aeracode.org]] though I wrote it from scratch.  There's a South-like table called madlib.migrationhistory that tracks every script file that's been installed.  You can roll forward or back based on the numeric prefix of the script file name.  (This is also how Ruby on Rails migrations work.)  Version information is taken from the Version.yml file in the config directory and embedded in the filenames for the migration scripts.  Hence the script directory can have installer/uninstaller files for multiple madlib versions, and in principle roll forward or back at will.  
 
 I have a long list of features/protections I want to add, but this is a reasonable start if used with discipline.
