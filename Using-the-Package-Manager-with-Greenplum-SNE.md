@@ -44,12 +44,15 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
 ```
 
 # Adding methods to the Package Manager config
+
 Information about packages is stored in two places:
-1. Installation configuration is in `madpy/Config.yml`.  The format is fairly straightforward: you specify a unique name for your method (which should be the directory name under `methods` in the repo) and a desired port to install (which should be the directory name under `<yourmethod>/src`.
-2. Each port directory should have an `Install.yml` file that specifies SQL scripts to roll "forward" (`fw`) and "backward" (`bw`).  A `module` keys is also required (but is unused as of now so this may change).  E.g. in `sketch/src/extended_sql/pg_gp/Install.yml` we have:
+
+    1. Installation configuration is in `madpy/Config.yml`.  The format is fairly straightforward: you specify a unique name for your method (which should be the directory name under `methods` in the repo) and a desired port to install (which should be the directory name under `<yourmethod>/src`.
+    2. Each port directory should have an `Install.yml` file that specifies SQL scripts to roll "forward" (`fw`) and "backward" (`bw`).  A `module` keys is also required (but is unused as of now so this may change).  E.g. in `sketch/src/extended_sql/pg_gp/Install.yml` we have:
 ```yaml
      module: sketches
      bw: sketches_drop.sql
      fw: sketches.sql
 ```
+
 Note that the `mad_methods.py` script will attempt to run `make install` in the port directory, which you can use to generate appropriate SQL install directory references via the use of pgxs.  See `sketch/src/extended_sql/pg_gp/sketches.sql.in` for an example.
