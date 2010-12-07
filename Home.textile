@@ -4,4 +4,6 @@ Threads:
 * [[Minutes]]
 * [[Technical-Design]]
 * [[Development Status]]
-* [[Package Manager Notes]]
+* [[PackMan]]
+* [[Older PackMan Notes|Package Manager Notes]]
+
