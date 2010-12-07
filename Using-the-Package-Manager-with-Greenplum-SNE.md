@@ -2,9 +2,9 @@ These instructions and the attached rpm assume you have greenplum in /usr/local/
 
 1. Make sure you have Python setuptools installed.  If you're using Greenplum, you'll need to do this manually.  Log into your gpadmin account, make sure you've sourced the greenplum paths, and do the following:
 ```bash
-    cd /tmp
-    wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
-    sh setuptools-0.6c11-py2.6.egg
+cd /tmp
+wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
+sh setuptools-0.6c11-py2.6.egg
 ```
 2. Install the python libraries used by the madlib installer
 ```bash
@@ -35,8 +35,8 @@ These instructions and the attached rpm assume you have greenplum in /usr/local/
     python mad_install.py
 ```
 6. To undo things, you want to uninstall the extensions from the database, and remove the rpm if you installed via rpm.
-```base
+```bash
     cd /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/madpy/config/
     python mad_install.py -u
     sudo rpm -e madlib
-```
+``` 
