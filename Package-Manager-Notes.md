@@ -31,6 +31,8 @@ Using South as a syntax model, write a standalone template for invertable SQL in
 
 # 11/23/2010
 
+## *The discussion below is out of date.  See [[PackMan]] notes.*
+
 We now have a function Python-based installer/uninstaller for SQL scripts.
 
 I don't have it setup as a proper installable python package with dependencies yet, so you have to do some manual stuff.  *Also, while I have this working with Postgres on my Macs, I'm having trouble on CentOS with GP because I can't get psycopg2 to compile via "easy_install" (it is having trouble with pgconfig and libpq-fe.h even though pgconfig is in my path... help welcome)*
