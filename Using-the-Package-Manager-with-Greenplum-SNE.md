@@ -6,9 +6,9 @@ cd /tmp
 wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
 sh setuptools-0.6c11-py2.6.egg
 ```
-2. Install the python libraries used by the madlib installer
+2. Install the python libraries used by the madlib installer. 
 ```bash
-easy_install argparse hashlib pyyaml sqlparse psycopg2
+/usr/local/greenplum-db-3.3.6.1/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse psycopg2
 ```
 3. In the madlib-contrib repo, edit the madpy/Config.yml file to reflect your information.  You'll likely only need to change the connect_args, but you may want to change the other fields as well.
 ```bash
