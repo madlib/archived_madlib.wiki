@@ -35,7 +35,8 @@ sh setuptools-0.6c11-py2.6.egg
     python mad_install.py
 ```
 6. To undo things, you want to uninstall the extensions from the database, and remove the rpm if you installed via rpm.
-```bash
+
+```
     cd /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/madpy/config/
     python mad_install.py -u
     sudo rpm -e madlib
