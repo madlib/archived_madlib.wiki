@@ -24,7 +24,7 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
      cd dist
      sudo rpm -Uvh madlib-0.01-1.noarch.rpm 
      cd /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/
-     sudo chown -R gpadmin madlib madpy
+     sudo chown -R gpadmin.gpadmin madlib madpy
    ```
       b. **Option 2: Install directly from the repo.**
 ```bash
