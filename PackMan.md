@@ -1,4 +1,4 @@
-# Installing MadLib via the Package Manager
+# Using MadLib PackMan
 
 These instructions and the attached rpm assume you have greenplum in `/usr/local/greenplum-db`, and a `gpadmin` user account with sudo privileges.
 
