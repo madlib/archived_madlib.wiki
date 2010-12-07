@@ -7,15 +7,15 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
      cd /tmp
      wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
      sh setuptools-0.6c11-py2.6.egg
-   ```
+```
 2. Install the python libraries used by the madlib installer. 
 ```bash
      /usr/local/greenplum-db-3.3.6.1/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse psycopg2
-   ```
+```
 3. In your `madlib-contrib` repo, edit the `madpy/Config.yml` file to reflect your information.  You'll likely only need to change the `connect_args`, but you may want to change the other fields as well.
 ```bash
      vi madpy/Config.yml
-   ```
+```
 4. Change directory into the `madlib-contrib` root. You now have two choices: build an rpm for distribution and install it, or simply install the python code you have.  The former is more like what will happen eventually, the latter is easier for madlib developers.
 
       a. **Option 1: Build rpm and Install.**  
@@ -24,24 +24,24 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
      cd dist
      sudo rpm -Uvh madlib-0.01-1.noarch.rpm 
      cd /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/
-     sudo chown -R gpadmin.gpadmin madlib madpy
-   ```
+     sudo chown -R gpadmin madlib madpy
+```
       b. **Option 2: Install directly from the repo.**
 ```bash
      python setup.py install
-   ```
+```
 5. Now that the python libraries are installed in the filesystem, it's time to build the database extensions and install them.  Make sure you have already defined the apprioriate madlib schema in the appropriate database (the schema and database specified in your `madpy/Config.yml` file).
 ```bash
      cd /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/madpy/config/
      python mad_methods.py
      python mad_install.py
-   ```
+```
 6. To undo things, you want to uninstall the extensions from the database, and remove the rpm if you installed that way.
 ```bash
      cd /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/madpy/config/
      python mad_install.py -u
      sudo rpm -e madlib
-   ```
+```
 
 # Adding methods to the Package Manager config
 
