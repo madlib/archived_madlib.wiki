@@ -6,4 +6,4 @@ Threads:
 * [[Development Status]]
 * [[PackMan]]
 * [[Older PackMan Notes|Package Manager Notes]]
-* [[MADlibrary.org-setup]]
+* [[MADlibrary.org setup]]
