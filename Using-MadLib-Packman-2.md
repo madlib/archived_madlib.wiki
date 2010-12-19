@@ -24,14 +24,11 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
      python setup.py bdist_rpm
      cd dist
      rpm -Uvh madlib-0.01-1.noarch.rpm 
+     sudo chown -R gpadmin /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/mad*
 ```
       b. **Option 2: Install directly from the repo.**
 ```bash
      python setup.py install
-```
-Now to be able to run madpack without sudo privileges, one last command to change ownership on what you installed:
-```bash
-     sudo chown -R gpadmin /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/mad*
 ```
 
 5. Now that the python libraries are installed in the filesystem, it's time to build the database extensions and install them.  Make sure you have already defined the apprioriate madlib schema in the appropriate database (the schema and database specified in your `madpy/Config.yml` file).
