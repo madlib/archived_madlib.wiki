@@ -10,7 +10,7 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
 ```
 2. Install the python libraries used by the madlib installer. 
 ```bash
-     export CFLAGS=-L/usr/local/greenplum-db/ext/python/lib/
+     export CFLAGS="-L/usr/local/greenplum-db/ext/python/lib/ -L /usr/local/greenplum-db/lib/"
      /usr/local/greenplum-db/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse psycopg2
 ```
 3. In your `madlib-contrib` repo, edit the `madpy/Config.yml` file to reflect your information.  You'll likely only need to change the `connect_args`, but you may want to change the other fields as well.
