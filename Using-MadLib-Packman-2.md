@@ -15,7 +15,7 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
 ```
 3. In your `madlib-contrib` repo, edit the `madpy/Config.yml` file to reflect your information.  You'll likely only need to change the `connect_args`, but you may want to change the other fields as well.
 ```bash
-     vi madpy/Config.yml
+     vi /usr/local/greenplum-db/ext/python/lib/site-packages/madpy/Config.yml
 ```
 4. Change directory into the `madlib-contrib` root. You now have two choices: build an rpm for distribution and install it, or simply install the python code you have.  The former is more like what will happen eventually, the latter is easier for madlib developers.
 
@@ -23,11 +23,11 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
 ```bash
      python setup.py bdist_rpm
      cd dist
-     sudo rpm -Uvh madlib-0.01-1.noarch.rpm 
+     rpm -Uvh madlib-0.01-1.noarch.rpm 
 ```
       b. **Option 2: Install directly from the repo.**
 ```bash
-     sudo python setup.py install
+     python setup.py install
 ```
 Now to be able to run madpack without sudo privileges, one last command to change ownership on what you installed:
 ```bash
