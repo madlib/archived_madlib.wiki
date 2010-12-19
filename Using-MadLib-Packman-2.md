@@ -13,11 +13,7 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
      export CFLAGS="-L/usr/local/greenplum-db/ext/python/lib/ -L /usr/local/greenplum-db/lib/"
      /usr/local/greenplum-db/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse psycopg2
 ```
-3. In your `madlib-contrib` repo, edit the `madpy/Config.yml` file to reflect your information.  You'll likely only need to change the `connect_args`, but you may want to change the other fields as well.
-```bash
-     vi /usr/local/greenplum-db/ext/python/lib/site-packages/madpy/Config.yml
-```
-4. Change directory into the `madlib-contrib` root. You now have two choices: build an rpm for distribution and install it, or simply install the python code you have.  The former is more like what will happen eventually, the latter is easier for madlib developers.
+3. Change directory into the `madlib-contrib` root. You now have two choices: build an rpm for distribution and install it, or simply install the python code you have.  The former is more like what will happen eventually, the latter is easier for madlib developers.
 
       a. **Option 1: Build rpm and Install.**  
 ```bash
@@ -31,7 +27,11 @@ These instructions and the attached rpm assume you have greenplum in `/usr/local
      python setup.py install
 ```
 
-5. Now that the python libraries are installed in the filesystem, it's time to build the database extensions and install them.  Make sure you have already defined the apprioriate madlib schema in the appropriate database (the schema and database specified in your `madpy/Config.yml` file).
+4. In your newly-installed madpy extension, edit the `madpy/Config.yml` file to reflect your information.  You'll likely only need to change the `connect_args`, but you may want to change the other fields as well.
+```bash
+     vi /usr/local/greenplum-db/ext/python/lib/site-packages/madpy/Config.yml
+```
+5. Now that the python libraries are installed in the filesystem, it's time to build the database extensions and install them.  *Make sure you have already defined the apprioriate madlib schema in the appropriate database (the schema and database specified in your `madpy/Config.yml` in the previous step)*.
 ```bash
      madpack install
 ```
