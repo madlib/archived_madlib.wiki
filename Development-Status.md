@@ -1,8 +1,10 @@
 **By method:**
 
-* approximate counting
-  - development: Joe (finishing up, still to do: handling of type-independent equality)
-  - review: ...
+[ method (author) : task = % complete ]
+
+* **approximate counting** (Joe) : development = 100 : code review = 0 : documentation = 50
+* k-means clustering
+
 * k-means clustering
   - development: Aleks (python version done, ready for review)
   - review: ...
