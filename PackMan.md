@@ -55,7 +55,7 @@ Information about packages is stored in two places.
 Try running `madpack -h` which provides fairly extensive help.
 
 If you run into trouble, here are some manual steps to clean things out.  I assume here you specified a schema called `madlib`.  If not, replace your schema name in the below:
-```
+```text
 % psql <your database name>
 
 psql (8.2.13)
