@@ -3,12 +3,8 @@
 [ method (author) : task = % complete ]
 
 * **approximate counting** (Joe) : development = 100 : code review = 0 : documentation = 50
-* k-means clustering
+* **k-means clustering** (Eugene/Aleks) : development = 100 : code review = 0 : documentation = 100
 
-* k-means clustering
-  - development: Aleks (python version done, ready for review)
-  - review: ...
-  - todo items: see README
 * linear regression
   - development: Florian (done)
   - review: Caleb (...)
