@@ -53,3 +53,16 @@ Information about packages is stored in two places.
 
 # More information?
 Try running `madpack -h` which provides fairly extensive help.
+
+If you run into trouble, here are some manual steps to clean things out.  I assume here you specified a schema called `madlib`.  If not, replace your schema name in the below:
+```bash
+% psql <your database name>
+
+psql (8.2.13)
+Type "help" for help.
+
+<your database name>=# drop schema madman cascade;
+<your database name>=# ^D\q
+% rm -rf /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/mad
+%
+```
