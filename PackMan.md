@@ -70,6 +70,6 @@ Type "help" for help.
 
 <your database name>=# drop schema madlib cascade;
 <your database name>=# ^D\q
-% rm -rf /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/mad
+% rm -rf /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/mad*
 %
 ```
