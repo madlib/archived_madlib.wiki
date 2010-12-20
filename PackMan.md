@@ -50,3 +50,6 @@ Information about packages is stored in two places.
 2. Each port directory should have an `Install.yml` file that specifies SQL scripts to roll "forward" (`fw`) and "backward" (`bw`).  A `module` keys is also required (but is unused as of now so this may change).  See `sketch/src/extended_sql/pg_gp/Install.yml` for an example.
 
 **Note**: the `madpack` script will attempt to run `make install` in the port directory, which you can use to generate appropriate SQL install directory references via the use of pgxs.  SQL scripts should use the string `MADLIB_SCHEMA` as the schema before any function or table names; this will be replaced by the value of the `target_schema` in `Config.yml`.  See `sketch/src/extended_sql/pg_gp/sketches.sql.in` for an example.
+
+# More information?
+Try running `madpack -h` which provides fairly extensive help.
