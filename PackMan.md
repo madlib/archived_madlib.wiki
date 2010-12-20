@@ -61,7 +61,7 @@ If you run into trouble, here are some manual steps to clean things out.  I assu
 psql (8.2.13)
 Type "help" for help.
 
-<your database name>=# drop schema madman cascade;
+<your database name>=# drop schema madlib cascade;
 <your database name>=# ^D\q
 % rm -rf /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/mad
 %
