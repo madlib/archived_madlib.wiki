@@ -1,7 +1,7 @@
 # Using MadLib PackMan
 *updated version 12/19/2010*
 
-These instructions and the attached rpm assume you have greenplum in `/usr/local/greenplum-db`, and a `gpadmin` user account with sudo privileges.
+These instructions assume you have greenplum in `/usr/local/greenplum-db`, and a `gpadmin` user account with sudo privileges.
 
 1. Make sure you have Python `setuptools` installed.  If you're using Greenplum, you'll need to do this manually.  Log into your gpadmin account, make sure you've sourced the greenplum paths, and do the following:
 ```bash
