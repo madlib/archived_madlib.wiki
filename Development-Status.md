@@ -9,6 +9,7 @@ Synopsis: method (author) : task = % completed
 * **linear regression** (Florian) : development = 100 : code review = 50 : documentation = 50
 * **naive-bayes** (Florian) : development = 100 : code review = 50 : documentation = 0
 * **sparse vector** (Luke / Kee Siong) : development = 99 : code review = 0 : documentation = 0
+* **kernel-machines** (Kee Siong) : development = 100 : code review = 0 : documentation = 0
 
 [To Do]
 
