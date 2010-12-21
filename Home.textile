@@ -9,3 +9,5 @@ Threads:
 * [[MADlibrary.org setup]]
 * [[Development Checklist]]
 * [[Using Doxygen]]
+
+* [[Proposed-methods]] for future development
