@@ -1,4 +1,4 @@
-Synopsis: method (author) : task = % complete
+Synopsis: method (author) : task = % completed
 
 [Done]
 
