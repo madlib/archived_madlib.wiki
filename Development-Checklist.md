@@ -7,7 +7,7 @@
     * User guide (use @namespace tag >> see http://doc.madlibrary.org)
     * Dev reference (http://devdoc.madlibrary.org)
 3. Write unit tests:
-    * You can use PGXS methodology to run code from /sql dir and compare it with /expected dir
+    * Use PGXS regression tests (http://www.postgresql.org/docs/9.0/static/xfunc-c.html >> 35.9.7. Extension Building Infrastructure)
 4. Schedule code reviews (use Caleb, Gavin for now, unless you know someone else can help):
     * Initial code review on whole files.
     * Further code review on full files or specific commits.
