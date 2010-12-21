@@ -1,7 +1,7 @@
 [updated 12/12/2010 - suggestions are welcome]
 
 1. Coding:
-    * Main code
+    * Core functionality (SQL, C, Python)
     * Packaging and migrations (follow: https://github.com/madlib/madlib-contrib/wiki/PackMan)
 2. Documentation (using Doxygen tags):
     * User guide (use @namespace tag >> see http://doc.madlibrary.org)
