@@ -4,8 +4,8 @@
     * Core functionality (SQL, C, Python)
     * Packaging and migrations (follow: [[PackMan notes|https://github.com/madlib/madlib-contrib/wiki/PackMan]])
 2. Documentation (using Doxygen tags):
-    * User guide (use @namespace tag >> see http://doc.madlibrary.org)
-    * Dev reference (http://devdoc.madlibrary.org)
+    * User guide (use @namespace tag >> see [[http://doc.madlibrary.org]])
+    * Dev reference ([[http://devdoc.madlibrary.org]])
 3. Write unit tests:
     * Use PGXS regression tests ([[Notes from PostgreSQL.org|http://www.postgresql.org/docs/9.0/static/xfunc-c.html]]) 
 4. Schedule code reviews (use Caleb, Gavin for now, unless you know someone else can help):
