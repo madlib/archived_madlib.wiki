@@ -1,5 +1,5 @@
 # Using MadLib PackMan
-*updated version 12/19/2010*
+*updated version 12/21/2010*
 
 These instructions assume you have greenplum in `/usr/local/greenplum-db`, and a `gpadmin` user account with sudo privileges.
 
