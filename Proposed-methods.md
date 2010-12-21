@@ -1,7 +1,18 @@
+[[Daisy Wang|http://www.cs.berkeley.edu/~daisyw/]] has been doing information extraction (text labeling) stuff using Conditional Random Fields in Postgres that Joe would like to port to MADlib.
 
-* Monte Carlo inference methods.  Daisy Wang has Postgres implementations we could port.
+* Monte Carlo inference methods.
   * [[Gibbs Sampling|http://en.wikipedia.org/wiki/Gibbs_sampling]]
   * [[Metropolis-Hastings|http://en.wikipedia.org/wiki/Metropolis-Hastings_algorithm]]
 
-* [[Viterbi|http://en.wikipedia.org/wiki/Viterbi_algorithm]] algorithm for for HMMs and CRFs.  Daisy Wang has a postgresql implementation but it uses SQL recursion
+* [[Viterbi|http://en.wikipedia.org/wiki/Viterbi_algorithm]] algorithm for for HMMs and CRFs.
+
+Inference methods for graphical models (Bayes Nets):
+
+* [[Belief Propagation|http://en.wikipedia.org/wiki/Belief_propagation]] and [[Junction Tree|http://en.wikipedia.org/wiki/Junction_tree_algorithm]].  We have [[overlog implementations of these|http://www.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-39.pdf]] that could be translated pretty directly to SQL.
+
+One-pass approximate quantiles: We should either invent an extension to the countmin approach for discrete domains, or look into one of these algorithms:
+
+* [[Manku's algorithm|http://portal.acm.org/citation.cfm?id=276304.276342]], which is also used in Mahout
+* [[Greenwald/Khanna|http://portal.acm.org/citation.cfm?id=375670]]
+* [[Hsiao's FM-sketch trick|http://www.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-48.pdf]].  This is tempting given that we already have FM-sketch implemented.
 
