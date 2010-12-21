@@ -16,3 +16,9 @@ One-pass approximate quantiles: We should either invent an extension to the coun
 * [[Greenwald/Khanna|http://portal.acm.org/citation.cfm?id=375670]]
 * [[Hsiao's FM-sketch trick|http://www.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-48.pdf]].  This is tempting given that we already have FM-sketch implemented.
 
+Graph algorithms (e.g. for social network analysis)
+
+* cluster coefficients (Joe has a naive SQL implementation, but one can do much better)
+* PageRank (we have a Greenplum MapReduce implementation)
+* [[centrality metrics|http://en.wikipedia.org/wiki/Centrality]]
+etc.
