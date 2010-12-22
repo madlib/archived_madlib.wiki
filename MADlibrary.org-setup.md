@@ -3,6 +3,10 @@ Config files:
 * /etc/httpd/conf/httpd.conf (Apache)
 * /etc/aliases (Email Lists)
 
+Scripts:
+
+* /var/www/html (directory)
+
 Software:
 
 * /opt/git 
