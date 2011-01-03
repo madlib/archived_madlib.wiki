@@ -1,7 +1,8 @@
 # Using MadLib PackMan
+*updated on 1/3/2011*
 *updated version 12/21/2010*
 
-These instructions assume you have greenplum in `/usr/local/greenplum-db`, and a `gpadmin` user account with sudo privileges.
+These instructions assume you have Greenplum in `$GPHOME`, and a `gpadmin` user account with sudo privileges.
 
 1. Make sure you have Python `setuptools` installed.  If you're using Greenplum, you'll need to do this manually.  Log into your gpadmin account, make sure you've sourced the greenplum paths, and do the following:
 ```bash
@@ -11,8 +12,8 @@ These instructions assume you have greenplum in `/usr/local/greenplum-db`, and a
 ```
 2. Install the python libraries used by the madlib installer. 
 ```bash
-     export CFLAGS="-L/usr/local/greenplum-db/ext/python/lib/ -L /usr/local/greenplum-db/lib/"
-     /usr/local/greenplum-db/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse psycopg2
+     export CFLAGS="-L$GPHOME/ext/python/lib/ -L $GPHOME/lib/"
+     $GPHOME/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse psycopg2
 ```
 3. Change directory into the `madlib-contrib` root. You now have two choices: build an rpm for distribution and install it, or simply install the python code you have.  The former is more like what will happen eventually, the latter is easier for madlib developers.
 
@@ -21,7 +22,7 @@ These instructions assume you have greenplum in `/usr/local/greenplum-db`, and a
      python setup.py bdist_rpm
      cd dist
      rpm -Uvh madlib-0.01-1.noarch.rpm 
-     sudo chown -R gpadmin /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/mad*
+     sudo chown -R gpadmin $GPHOME/ext/python/lib/python2.6/site-packages/mad*
 ```
       b. **Option 2: Install directly from the repo.**
 ```bash
@@ -30,7 +31,7 @@ These instructions assume you have greenplum in `/usr/local/greenplum-db`, and a
 
 4. In your newly-installed madpy extension, use `vi` (or substitute your favorite editor) to edit the `madpy/Config.yml` file to reflect your information.  You'll likely only need to change the `connect_args`, but you may want to change the other fields as well.
 ```bash
-     vi /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/madpy/Config.yml
+     vi $GPHOME/ext/python/lib/python2.6/site-packages/madpy/Config.yml
 ```
 5. Now that the python libraries are installed in the filesystem, it's time to build the database extensions and install them.  *Make sure you have already defined the apprioriate madlib schema in the appropriate database (the schema and database specified in your `madpy/Config.yml` in the previous step)*.
 ```bash
@@ -83,6 +84,6 @@ Type "help" for help.
 
 <your database name>=# drop schema madlib cascade;
 <your database name>=# ^D\q
-% rm -rf /usr/local/greenplum-db/ext/python/lib/python2.6/site-packages/mad*
+% rm -rf $GPHOME/ext/python/lib/python2.6/site-packages/mad*
 %
 ```
