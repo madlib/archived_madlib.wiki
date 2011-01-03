@@ -5,7 +5,7 @@ Config files:
 
 Scripts:
 
-* /var/www/html (directory)
+* /var/www/html (whole directory)
 
 Software:
 
