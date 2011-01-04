@@ -4,7 +4,8 @@ Synopsis: method (author) : task = % completed
 
 [Started]
 
-* **sketches** (Joe) : development = 100 : code review = 50 : documentation = 50
+* **sketches** (Joe) : development = 100 : code review = 80 : documentation = 75
+* **madpack** (Joe):  development = 100 : code review = 0 : documentation = 50
 * **k-means clustering** (Eugene/Aleks) : development = 100 : code review = 0 : documentation = 90
 * **linear regression** (Florian) : development = 100 : code review = 50 : documentation = 50
 * **naive-bayes** (Florian) : development = 100 : code review = 50 : documentation = 0
