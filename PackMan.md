@@ -48,7 +48,7 @@ These instructions assume you have Greenplum in `$GPHOME`, and a `gpadmin` user 
 Information about packages is stored in two places.
 
 1. Installation configuration is in `madpy/Config.yml`.  The format is fairly straightforward: you specify a unique name for your method (which should be the directory name under `methods` in the repo) and a desired port to install (which should be the directory name under `<yourmethod>/src`.)  If you like, you can also place a Config.yml file into some directory /<path-to-dir>/Config.yml in your filesystem, and run `madpack -c /<path-to-dir> install`.) 
-2. Each port directory should have an `Install.yml` file that specifies SQL scripts to roll "forward" (`fw`) and "backward" (`bw`).  A `module` keys is also required (but is unused as of now so this may change).  See `sketch/src/extended_sql/pg_gp/Install.yml` for an example.
+2. Each port directory should have an `Install.yml` file that specifies SQL scripts to roll "forward" (`fw`) and "backward" (`bw`).  A `module` key is also required to hold the module name (but is unused as of now so this may change).  See `sketch/src/extended_sql/pg_gp/Install.yml` for an example.  The `depends` key holds a list of modules that this one depends on, which will be installed before this package is attempted.
 
 **Note**: the `madpack` script will attempt to run `make install` in the port directory, which you can use to generate appropriate SQL install directory references via the use of pgxs.  This requires you to configure two important things:
 
