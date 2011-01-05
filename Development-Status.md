@@ -15,5 +15,7 @@ Synopsis: method (author) : task = % completed
 
 [To Do]
 
-* **random sampling** (Eugene) : development = 0 : code review = 0 : documentation = 0
-* **logistic regression** (Florian) : development = 0 : code review = 0 : documentation = 0
+* **random sampling** (Eugene) 
+* **logistic regression** (Florian) 
+* **singular value decomposition** (Eugene) 
+* **decision trees** (Eugene)
