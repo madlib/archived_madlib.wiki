@@ -6,7 +6,7 @@ Threads:
 * [[Development Status]]
 * [[PackMan]]
 * [[Older PackMan Notes|Package Manager Notes]]
-* [[MADlibrary.org setup]]
+* [[VPS setup]]
 * [[Development Checklist]]
 * [[Using Doxygen]]
 
