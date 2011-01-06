@@ -10,11 +10,13 @@ These instructions assume you have Greenplum in `$GPHOME`, and a `gpadmin` user 
      wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
      sh setuptools-0.6c11-py2.6.egg
 ```
+
 2. Install the python libraries used by the madlib installer. 
 ```bash
      export CFLAGS="-L$GPHOME/ext/python/lib/ -L $GPHOME/lib/"
      $GPHOME/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse psycopg2
 ```
+
 3. Change directory into the `madlib-contrib` root. You now have two choices: build an rpm for distribution and install it, or simply install the python code you have.  The former is more like what will happen eventually, the latter is easier for madlib developers.
 
       a. **Option 1: Build rpm and Install.**  
@@ -33,11 +35,20 @@ These instructions assume you have Greenplum in `$GPHOME`, and a `gpadmin` user 
 ```bash
      vi $GPHOME/ext/python/lib/python2.6/site-packages/madpy/Config.yml
 ```
-5. Now that the python libraries are installed in the filesystem, it's time to build the database extensions and install them.  *Make sure you have already defined the apprioriate madlib schema in the appropriate database (the schema and database specified in your `madpy/Config.yml` in the previous step)*.
+
+5. Make sure you have already defined the apprioriate madlib schema in the appropriate database (the schema and database specified in your `madpy/Config.yml` in the previous step) and that PLpgSQL and PL/Pythonu languages are installed in your database:
+```sql
+     CREATE SCHEMA <your_madlib_schema>;    
+     CREATE LANGUAGE plpgsql;
+     CREATE LANGUAGE plpythonu;
+```
+
+6. Now that the python libraries are installed in the filesystem, it's time to build the database extensions and install them.  
 ```bash
      madpack install
 ```
-6. To undo things, you want to uninstall the extensions from the database, and remove the rpm if you installed that way.
+
+7. To undo things, you want to uninstall the extensions from the database, and remove the rpm if you installed that way.
 ```bash
      madpack uninstall
      sudo rpm -e madlib
