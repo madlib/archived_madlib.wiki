@@ -1,17 +1,23 @@
 Synopsis: method (author) : task = % completed
 
+
 [Done]
+
 
 [Started]
 
-* **sketches** (Joe) : development = 100 : code review = 80 : documentation = 75
-* **madpack** (Joe):  development = 100 : code review = 0 : documentation = 50
-* **profile** (Joe): development = 75 : code review = 0 : documentation = 0
-* **k-means clustering** (Eugene/Aleks) : development = 100 : code review = 0 : documentation = 90
-* **linear regression** (Florian) : development = 100 : code review = 50 : documentation = 50
-* **naive-bayes** (Florian) : development = 100 : code review = 50 : documentation = 0
-* **sparse vector** (Luke / Kee Siong) : development = 95 : code review = 10 : documentation = 50
-* **kernel-machines** (Kee Siong) : development = 80 : code review = 0 : documentation = 50
+<table border="2">
+<tr align='center'><th>Method</th><th>Owner</th><th>Development [%]</th><th>Code Review [%]</th><th>Documenation [%]</th></tr>
+<tr align='center'><td>sketches</td><td>Joe H.</td><td>100</td><td>0</td><td>0</td></tr>
+<tr align='center'><td>madpack</td><td>Joe H.</td><td>100</td><td>0</td><td>50</td></tr>
+<tr align='center'><td>profile</td><td>Joe H.</td><td>75</td><td>0</td><td>50</td></tr>
+<tr align='center'><td>k-means clustering</td><td>Eugene/Aleks</td><td>100</td><td>0</td><td>100</td></tr>
+<tr align='center'><td>linear regression</td><td>Florian S.</td><td>100</td><td>50</td><td>50</td></tr>
+<tr align='center'><td>naive-bayes</td><td>Florian S.</td><td>100</td><td>50</td><td>0</td></tr>
+<tr align='center'><td>sparse vector</td><td>Luke L. / KeeSion N.</td><td>100</td><td>10</td><td>50</td></tr>
+<tr align='center'><td>kernel-machines</td><td>KeeSion N.</td><td>80</td><td>0</td><td>50</td></tr>
+</table>
+
 
 [To Do]
 
