@@ -16,6 +16,7 @@ Synopsis: method (author) : task = % completed
 <tr align='center'><td>naive-bayes</td><td>Florian S.</td><td>100</td><td>50</td><td>0</td><td>0</td></tr>
 <tr align='center'><td>sparse vector</td><td>Luke L. / KeeSion N.</td><td>100</td><td>10</td><td>50</td><td>0</td></tr>
 <tr align='center'><td>kernel-machines</td><td>KeeSion N.</td><td>80</td><td>0</td><td>50</td><td>0</td></tr>
+<tr align='center'><td>singular value decomposition</td><td>Eugene F.</td><td>100</td><td>0</td><td>50</td><td>0</td></tr>
 </table>
 
 
@@ -23,5 +24,4 @@ Synopsis: method (author) : task = % completed
 
 * **random sampling** (Eugene) 
 * **logistic regression** (Florian) 
-* **singular value decomposition** (Eugene) 
 * **decision trees** (Eugene)
