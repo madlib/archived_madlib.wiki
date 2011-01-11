@@ -56,3 +56,11 @@ Example code in Python
         """
         
         return
+
+
+Wish List
+---------
+
+- Automatically document aggregate functions in SQL. Hint: The return type has to inferred from the final function.
+- Automatically document type definitions.
+- Support for all PostgreSQL types.
