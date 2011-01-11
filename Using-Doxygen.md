@@ -97,3 +97,4 @@ SQL:
 - Automatically document aggregate functions. Hint: The return type has to inferred from the final function.
 - Automatically document type definitions.
 - Support for all PostgreSQL types.
+- Correct line numbers even though we use a filter.
