@@ -17,11 +17,11 @@ Synopsis: method (author) : task = % completed
 <tr align='center'><td>sparse vector</td><td>Luke L. / KeeSiong N.</td><td>100</td><td>75</td><td>75</td><td>70</td></tr>
 <tr align='center'><td>kernel-machines</td><td>KeeSiong N.</td><td>85</td><td>30</td><td>50</td><td>50</td></tr>
 <tr align='center'><td>singular value decomposition</td><td>Eugene F.</td><td>100</td><td>0</td><td>50</td><td>0</td></tr>
+<tr align='center'><td>logistic regression</td><td>Florian S.</td><td>80</td><td>0</td><td>80</td><td>0</td></tr>
 </table>
 
 
 [To Do]
 
 * **random sampling** (Eugene) 
-* **logistic regression** (Florian) 
 * **decision trees** (Eugene)
