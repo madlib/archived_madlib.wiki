@@ -1,13 +1,17 @@
 Welcome to the contrib wiki!
 
-Threads:
+For Users:
+
+
+For Developers:
+* [[Status|Development Status]]
+* [[Checklist|Development Checklist]]
+* [[Using Doxygen]]
+* [[PackMan]]
+
+Other Threads:
 * [[Minutes]]
 * [[Technical-Design]]
-* [[Development Status]]
-* [[PackMan]]
 * [[Older PackMan Notes|Package Manager Notes]]
 * [[VPS setup]]
-* [[Development Checklist]]
-* [[Using Doxygen]]
-
 * [[Proposed-methods]] for future development
