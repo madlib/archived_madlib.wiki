@@ -9,3 +9,9 @@ These instructions assume you have Greenplum database in `$GPHOME`, and a `gpadm
      sh setuptools-0.6c11-py2.6.egg
 ```
 Note: If you are on a Mac you are probably missing WGET. In that case just copy the http... link to your browser and download setuptools. Then CD to the download directory and repeat `sh setuptools-0.6c11-py2.6.egg`.
+
+2. Install python libraries used by the madlib installer. 
+```bash
+     export CFLAGS="-L$GPHOME/ext/python/lib/ -L$GPHOME/lib/"
+     $GPHOME/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse 
+```
