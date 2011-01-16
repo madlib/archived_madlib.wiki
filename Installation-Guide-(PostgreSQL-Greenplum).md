@@ -1,5 +1,3 @@
-Greenplum:
-
 These instructions assume you have Greenplum database in `$GPHOME`, and a `gpadmin` user account with sudo privileges.
 
 1. First make sure you have Python `setuptools` installed. To install it log into your gpadmin account, source `greenplum_path.sh`, and do the following:
@@ -22,13 +20,14 @@ These instructions assume you have Greenplum database in `$GPHOME`, and a `gpadm
 ```bash
      $ vi madpy/Config.yml
 ```
+*Note!* : If you have a Greenplum cluster make sure to uncomment the following parameter for automated deployment of C shared objects on your cluster nodes.
 
 5. From the `madlib-contrib` directory run the Python install command:
 ```bash
      $ python setup.py install
 ```
 
-6. Make sure your database and schema (target_schema) designated for Config.yml are MADlib ready:
+6. Make sure your database and schema (target_schema) designated for MADlib in Config.yml are prepared:
 
     a) If the database does not exist, create it: 
 ```bash
@@ -43,3 +42,9 @@ These instructions assume you have Greenplum database in `$GPHOME`, and a `gpadm
      psql> CREATE LANGUAGE plpgsql;  
      psql> CREATE LANGUAGE plpythonu;  
 ```
+
+6. Now that the python libraries are installed and the database is ready, it's time to build the database extensions and install them.  
+```bash
+     $ madpack install
+```
+*Note!* : If you used `post_hook = greenplum.py` you will be asked for a full path to your `host_file` to automatically deploy C shared objects on your Greenplum cluster.
