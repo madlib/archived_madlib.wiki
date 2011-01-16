@@ -5,10 +5,10 @@ For Users:
 * [[User Documentation|http://doc.madlibrary.org]]
 
 For Developers:
-* [[Status|Development Status]]
-* [[Checklist|Development Checklist]]
+* [[Dev Status|Development Status]]
+* [[New Method Checklist|Development Checklist]]
 * [[Using Doxygen]]
-* [[PackMan]]
+* [[Using PackMan|PackMan]]
 
 Other Threads:
 * [[Minutes]]
