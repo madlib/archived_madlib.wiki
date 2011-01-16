@@ -29,6 +29,7 @@ These instructions assume you have Greenplum database in `$GPHOME`, and a `gpadm
 ```
 
 6. Make sure your database and schema (target_schema) designated for Config.yml are MADlib ready:
+
     a) If the database does not exist, create it: 
 ```bash
      $ createdb <database_name>
