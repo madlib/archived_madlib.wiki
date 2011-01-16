@@ -27,3 +27,9 @@ Note: If you are on a Mac you are probably missing WGET. In that case just copy 
 ```bash
      python setup.py install
 ```
+
+6. Make sure your database and schema (target_schema) designated for Config.yml are MADlib ready:
+a) If the database does not exist, create it: 
+```bash
+     createdb *database_name*
+```
