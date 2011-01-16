@@ -15,3 +15,5 @@ Note: If you are on a Mac you are probably missing WGET. In that case just copy 
      export CFLAGS="-L$GPHOME/ext/python/lib/ -L$GPHOME/lib/"
      $GPHOME/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse 
 ```
+
+3. Download madlib package from `https://github.com/madlib/madlib-contrib/archives/master` or use git to clone the current repository `git@github.com:madlib/madlib-contrib.git`.
