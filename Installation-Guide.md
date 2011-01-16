@@ -19,13 +19,11 @@ Note: If you are on a Mac you are probably missing WGET. In that case just copy 
 3. Download and uncompress madlib-contrib repository from `https://github.com/madlib/madlib-contrib/archives/master` or use git to clone it from `git@github.com:madlib/madlib-contrib.git`.
 
 4. Change directory to the `madlib-contrib` root and edit the `madpy/Config.yml` file to reflect your installation. Review all parameters:
-
 ```bash
      vi madpy/Config.yml
 ```
 
 5. From the `madlib-contrib` directory run the Python install command:
-
 ```bash
      python setup.py install
 ```
