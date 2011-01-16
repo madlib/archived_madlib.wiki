@@ -1,6 +1,6 @@
-For Greenplum: these instructions assume you have database in `$GPHOME`, and a `gpadmin` user account with sudo privileges.
+Greenplum: these instructions assume you have database in `$GPHOME`, and a `gpadmin` user account with sudo privileges.
 
-1. First make sure you have Python `setuptools` installed. To install it log into your `gpadmin` account, source `greenplum_path.sh`, and do the following:
+1. First make sure you have Python `setuptools` installed. To install it log into your `gpadmin` account, source `greenplum_path.sh`, and run the following:
 ```bash
      $ cd /tmp
      $ wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
