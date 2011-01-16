@@ -1,7 +1,7 @@
 Welcome to the contrib wiki!
 
 For Users:
-
+*[[Installation Guide (PostgreSQL or Greenplum)]]
 
 For Developers:
 * [[Status|Development Status]]
