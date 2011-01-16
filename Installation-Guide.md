@@ -29,7 +29,16 @@ Note: If you are on a Mac you are probably missing WGET. In that case just copy 
 ```
 
 6. Make sure your database and schema (target_schema) designated for Config.yml are MADlib ready:
-a) If the database does not exist, create it: 
+- If the database does not exist, create it: 
 ```bash
-     createdb *database_name*
+     $ createdb <database_name>
+```
+- Create target_schema: 
+```sql
+     psql> CREATE SCHEMA <your_madlib_schema>;  
+```
+- Create target_schema: 
+```sql
+     psql> CREATE LANGUAGE plpgsql;  
+     psql> CREATE LANGUAGE plpythonu;  
 ```
