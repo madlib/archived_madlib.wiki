@@ -6,7 +6,7 @@ These instructions assume you have Greenplum database in `$GPHOME`, and a `gpadm
      $ wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
      $ sh setuptools-0.6c11-py2.6.egg
 ```
-*Note!* : If you are on a Mac you are probably missing WGET. In that case just copy the above link to your browser and download setuptools egg file. Then CD to the download directory and repeat `sh setuptools-0.6c11-py2.6.egg`.
+**Note!** : If you are using a Mac you are probably missing WGET. In that case just copy the above link to your browser and download setuptools egg file. Then CD to the download directory and repeat `sh setuptools-0.6c11-py2.6.egg`.
 
 2. Install python libraries used by the madlib installer. 
 ```bash
@@ -20,7 +20,7 @@ These instructions assume you have Greenplum database in `$GPHOME`, and a `gpadm
 ```bash
      $ vi madpy/Config.yml
 ```
-*Note!* : If you have a Greenplum cluster make sure to uncomment the following parameter for automated deployment of C shared objects on your cluster nodes.
+**Note!** : If you have a Greenplum cluster make sure to uncomment the following parameter for automated deployment of C shared objects on your cluster nodes.
 
 5. From the `madlib-contrib` directory run the Python install command:
 ```bash
@@ -47,4 +47,4 @@ These instructions assume you have Greenplum database in `$GPHOME`, and a `gpadm
 ```bash
      $ madpack install
 ```
-*Note!* : If you used `post_hook = greenplum.py` you will be asked for a full path to your `host_file` to automatically deploy C shared objects on your Greenplum cluster.
+**Note!** : If you used `post_hook = greenplum.py` you will be asked for a full path to your `host_file` to automatically deploy C shared objects on your Greenplum cluster.
