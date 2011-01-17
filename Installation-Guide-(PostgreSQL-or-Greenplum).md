@@ -49,7 +49,7 @@ Greenplum: these instructions assume you have database in `$GPHOME`, and a `gpad
 ```
 **Note!** : If you used `post_hook = greenplum.py` you will be asked for a full path to your `host_file` to automatically deploy C shared objects on your Greenplum cluster.
 
-8. To your installation you can run the following command to list all the functions installed in your MADlib designated schema:
+8. To test your installation you can run the following command to list all the functions installed in your MADlib designated schema:
 ```bash
      psql -d <database_name> -c "\df <target_schema>.*"
 ```
