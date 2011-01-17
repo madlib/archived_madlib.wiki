@@ -6,12 +6,12 @@ Greenplum: these instructions assume you have database in `$GPHOME`, and a `gpad
      $ wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
      $ sh setuptools-0.6c11-py2.6.egg
 ```
-**Note!** : If you are using a Mac you are probably missing WGET. In that case just copy the above link to your browser and download setuptools egg file. Then CD to the download directory and repeat `sh setuptools-0.6c11-py2.6.egg`.
+**Note!** : If you are using a Mac you are probably missing WGET. In that case just copy the above link to your browser and download setuptools egg file. Then CD to the download directory and run `sh setuptools-0.6c11-py2.6.egg`.
 
 2. Install python libraries used by the madlib installer. 
 ```bash
      $ export CFLAGS="-L$GPHOME/ext/python/lib/ -L$GPHOME/lib/"
-     $ GPHOME/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse 
+     $ $GPHOME/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse 
 ```
 
 3. Download and uncompress madlib-contrib repository from `https://github.com/madlib/madlib-contrib/archives/master` or use git to clone it from `git@github.com:madlib/madlib-contrib.git`.
