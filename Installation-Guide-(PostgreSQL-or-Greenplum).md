@@ -37,7 +37,7 @@ Greenplum: these instructions assume you have database in `$GPHOME`, and a `gpad
 ```sql
      psql> CREATE SCHEMA <target_schema>;  
 ```
-    c) Create target_schema: 
+    c) Create database languages: 
 ```sql
      psql> CREATE LANGUAGE plpgsql;  
      psql> CREATE LANGUAGE plpythonu;  
