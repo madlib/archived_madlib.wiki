@@ -26,7 +26,7 @@ If you are running on PostgreSQL you may be missing pyyml, so please run:
 ```
 **Note!** : If you have a Greenplum cluster make sure to uncomment the following parameter for automated deployment of C shared objects on your cluster nodes `post_hook = greenplum.py`.
 
-5. From the `madlib-contrib` directory run the Python install command:
+5. From the `madlib-contrib` directory run the Python install command. This step deploys MADlib binaries into the Python distutils framework:
 ```bash
      $ python setup.py install
 ```
