@@ -11,7 +11,11 @@ Greenplum: these instructions assume you have database in `$GPHOME`, and a `gpad
 2. Install python libraries used by the madlib installer. 
 ```bash
      $ export CFLAGS="-L$GPHOME/ext/python/lib/ -L$GPHOME/lib/"
-     $ $GPHOME/ext/python/bin/easy_install argparse hashlib pyyaml sqlparse 
+     $ $GPHOME/ext/python/bin/easy_install argparse hashlib sqlparse 
+```
+If you are running on PostgreSQL you may be missing pyyml, so please run:
+```bash
+     $ $GPHOME/ext/python/bin/easy_install pyyml
 ```
 
 3. Download and uncompress madlib-contrib repository from `https://github.com/madlib/madlib-contrib/archives/master` or use git to clone it from `git@github.com:madlib/madlib-contrib.git`.
