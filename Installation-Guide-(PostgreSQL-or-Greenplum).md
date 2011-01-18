@@ -20,11 +20,13 @@ If you are running on PostgreSQL you may be missing pyyml, so please run:
 
 3. Download and uncompress madlib-contrib repository from `https://github.com/madlib/madlib-contrib/archives/master` or use git to clone it from `git@github.com:madlib/madlib-contrib.git`.
 
-4. Change directory to the `madlib-contrib` root and edit the `madpy/Config.yml` file to reflect your installation. Review all parameters:
+4. Change directory to the `madlib-contrib` root and edit the `madpy/Config.yml` file to reflect your installation:
 ```bash
      $ vi madpy/Config.yml
 ```
-**Note!** : If you have a Greenplum cluster make sure to uncomment the following parameter for automated deployment of C shared objects on your cluster nodes `post_hook = greenplum.py`.
+**Note!** : 
+- If you are running PostgreSQL or Greenplum single-node installation, you only need to review **connect_args** and **target_schema**.
+- If you are running a Greenplum cluster make sure to also uncomment the following parameter for automated deployment of C shared objects on your cluster nodes `post_hook = greenplum.py`.
 
 5. From the `madlib-contrib` directory run the Python install command. This step deploys MADlib binaries into the Python distutils framework:
 ```bash
