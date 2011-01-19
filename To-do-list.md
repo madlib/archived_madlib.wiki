@@ -1,4 +1,4 @@
-## * K-means clustering:
+## K-means clustering:
    - Add support for dense arrays (now it's only SVEC)
    - Allow the method to start processing a source table w/o a "PointID" column (now it needs both PID and POSITION columns)
    - Fix the "goodness of fit" test to be scale, rotation and transition invariant
