@@ -2,7 +2,7 @@ Welcome to the contrib wiki!
 
 For Users:
 * [[Installation Guide (PostgreSQL or Greenplum)]]
-* [[User Documentation|http://doc.madlibrary.org]]
+* [[User Documentation|http://doc.madlib.net]]
 
 For Developers:
 * [[Dev Status|Development Status]]
