@@ -8,9 +8,13 @@
    - uda: __kmeans_meanPosition
 - Overload main kmeans_run pl/python function with a 2nd version that takes additional dictionary argument to overwrite the algorithm constants (like: sampling_size, max_iterations, etc)
 
-### SGD Matrix Factorisation:
+### SVD Matrix Factorisation:
 - Add multi-user / multi-session support (output tables based on RUN_ID parameter).
 - Modify API to take a table/view name with predefined columns, instead of table and column names as parameters.
 - Add validation for all parameters.
-- Overload main sgdmf_run pl/python function with a 2nd version that takes additional dictionary argument to overwrite the algorithm constants (like: original_step, num_iterations, etc)
+- Overload main svdmf_run pl/python function with a 2nd version that takes additional dictionary argument to overwrite the algorithm constants (like: original_step, num_iterations, etc)
 - Convert all support tables to temporary tables.
+
+### SVEC
+- Support for other base types.
+- Indexing on svecs. This requires indexing capability on arrays, which is currently unsupported in GP.  
