@@ -10,3 +10,4 @@
 ### SGD Matrix Factorisation:
 - Add multi-user / multi-session support (output tables based on RUN_ID parameter).
 - Modify API to take a table/view name with predefined columns, instead of table and column names as parameters.
+- Add validation for all parameters.
