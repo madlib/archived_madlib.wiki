@@ -13,3 +13,4 @@
 - Modify API to take a table/view name with predefined columns, instead of table and column names as parameters.
 - Add validation for all parameters.
 - Overload main sgdmf_run pl/python function with a 2nd version that takes additional dictionary argument to overwrite the algorithm constants (like: original_step, num_iterations, etc)
+- Convert all support tables to temporary tables.
