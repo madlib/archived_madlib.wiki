@@ -18,3 +18,6 @@
 ### SVEC
 - Support for other base types.
 - Indexing on svecs. This requires indexing capability on arrays, which is currently unsupported in GP.  
+
+### Kernel-machines:
+- Add support for sparse vectors (now it's only array of float8s).
