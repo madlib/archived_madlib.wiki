@@ -6,7 +6,7 @@ For Users:
 
 For Developers:
 * [[Dev Status|Development Status]]
-* [[To Do List (by Methods)]]
+* [[To Do List (by Method)]]
 * [[New Method Checklist|Development Checklist]]
 * [[Using Doxygen]]
 * [[Using PackMan|PackMan]]
