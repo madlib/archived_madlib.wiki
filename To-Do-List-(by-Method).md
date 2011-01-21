@@ -21,3 +21,7 @@
 
 ### Kernel-machines:
 - Add support for sparse vectors (now it's only array of float8s).
+
+### Quantile:
+- Convert to Python
+- Add parameter validation
