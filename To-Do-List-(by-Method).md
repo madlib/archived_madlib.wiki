@@ -20,6 +20,7 @@
 - Indexing on svecs. This requires indexing capability on arrays, which is currently unsupported in GP.  
 
 ### Kernel-machines:
+- Adjust documentation to our standards.
 - Add support for sparse vectors (now it's only array of float8s).
 - Prefix support functions with "__"
 - Review API, add support for multi-user/session environment.
