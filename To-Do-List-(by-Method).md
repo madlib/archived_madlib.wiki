@@ -22,6 +22,7 @@
 ### Kernel-machines:
 - Add support for sparse vectors (now it's only array of float8s).
 - Prefix support functions with "__"
+- Review API, add support for multi-user/session environment.
 
 ### Quantile:
 - Convert to Python
