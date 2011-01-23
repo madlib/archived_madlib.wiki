@@ -49,7 +49,7 @@ If you are running on PostgreSQL you may be missing pyyml, so please run:
 7. Now that the python libraries are installed and the database is ready, it's time to build the database extensions and install them.  
 ```bash
      $ export CFLAGS="-L$GPHOME/ext/python/lib/ -L$GPHOME/lib/"
-     $ export export C_INCLUDE_PATH=$GPHOME/include/
+     $ export C_INCLUDE_PATH=$GPHOME/include/
      $ madpack install
 ```
 **Note!** : If you used `post_hook = greenplum.py` you will be asked for a full path to your `host_file` to automatically deploy C shared objects on your Greenplum cluster.
