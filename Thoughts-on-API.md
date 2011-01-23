@@ -1,4 +1,6 @@
-1. Simple SQL methods: no input / no output / not much to define.
+This is just a high level summary of what we need to define:
+
+1. Simple SQL methods: no input / no output.
 
 2. Single table scan methods (UDFs or UDAs):
    * Parameters: passed in the function call (example: column name)
