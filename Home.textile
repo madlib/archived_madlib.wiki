@@ -10,6 +10,7 @@ For Developers:
 * [[New Method Checklist|Development Checklist]]
 * [[Using Doxygen]]
 * [[Using PackMan|PackMan]]
+* [[Thoughts on API]]
 
 Other Threads:
 * [[Minutes]]
