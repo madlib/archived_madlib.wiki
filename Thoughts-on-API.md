@@ -1,14 +1,13 @@
 This is just a high level summary of what we need to define:
 
-1. Simple SQL methods: no input / no output.
-
-2. Single table scan methods (UDFs or UDAs):
+1. Single table scan methods (UDFs or UDAs):
    * Parameters: passed in the function call (example: column name)
    * Data Input: table/view in the FROM clause
+   Not much to define here really.
 
-3. Driver functions for complex algorithms:
+2. Driver functions for complex algorithms:
    * Parameters: (to be defined...)
    * Data Input: table/view (to be defined...)
    * Data Output: 
-     - predefined table (when the out put is small) could be just the screen too. (to be defined...)
-     - new table(s) for each run in a specified schema (to be defined...)
+     - when the out put is small it could be sent to a predefined table (madlib.<method>_results) or just to the screen. (to be defined...)
+     - new table(s) for each run in a specified schema (to be defined...) - example in k-means, this works better if the result set may be large
