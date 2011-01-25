@@ -1,3 +1,6 @@
+### Madpack:
+- Add info output about target db and schema during installation/updates etc.
+
 ### K-means clustering:
 - DONE: Allow dense arrays as input (not SVEC only)
 - Allow the method to start processing a source table w/o a "PointID" column (now it needs both PID and POSITION columns)
