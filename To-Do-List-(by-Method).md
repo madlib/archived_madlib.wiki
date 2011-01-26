@@ -31,3 +31,6 @@
 ### Quantile:
 - Convert to Python
 - Add parameter validation
+
+### Logistic Regression:
+- Add measures for the goodness of fit
