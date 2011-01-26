@@ -11,6 +11,7 @@ For Developers:
 * [[Using Doxygen]]
 * [[Using PackMan|PackMan]]
 * [[Thoughts on API]]
+* [[Testing Procedures]]
 
 Other Threads:
 * [[Minutes]]
