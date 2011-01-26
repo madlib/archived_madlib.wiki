@@ -1,5 +1,10 @@
 These instructions assume you have your database installed in `$GPHOME`, and you have access to the database installation user account (example: `gpadmin` for Greenplum).
 
+Prerequisites:
+ * OS: OSX, Linux, Solaris
+ * Database: PostgreSQL, Greenplum
+ * Other SW packages: LAPACK (http://www.netlib.org/lapack/)
+
 1. First make sure you have Python `setuptools` installed. To install it log into your `gpadmin` account, source `greenplum_path.sh`, and run the following:
 ```bash
      $> cd /tmp
