@@ -12,6 +12,7 @@ For Developers:
 * [[Using PackMan|PackMan]]
 * [[Thoughts on API]]
 * [[Testing Procedures]]
+* [[Semantic Versioning|http://semver.org]]
 
 Other Threads:
 * [[Minutes]]
