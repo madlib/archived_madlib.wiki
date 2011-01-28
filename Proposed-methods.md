@@ -6,9 +6,11 @@
 
 * [[Viterbi|http://en.wikipedia.org/wiki/Viterbi_algorithm]] algorithm for for HMMs and CRFs.
 
-Inference methods for graphical models (Bayes Nets):
+Inference and learning methods for graphical models (Bayes Nets):
 
 * [[Belief Propagation|http://en.wikipedia.org/wiki/Belief_propagation]] and [[Junction Tree|http://en.wikipedia.org/wiki/Junction_tree_algorithm]].  We have [[overlog implementations of these|http://www.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-39.pdf]] that could be translated pretty directly to SQL.
+
+* Parameter Learning (e.g. [[EM|http://en.wikipedia.org/wiki/Expectation-maximization_algorithm]] and [[Structure Learning|http://en.wikipedia.org/wiki/Bayesian_network#Structure_learning]]
 
 One-pass approximate quantiles: We should either invent an extension to the countmin approach for discrete domains, or look into one of these algorithms:
 
