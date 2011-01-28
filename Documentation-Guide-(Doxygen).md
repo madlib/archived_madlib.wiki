@@ -4,14 +4,15 @@
 - All module documentation should be moved to .sql_in files. See bayes.sql_in and regression.sql_in as examples.
 - All uninstallation SQL files should end in "_drop.sql_in". Otherwise, they show up in doxygen as visual clutter in the file list.
 - All files containing a "/sql/" in their path are excluded. These files are assumed to belong to regression tests and should not clutter the file list, either.
-- I extended the SQL2C++ filter by this feature: Since PostgreSQL (the SQL standard?) disallows labeling the arguments of aggregate functions, the filter will treat a C-style comment consisting of a single word as the
-argument label. Example:
+- I extended the SQL2C++ filter by this feature: Since PostgreSQL (the SQL standard?) disallows labeling the arguments of aggregate functions, the filter will automatically uncomment C-style comment that start with "/*+". Example:
 
-`CREATE AGGREGATE fancyAggregate(/* identifier */ INTEGER) ( ... )` 
+`CREATE AGGREGATE fancyAggregate(/*+ "identifierA" */ INTEGER) ( ... )
+CREATE FUNCTION amazingFn(val DOUBLE PRECISION /*+ DEFAULT .01 */) RETURNS INTEGER ...`
 
 will be translated into:
 
-`<inferredReturnType> fancyAggregate(integer identifier ) { };`
+`<inferredReturnType> fancyAggregate(integer identifierA) { };
+integer amazingFn(float8 val = .01) { };`
 
 - As always, to preserve capitalization use quotes ("iDeNtiFiEr"). Regression.sql_in has some aggregates that are documented this way.
 - When in doubt, stick to the best practices of the language you are using.  E.g., Python gives the following advice for its docstrings: <http://www.python.org/dev/peps/pep-0257>
@@ -27,7 +28,9 @@ will be translated into:
 See [bayes.sql_in](http://devdoc.madlib.net/bayes_8sql__in_source.html) for good example.
 
 ### Wish List:
-- DOEN: Automatically document aggregate functions. Hint: The return type has to inferred from the final function.
-- Automatically document type definitions.
 - Support for all PostgreSQL types.
-- Correct line numbers even though we use a filter.
+- Automatically document type definitions.
+
+### Recently implemented:
+- Automatically document aggregate functions. The return type is inferred from the final function or, if missing, is the transition type.
+- Line numbers are preserved.
