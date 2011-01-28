@@ -24,7 +24,7 @@ will be translated into:
 5. Write `@examp` section. The reason we say 'examp' (instead of example) is because we don't want to see this on a Doxygen example tab.
 6. Use `@literature` to list your references.
 
-See [bayes.sql_in](http://devdoc.madlib.net/bayes_8sql__in_source.html) for good sample.
+See [bayes.sql_in](http://devdoc.madlib.net/bayes_8sql__in_source.html) for good example.
 
 ### Wish List:
 - DOEN: Automatically document aggregate functions. Hint: The return type has to inferred from the final function.
