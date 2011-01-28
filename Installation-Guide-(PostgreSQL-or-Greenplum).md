@@ -17,9 +17,9 @@ These instructions assume you have your database installed in `$GPHOME`, and you
 ```bash
      $> $GPHOME/ext/python/bin/easy_install argparse hashlib sqlparse 
 ```
-If you are running on PostgreSQL you may be missing pyyml, so please run:
+If you are running on PostgreSQL you may be missing pyyml & pygresql, so please run:
 ```bash
-     $> $GPHOME/ext/python/bin/easy_install pyyml
+     $> $GPHOME/ext/python/bin/easy_install pyyml pygresql
 ```
 
 3. Download and uncompress madlib-contrib repository from `https://github.com/madlib/madlib-contrib/archives/master` or use git to clone it from `git@github.com:madlib/madlib-contrib.git`.
