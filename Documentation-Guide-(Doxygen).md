@@ -6,13 +6,13 @@
 - All files containing a "/sql/" in their path are excluded. These files are assumed to belong to regression tests and should not clutter the file list, either.
 - I extended the SQL2C++ filter by this feature: Since PostgreSQL (the SQL standard?) disallows labeling the arguments of aggregate functions, the filter will automatically uncomment C-style comment that start with "/*+". Example:
 
-`CREATE AGGREGATE fancyAggregate(/*+ "identifierA" */ INTEGER) ( ... )
-CREATE FUNCTION amazingFn(val DOUBLE PRECISION /*+ DEFAULT .01 */) RETURNS INTEGER ...`
+    CREATE AGGREGATE fancyAggregate(/*+ "identifierA" */ INTEGER) ( ... )
+    CREATE FUNCTION amazingFn(val DOUBLE PRECISION /*+ DEFAULT .01 */) RETURNS INTEGER ...
 
 will be translated into:
 
-`<inferredReturnType> fancyAggregate(integer identifierA) { };
-integer amazingFn(float8 val = .01) { };`
+    <inferredReturnType> fancyAggregate(integer identifierA) { };
+    integer amazingFn(float8 val = .01) { };`
 
 - As always, to preserve capitalization use quotes ("iDeNtiFiEr"). Regression.sql_in has some aggregates that are documented this way.
 - When in doubt, stick to the best practices of the language you are using.  E.g., Python gives the following advice for its docstrings: <http://www.python.org/dev/peps/pep-0257>
