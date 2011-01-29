@@ -13,6 +13,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 ```
 
 2. Prepare your database and schema designated for MADlib installation:
+
     a) If the database does not exist, create it: 
 ```bash
      $> createdb <db_name>
