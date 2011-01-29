@@ -1,7 +1,8 @@
 ### Prerequisites:
 The following software must be installed before proceeding with the **Installation Steps**:
-1. Database: Greenplum 3.3 or higher
-2. Other software: LAPACK (http://www.netlib.org/lapack/)
+
+* Database: Greenplum 3.3 or higher
+* Other software: LAPACK (http://www.netlib.org/lapack/)
 
 ### Installation Steps:
 These instructions assume your database is installed in `$GPHOME`, and you have sudo access to the database installation user account (default: `gpadmin`).
@@ -11,45 +12,14 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
      $> $GPHOME/greenplum_path.sh
 ```
 
-2. Make sure you have Python `setuptools` installed:
-```bash
-     $> cd /tmp
-     $> wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
-     $> sh setuptools-0.6c11-py2.6.egg
-```
-**Note!** : If you are using a Mac you are probably missing WGET. In that case just copy the above link to your browser and download setuptools egg file. Then CD to the download directory and run `sh setuptools-0.6c11-py2.6.egg`.
-
-2. Install python libraries used by the madlib installer. 
-```bash
-     $> $GPHOME/ext/python/bin/easy_install argparse hashlib sqlparse 
-```
-If you are running on PostgreSQL you may be missing pyyml & pygresql, so please run:
-```bash
-     $> $GPHOME/ext/python/bin/easy_install pyyml pygresql
-```
-
-3. Download and uncompress madlib-contrib repository from `https://github.com/madlib/madlib-contrib/archives/master` or use git to clone it from `git@github.com:madlib/madlib-contrib.git`.
-
-4. Change directory to the `madlib-contrib` root and edit the `madpy/Config.yml` file to reflect your installation:
-```bash
-     $> vi madpy/Config.yml
-```
-**Note!** : If you are running PostgreSQL or Greenplum single-node installation, you only need to review `connect_args` and `target_schema`. If you are running a Greenplum multinode-cluster cluster make sure to also uncomment the following parameter for automated deployment of C shared objects on your cluster nodes `post_hook = greenplum.py`.
-
-5. From the `madlib-contrib` directory run the Python install command. This step deploys MADlib binaries into the Python distutils framework:
-```bash
-     $> python setup.py install
-```
-
-6. Make sure your database and schema (target_schema) designated for MADlib in Config.yml are prepared:
-
+2. Prepare your database and schema designated for MADlib installation:
     a) If the database does not exist, create it: 
 ```bash
-     $> createdb <database_name>
+     $> createdb <db_name>
 ```
-    b) Create target_schema: 
+    b) Create target schema: 
 ```sql
-     sql> CREATE SCHEMA <target_schema>;  
+     sql> CREATE SCHEMA <schema_name>;  
 ```
     c) Create database languages: 
 ```sql
@@ -57,15 +27,44 @@ If you are running on PostgreSQL you may be missing pyyml & pygresql, so please 
      sql> CREATE LANGUAGE plpythonu;  
 ```
 
-7. Now that the python libraries are installed and the database is ready, it's time to build the database extensions and install them.  
+3. Make sure you have Python `setuptools` installed:
+```bash
+     $> cd /tmp
+     $> wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
+     $> sh setuptools-0.6c11-py2.6.egg
+```
+**Note!** : If you are using a Mac you are probably missing `wget`. You can either install it or just copy the above link to your browser and download setuptools egg file. Then go to the download directory and run `sh setuptools-0.6c11-py2.6.egg`.
+
+4. Install the following python libraries used by the madlib installer. 
+```bash
+     $> $GPHOME/ext/python/bin/easy_install argparse hashlib sqlparse 
+```
+
+5. Download and uncompress madlib repository from `https://github.com/madlib/madlib/archives/master` or use git to clone it from `git@github.com:madlib/madlib.git`.
+
+6. Change directory to the `madlib` root and edit the `madpy/Config.yml` file to reflect your installation:
+```bash
+     $> vi madpy/Config.yml
+```
+**Note #1** : Make sure to verify `connect_args`.
+**Note #2** : Set `target_schema` or leave default.
+**Note #3** : Uncomment `prep_flags: -DGREENPLUM`.
+**Note #4** : If you have a multi-node Greenplum setup then uncomment `post_hook = greenplum.py`.
+
+7. From the `madlib` directory run the Python install command. This step deploys MADlib libraries into the target directories:
+```bash
+     $> python setup.py install
+```
+
+8. Now that the python libraries are installed and the database is ready, it's time to build the database extensions and install them.  
+**Note!** : If you uncommented `post_hook = greenplum.py` you will be asked for a full path to your `host_file` to automatically deploy C shared objects on your Greenplum cluster. Find your `host_file` location before running this:
 ```bash
      $> export CFLAGS="-L$GPHOME/ext/python/lib/ -L$GPHOME/lib/"
      $> export C_INCLUDE_PATH=$GPHOME/include/
      $> madpack install
 ```
-**Note!** : If you used `post_hook = greenplum.py` you will be asked for a full path to your `host_file` to automatically deploy C shared objects on your Greenplum cluster.
 
-8. To test your installation you can run the following command to list all the functions installed in your MADlib designated schema:
+9. To test your installation you can run the following command to list all the functions installed in your MADlib designated schema:
 ```bash
-     psql -d <database_name> -c "\df <target_schema>.*"
+     psql -d <db_name> -c "\df <schema_name>.*"
 ```
