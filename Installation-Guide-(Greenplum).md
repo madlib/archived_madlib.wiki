@@ -47,10 +47,10 @@ Note!: If you are using a Mac you are probably missing `wget`. You can either in
 ```bash
      $> vi madpy/Config.yml
 ```
-* Note #1: Make sure to verify `connect_args`.
-* Note #2: Set `target_schema` or leave default.
-* Note #3: Uncomment `prep_flags: -DGREENPLUM`.
-* Note #4: If you have a multi-node Greenplum setup then uncomment `post_hook = greenplum.py`.
+    * Note #1: Make sure to verify `connect_args`.
+    * Note #2: Set `target_schema` or leave default.
+    * Note #3: Uncomment `prep_flags: -DGREENPLUM`.
+    * Note #4: If you have a multi-node Greenplum setup then uncomment `post_hook = greenplum.py`.
 
 7. From the `madlib` directory run the Python install command. This step deploys MADlib libraries into the target directories:
 ```bash
