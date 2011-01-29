@@ -48,7 +48,7 @@ Note!: If you are using a Mac you are probably missing `wget`. You can either in
      $> vi madpy/Config.yml
 ```
     * Note #1: Make sure to verify `connect_args`.
-    * Note #2: Set `target_schema` or leave default.
+    * Note #2: Set `target_schema` according to step 2b).
     * Note #3: Uncomment `prep_flags: -DGREENPLUM`.
     * Note #4: If you have a multi-node Greenplum setup then uncomment `post_hook = greenplum.py`.
 
