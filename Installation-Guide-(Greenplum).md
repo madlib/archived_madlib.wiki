@@ -1,11 +1,17 @@
 ### Prerequisites:
-1. Database: PostgreSQL, Greenplum
+The following software must be installed before proceeding with the **Installation Steps**:
+1. Database: Greenplum 3.3 or higher
 2. Other software: LAPACK (http://www.netlib.org/lapack/)
 
 ### Installation Steps:
-These instructions assume you have your database installed in `$GPHOME`, and you have access to the database installation user account (example: `gpadmin` for Greenplum).
+These instructions assume your database is installed in `$GPHOME`, and you have sudo access to the database installation user account (default: `gpadmin`).
 
-1. First make sure you have Python `setuptools` installed. To install it log into your `gpadmin` account, source `greenplum_path.sh`, and run the following:
+1. Login to the master server using `gpadmin` account and set Greenplum environment:
+```bash
+     $> $GPHOME/greenplum_path.sh
+```
+
+2. Make sure you have Python `setuptools` installed:
 ```bash
      $> cd /tmp
      $> wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
