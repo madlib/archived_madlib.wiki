@@ -69,3 +69,5 @@ Note!: If you are using a Mac you are probably missing `wget`. You can either in
 ```bash
      psql -d <db_name> -c "\df <schema_name>.*"
 ```
+
+10. Done. Visit [MADlib User Documentation](http://doc.madlib.net) for more info.
