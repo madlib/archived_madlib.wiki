@@ -45,7 +45,7 @@ Note!: If you are using a Mac you are probably missing `wget`. You can either in
      $> vi madpy/Config.yml
 ```
     * Note #1: Make sure to verify `connect_args`.
-    * Note #2: Set `target_schema` or leave default.
+    * Note #2: Set `target_schema` according to step 2b).
 
 7. From the `madlib` directory run the Python install command. This step deploys MADlib libraries into the target directories:
 ```bash
