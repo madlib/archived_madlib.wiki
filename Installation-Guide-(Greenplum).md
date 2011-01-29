@@ -1,10 +1,10 @@
-### Prerequisites:
+## Prerequisites:
 The following software must be installed before proceeding with the **Installation Steps**:
 
 * Database: Greenplum 3.3 or higher
 * Other software: LAPACK (http://www.netlib.org/lapack/)
 
-### Installation Steps:
+## Installation Steps:
 These instructions assume your database is installed in `$GPHOME`, and you have sudo access to the database installation user account (default: `gpadmin`).
 
 1. Login to the master server using `gpadmin` account and set Greenplum environment:
