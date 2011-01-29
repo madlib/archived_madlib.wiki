@@ -34,7 +34,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
      $> wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg#md5=bfa92100bd772d5a213eedd356d64086
      $> sh setuptools-0.6c11-py2.6.egg
 ```
-**Note!** : If you are using a Mac you are probably missing `wget`. You can either install it or just copy the above link to your browser and download setuptools egg file. Then go to the download directory and run `sh setuptools-0.6c11-py2.6.egg`.
+Note!: If you are using a Mac you are probably missing `wget`. You can either install it or just copy the above link to your browser and download setuptools egg file. Then go to the download directory and run `sh setuptools-0.6c11-py2.6.egg`.
 
 4. Install the following python libraries used by the madlib installer. 
 ```bash
@@ -47,10 +47,10 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 ```bash
      $> vi madpy/Config.yml
 ```
-**Note #1** : Make sure to verify `connect_args`.
-**Note #2** : Set `target_schema` or leave default.
-**Note #3** : Uncomment `prep_flags: -DGREENPLUM`.
-**Note #4** : If you have a multi-node Greenplum setup then uncomment `post_hook = greenplum.py`.
+Note #1: Make sure to verify `connect_args`.
+<br>Note #2: Set `target_schema` or leave default.
+<br>Note #3: Uncomment `prep_flags: -DGREENPLUM`.
+<br>Note #4: If you have a multi-node Greenplum setup then uncomment `post_hook = greenplum.py`.
 
 7. From the `madlib` directory run the Python install command. This step deploys MADlib libraries into the target directories:
 ```bash
