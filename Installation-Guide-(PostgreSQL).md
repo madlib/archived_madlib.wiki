@@ -52,8 +52,7 @@ Note!: If you are using a Mac you are probably missing `wget`. You can either in
      $> python setup.py install
 ```
 
-8. Now that the python libraries are installed and the database is ready, it's time to build the database extensions and install them.  
-**Note!** : If you uncommented `post_hook = greenplum.py` you will be asked for a full path to your `host_file` to automatically deploy C shared objects on your Greenplum cluster. Find your `host_file` location before running this:
+8. Now that the python libraries are installed and the database is ready, it's time to build the database extensions and install them:
 ```bash
      $> export C_INCLUDE_PATH=$PGHOME/include/
      $> madpack install
