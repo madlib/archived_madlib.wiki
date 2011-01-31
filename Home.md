@@ -2,8 +2,8 @@
 
 **For Users:**
 
-* [[Installation Guide (Greenplum)|https://github.com/madlib/madlib/wiki/Installation-Guide-%28Greenplum%29]]
-* [[Installation Guide (PostgreSQL)|https://github.com/madlib/madlib/wiki/Installation-Guide-%28PostgreSQL%29]]
+* [[Installation Guide (Greenplum)]]
+* [[Installation Guide (PostgreSQL)]]
 * [[User Documentation|http://doc.madlib.net]]
 
 **For Developers:**
