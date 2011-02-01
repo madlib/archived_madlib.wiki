@@ -1,7 +1,7 @@
 ## Prerequisites:
 The following software must be installed before proceeding with the **Installation Steps**:
 
-* Database: Greenplum 8.2 or higher
+* Database: PostgreSQL 8.2 or higher
 * Other software: LAPACK (http://www.netlib.org/lapack/)
 
 ## Installation Steps:
