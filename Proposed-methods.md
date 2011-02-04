@@ -23,4 +23,5 @@ Graph algorithms (e.g. for social network analysis)
 * cluster coefficients (Joe has a naive SQL implementation, but one can do much better)
 * PageRank (we have a Greenplum MapReduce implementation)
 * [[centrality metrics|http://en.wikipedia.org/wiki/Centrality]]
-etc.
+
+Sampling methods.
