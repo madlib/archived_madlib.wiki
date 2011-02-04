@@ -16,6 +16,7 @@
 * [[Thoughts on API]]
 * [[Testing Procedures]]
 * [[Semantic Versioning|http://semver.org]]
+* [[OS Platform Tests]]
 
 **Other Threads:**
 
