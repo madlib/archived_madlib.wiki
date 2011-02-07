@@ -15,7 +15,7 @@
 
 ### AutoStart: 
 
-* Guide: http://blog.bitcab.com/2010/02/auto-start-atlassian-fisheyecrucible-on.html
+* Guide: [[auto-start-atlassian-fisheyecrucible|http://blog.bitcab.com/2010/02/auto-start-atlassian-fisheyecrucible-on.html]]
 * /etc/init.d/fisheye
 ```
 #!/bin/bash
