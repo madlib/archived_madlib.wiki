@@ -69,3 +69,45 @@
   * keep working through examples to understand tradeoffs
   * try to boil out distinguishing features: e.g. via type signatures of the code, e.g. via computational patterns like iteration/recursion, etc.
   * eventually we need a set of Guiding Principles for the next person writing a routine: help them figure out which style to use.
+
+## Tues 9/20/2010
+
+- Attendees:     Joe, Steven, Gavin, Aleks
+- Purpose:         Initial discussion on the high-level and technical aspects of the MAD lib project.
+
+### Project vision:
+
+Goal: The general goal is to create a public forum for collaborating on in-database analytics. For Greenplum, there is a subsidiary goal: to promote the concept of Greenplum as a platform for MAD analytics.
+
+Phase I:
+* initial set of in-database analytical functions/recipes 
+  (approximate counting, k-means clustering, logistic regression, linear regression, random sampling, maybe sparse vectors)
+* standards and structure defined: directory structure, tests and documentation, naming standards, etc.
+* simple package mgmt: install/uninstall/versioning capabilities
+* limited audience: some GP folks, some faculty and students, some business users
+    
+Phase II:
+* including community contributions 
+* increasing audience to more academic and business users
+* marketing activities to solicit feedback and new requirements
+* implementing more complex package management 
+* extending to other platforms
+* defining a MAD lib benchmark (performance and scalability)
+* ready for broader Greenplum marketing promotion of MAD lib
+
+### Action items - leading to a Technical Design Document:
+
+1. Defining package management -(hacking PGXS to serve both PostgreSQL and GP platforms for now)- based on an existing solution like python distutils or RubyGems.  I think as a group we're relatively agnostic, though it'd be good to stick with a well-supported language toolchain for Postgres (hence Perl/Python are nice choices, Ruby/R secondary choices.)  
+
+2. Defining directory structure, installation targets/schema.
+3. Defining coding standards ( C: Postgres style, SQL ?, other langs ? )
+4. Defining documentation: HTML and PDF targets.
+5. Defining testing approach.
+6. Defining the MAD lib ‘API’
+
+### Help from Gavin:
+
+* Dig up / record existing ideas on package management in Postgres 
+* Give an overview of coding style, documentation style, testing style, open source style that I’m going to recommend for the project 
+* Basic outline of what I think we should do on package management 
+* Overview of PGXS and proposal for directory layout
