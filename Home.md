@@ -21,7 +21,6 @@
 **Other Threads:**
 
 * [[Minutes]]
-* [[Technical-Design]]
 * [[Older PackMan Notes|Package Manager Notes]]
 * [[VPS OS Setup]]
 * [[Proposed-methods]] for future development
