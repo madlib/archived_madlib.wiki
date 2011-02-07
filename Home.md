@@ -23,5 +23,5 @@
 * [[Minutes]]
 * [[Technical-Design]]
 * [[Older PackMan Notes|Package Manager Notes]]
-* [[VPS setup]]
+* [[VPS Setup]]
 * [[Proposed-methods]] for future development
