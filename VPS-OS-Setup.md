@@ -31,7 +31,7 @@ prog=crucible
 pidfile=/var/lock/subsys/crucible
 
 start() {
-echo -n $"Starting $prog: "
+echo -n $"\nStarting $prog: "
 if [ "x$USER" != "x$CRUCIBLE_USER" ]; then
 su - $CRUCIBLE_USER -c "$CRUCIBLE_HOME/fisheyectl.sh start"
 else
@@ -45,7 +45,7 @@ sleep 3
 return $RETVAL
 }
 stop() {
-echo -n $"Shutting down $prog: "
+echo -n $"\nShutting down $prog: "
 if [ "x$USER" != "x$CRUCIBLE_USER" ]; then
 su - $CRUCIBLE_USER -c "$CRUCIBLE_HOME/fisheyectl.sh stop"
 else
