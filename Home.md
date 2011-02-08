@@ -12,7 +12,7 @@
 * [[Dev Status|Development Status]]
 * [[To Do List (by method)]]
 * [[New Method Checklist (todo)|Development Checklist]]
-* [[HowTo : document your method (Doxygen)]]
+* [[HowTo : document your method on Doxygen|Documentation-Guide-(Doxygen)]]
 * [[HowTo : use MADlib package manager |PackMan]]
 * [[HowTo : comply with SQL API|SQL API]]
 * [[HowTo : write your tests|Testing Procedures]]
