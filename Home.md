@@ -5,7 +5,7 @@
 * [[Installation Guide (Greenplum)]]
 * [[Installation Guide (PostgreSQL)]]
 * [[User Documentation|http://doc.madlib.net]]
-* [[Bug Reporting (TODO)]]
+* [[Bug Reporting (TODO)|Bug Reporting]]
 
 **For Developers:**
 
@@ -23,10 +23,10 @@
 * [[Dev Status|Development Status]]
 * [[To Do List (by method)]]
 * [[OS-Port Matrix|OS-Port-Matrix]]
-* [[Automated Regression Tests (TODO)]]
+* [[Automated Regression Tests (TODO)|Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods & Feature Requests|Proposed Methods]] 
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
-* [[IT Infrastructure (TODO)]]
+* [[IT Infrastructure (TODO)|IT Infrastructure]]
 * [[VPS Configuration]]
 * [[Minutes]]
