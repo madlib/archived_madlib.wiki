@@ -1,4 +1,4 @@
-### Welcome to the MADlib-Contrib wiki!
+### Welcome to the MADlib wiki!
 
 **For Users:**
 
