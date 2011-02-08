@@ -5,13 +5,13 @@
 * [[Installation Guide (Greenplum)]]
 * [[Installation Guide (PostgreSQL)]]
 * [[User Documentation|http://doc.madlib.net]]
-* [[Bug Reporting]]
+* [[Bug Reporting (TODO)]]
 
 **For Developers:**
 
 * [[Dev Status|Development Status]]
 * [[To Do List (by method)]]
-* [[New Method Checklist (todo)|Development Checklist]]
+* [[New Method Checklist (TODO)|Development Checklist]]
 * [[HowTo : document your method on Doxygen|Documentation-Guide-(Doxygen)]]
 * [[HowTo : use MADlib package manager |PackMan]]
 * [[HowTo : comply with SQL API|SQL API]]
@@ -21,7 +21,7 @@
 **General:**
 
 * [[Minutes]]
-* [[Automated Regression Tests]]
+* [[Automated Regression Tests (TODO)]]
 * [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods & Feature Requests|Proposed Methods]] 
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
