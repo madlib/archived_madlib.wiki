@@ -13,7 +13,7 @@
 * [[New Method Checklist (TODO)|Development Checklist]]
 * [[Design Patterns & Best Practices (TODO)|Design Patterns & Best Practices]]
 * [[HowTo : document your method on Doxygen (TODO)|Documentation-Guide-(Doxygen)]]
-* [[HowTo : use MADlib package manager|PackMan]]
+* [[HowTo : use MADlib package manager|PackMan Guide]]
 * [[HowTo : comply with SQL API (TODO)|SQL API]]
 * [[HowTo : write your tests (TODO)|Testing Procedures]]
 * [[HowTo : follow the code style (TODO)|Code Style Guide]]
