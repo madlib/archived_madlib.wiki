@@ -9,10 +9,11 @@
 
 **For Developers:**
 
-* [[Contributor's Guide (TODO)]]
+* [[Contributor's Guide (TODO)|Contributor's Guide]]
 * [[Dev Status|Development Status]]
 * [[To Do List (by method)]]
 * [[New Method Checklist (TODO)|Development Checklist]]
+* [[Design Patterns & Best Practices (TODO)|Design Patterns & Best Practices]]
 * [[HowTo : document your method on Doxygen|Documentation-Guide-(Doxygen)]]
 * [[HowTo : use MADlib package manager |PackMan]]
 * [[HowTo : comply with SQL API|SQL API]]
