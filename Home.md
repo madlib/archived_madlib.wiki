@@ -17,11 +17,12 @@
 * [[HowTo : use MADlib package manager |PackMan]]
 * [[HowTo : comply with SQL API|SQL API]]
 * [[HowTo : write your tests|Testing Procedures]]
-* [[OS-Port Matrix|OS-Port-Matrix]]
 
 **General:**
 
 * [[Minutes]]
+* [[Code Style Guide]]
+* [[OS-Port Matrix|OS-Port-Matrix]]
 * [[Automated Regression Tests (TODO)]]
 * [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods & Feature Requests|Proposed Methods]] 
