@@ -18,6 +18,7 @@
 * [[Testing Procedures]]
 * [[Semantic Versioning|http://semver.org]]
 * [[OS-Port Tests]]
+* [[Automated Regression Tests]]
 
 **Other Threads:**
 
