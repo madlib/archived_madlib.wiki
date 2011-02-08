@@ -1,3 +1,5 @@
+[[Thoughts on Madlib API (Nov 2010)]]
+
 This is just a high level summary of what we need to define:
 
 1. Single table scan methods (UDFs or UDAs):
