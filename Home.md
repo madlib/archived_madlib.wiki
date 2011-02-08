@@ -17,11 +17,11 @@
 * [[HowTo : use MADlib package manager |PackMan]]
 * [[HowTo : comply with SQL API|SQL API]]
 * [[HowTo : write your tests|Testing Procedures]]
+* [[HowTo : follow the code style|Code Style Guide]]
 
 **General:**
 
 * [[Minutes]]
-* [[Code Style Guide]]
 * [[OS-Port Matrix|OS-Port-Matrix]]
 * [[Automated Regression Tests (TODO)]]
 * [[Semantic Versioning|http://semver.org]]
