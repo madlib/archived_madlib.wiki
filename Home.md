@@ -16,7 +16,7 @@
 * [[HowTo : use MADlib package manager |PackMan]]
 * [[HowTo : comply with SQL API|SQL API]]
 * [[HowTo : write your tests|Testing Procedures]]
-* [[OS-Port Matrix]]
+* [[OS-Port Matrix|OS-Port-Matrix]]
 
 **General:**
 
