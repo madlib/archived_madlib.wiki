@@ -17,7 +17,7 @@
 * [[HowTo : use MADlib package manager |PackMan]]
 * [[HowTo : comply with SQL API|SQL API]]
 * [[HowTo : write your tests|Testing Procedures]]
-* [[HowTo : follow the code style|Code Style Guide]]
+* [[HowTo : follow the code style (TODO)|Code Style Guide]]
 
 **General:**
 
