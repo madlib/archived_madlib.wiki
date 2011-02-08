@@ -12,17 +12,16 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
      $> $GPHOME/greenplum_path.sh
 ```
 
-2. Prepare your database and schema designated for MADlib installation:
-
-    a) If the database does not exist, create it: 
+1. Prepare your database and schema designated for MADlib installation:
+    1. If the database does not exist, create it: 
 ```bash
      $> createdb <db_name>
 ```
-    b) Create target schema: 
+    1. Create target schema: 
 ```sql
      sql> CREATE SCHEMA <schema_name>;  
 ```
-    c) Create database languages: 
+    1. Create database languages: 
 ```sql
      sql> CREATE LANGUAGE plpgsql;  
      sql> CREATE LANGUAGE plpythonu;  
