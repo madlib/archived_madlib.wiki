@@ -25,7 +25,7 @@
 * [[OS-Port Matrix|OS-Port-Matrix]]
 * [[Automated Regression Tests (TODO)|Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
-* [[Proposed Methods & Feature Requests|Proposed Methods]] 
+* [[Proposed Methods|Proposed Methods]] 
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
 * [[IT Infrastructure (TODO)|IT Infrastructure]]
 * [[VPS Configuration]]
