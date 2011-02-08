@@ -9,6 +9,7 @@
 
 **For Developers:**
 
+* [[Contributor's Guide (TODO)]]
 * [[Dev Status|Development Status]]
 * [[To Do List (by method)]]
 * [[New Method Checklist (TODO)|Development Checklist]]
