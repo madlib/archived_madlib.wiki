@@ -23,6 +23,7 @@
 
 * [[Minutes]]
 * [[Older PackMan Notes|Package Manager Notes]]
-* [[VPS OS Setup]]
 * [[Proposed Methods & Feature Requests|Proposed Methods]] 
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
+* [[IT Infrastructure]]
+* [[VPS Configuration]]
