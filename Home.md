@@ -23,5 +23,5 @@
 * [[Minutes]]
 * [[Older PackMan Notes|Package Manager Notes]]
 * [[VPS OS Setup]]
-* [[Feature Requests]] to be moved to JIRA
+* [[Proposed Methods]] to be moved to JIRA
 * [[0.1beta Project Plan]]
