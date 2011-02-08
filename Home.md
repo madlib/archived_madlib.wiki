@@ -10,19 +10,18 @@
 **For Developers:**
 
 * [[Contributor's Guide (TODO)|Contributor's Guide]]
-* [[Dev Status|Development Status]]
-* [[To Do List (by method)]]
 * [[New Method Checklist (TODO)|Development Checklist]]
 * [[Design Patterns & Best Practices (TODO)|Design Patterns & Best Practices]]
-* [[HowTo : document your method on Doxygen|Documentation-Guide-(Doxygen)]]
-* [[HowTo : use MADlib package manager |PackMan]]
-* [[HowTo : comply with SQL API|SQL API]]
-* [[HowTo : write your tests|Testing Procedures]]
+* [[HowTo : document your method on Doxygen (TODO)|Documentation-Guide-(Doxygen)]]
+* [[HowTo : use MADlib package manager|PackMan]]
+* [[HowTo : comply with SQL API (TODO)|SQL API]]
+* [[HowTo : write your tests (TODO)|Testing Procedures]]
 * [[HowTo : follow the code style (TODO)|Code Style Guide]]
 
-**General:**
+**General Info:**
 
-* [[Minutes]]
+* [[Dev Status|Development Status]]
+* [[To Do List (by method)]]
 * [[OS-Port Matrix|OS-Port-Matrix]]
 * [[Automated Regression Tests (TODO)]]
 * [[Semantic Versioning|http://semver.org]]
@@ -30,3 +29,4 @@
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
 * [[IT Infrastructure (TODO)]]
 * [[VPS Configuration]]
+* [[Minutes]]
