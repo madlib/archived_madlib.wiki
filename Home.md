@@ -14,7 +14,7 @@
 * [[New Method Checklist - Needs review...|Development Checklist]]
 * [[Documentation Guide (Doxygen)]]
 * [[Using PackMan|PackMan]]
-* [[Thoughts on API]]
+* [[SQL API]]
 * [[Testing Procedures]]
 * [[Semantic Versioning|http://semver.org]]
 * [[OS-Port Tests]]
