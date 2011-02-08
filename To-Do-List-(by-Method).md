@@ -34,3 +34,6 @@
 
 ### Logistic Regression:
 - Add measures for the goodness of fit
+
+### Sketches
+- Add raw fmsketch and mfvsketch methods, and client-side python to parse it.  This will allow the sketches to be pre-materialized and used in clients (e.g. Wrangler)
