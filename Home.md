@@ -25,5 +25,5 @@
 * [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods & Feature Requests|Proposed Methods]] 
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
-* [[IT Infrastructure]]
+* [[IT Infrastructure (TODO)]]
 * [[VPS Configuration]]
