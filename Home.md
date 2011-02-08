@@ -10,19 +10,19 @@
 **For Developers:**
 
 * [[Dev Status|Development Status]]
-* [[To Do List (by Method)]]
-* [[New Method Checklist - Needs review...|Development Checklist]]
-* [[Documentation Guide (Doxygen)]]
-* [[Using PackMan|PackMan]]
-* [[SQL API]]
-* [[Testing Procedures]]
-* [[Semantic Versioning|http://semver.org]]
-* [[OS-Port Tests]]
-* [[Automated Regression Tests]]
+* [[To Do List (by method)]]
+* [[New Method Checklist (todo)|Development Checklist]]
+* [[HowTo : document your method (Doxygen)]]
+* [[HowTo : use MADlib package manager |PackMan]]
+* [[HowTo : comply with SQL API|SQL API]]
+* [[HowTo : write your tests|Testing Procedures]]
+* [[OS-Port Matrix]]
 
-**Other Threads:**
+**General:**
 
 * [[Minutes]]
+* [[Automated Regression Tests]]
+* [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods & Feature Requests|Proposed Methods]] 
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
 * [[IT Infrastructure]]
