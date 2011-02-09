@@ -5,7 +5,8 @@
 
 ### Scripts:
 
-* /var/www/html (whole directory)
+* /var/www/html 
+* /var/www/cgi-bin
 
 ### Software:
 
