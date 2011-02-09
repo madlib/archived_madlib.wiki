@@ -1,9 +1,3 @@
-Synopsis: method (author) : task = % completed
-
-
-[Done]
-
-
 [Started]
 
 <table border="2">
@@ -82,8 +76,4 @@ Synopsis: method (author) : task = % completed
 </tr>
 </table>
 
-
-[To Do]
-
-* **random sampling** (Eugene) 
-* **decision trees** (Eugene)
+[Done]
