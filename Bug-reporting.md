@@ -1,6 +1,10 @@
-We need your feedback, so if you find a bug, would like to suggest an improvement or create a feature request follow the steps below to let us know...
+We need your feedback, so if you 
+* find a bug, 
+* would like to suggest an improvement 
+* or create a feature request 
+follow the steps below to let us know...
 
-You need start with creating an account or loggin in to [[MADlib JIRA|http://jira.madlib.net]]. Then...
+You need start with creating an account or loggin in to [[MADlib JIRA|http://jira.madlib.net]]. Then:
 
 ### To report a bug:
 
