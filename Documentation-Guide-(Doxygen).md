@@ -4,7 +4,7 @@
 - Current features:
     - Translate CREATE FUNCTION and CREATE AGGREGATE statements into empty C++ function definitions
     - Both inline (C-style) comments of the form `/** ... */` and end-of-line comments of the form `--! ...\n` are recognized as Doxygen comments
-    - Since PostgreSQL/GP disallow labeling the arguments of aggregate functions, the filter will automatically uncomment C-style comment that start with `/*+` (currently only at spots where it makes sense). The same can be used for default arguments (not supported by Greenplum or PostgreSQL <= 8.2). Example
+    - Since PostgreSQL and GP disallow labeling the arguments of aggregate functions, the filter will automatically uncomment C-style comments that start with `/*+` (currently only at spots where it makes sense). The same can be used for default arguments (not supported by Greenplum or PostgreSQL <= 8.2). Example
         :
             CREATE AGGREGATE fancyAggregate(/*+ "identifierA" */ INTEGER) ( ... )
             CREATE FUNCTION amazingFn(val DOUBLE PRECISION /*+ DEFAULT .01 */) RETURNS INTEGER ...
