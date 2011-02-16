@@ -5,8 +5,9 @@ We need your feedback, so if you
 * or create a feature request 
 follow the steps below to let us know.
 
-### Start with
-creating an account or loggin into [[MADlib JIRA|http://jira.madlib.net]]. Then:
+### Start by
+loggin into [[MADlib JIRA|http://jira.madlib.net]]. If you don't have an account yet - you can create one yourself. 
+Then:
 
 ### To report a bug:
 
