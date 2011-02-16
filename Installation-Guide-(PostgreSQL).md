@@ -35,8 +35,9 @@ Note!: If you are using a Mac you are probably missing `wget`. You can either in
 
 4. Install the following python libraries used by the madlib installer. 
 ```bash
-     $> $PGHOME/ext/python/bin/easy_install argparse hashlib sqlparse pygresql pyyaml
+     $> $GPHOME/ext/python/bin/easy_install argparse sqlparse hashlib
 ```
+Note!: If you notice an error during hashlib module installation just ignore it.
 
 5. Download and uncompress madlib repository from `https://github.com/madlib/madlib/archives/master` or use git to clone it from `git@github.com:madlib/madlib.git`.
 
