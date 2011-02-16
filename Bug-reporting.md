@@ -5,8 +5,8 @@ We need your feedback, so if you
 * or create a feature request 
 follow the steps below to let us know...
 
-### Start 
-by creating an account or loggin into [[MADlib JIRA|http://jira.madlib.net]]. Then:
+### Start with
+creating an account or loggin into [[MADlib JIRA|http://jira.madlib.net]]. Then:
 
 ### To report a bug:
 
@@ -18,6 +18,4 @@ by creating an account or loggin into [[MADlib JIRA|http://jira.madlib.net]]. Th
 * Create a new issue >> **New Fature**.
 * Fill in the required (and optional) fields.
 
-Click CREATE and wait for an email conformation. Thanks for your feedback!
-
-
+Submit the issue and wait for an email confirmation. Thanks for your feedback!
