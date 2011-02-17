@@ -1,19 +1,90 @@
-[[Thoughts on Madlib API (Nov 2010)]]
 
-This is just a high level summary of what we need to define:
+### Introduction
 
-1. Single table scan methods (UDFs or UDAs):
-   * Parameters: passed in the function call (example: column name)
-   * Data Input: table/view in the FROM clause
-   Not much to define here really.
+The purpose of this document is to define the SQL Interface for MADlib 
+algorithms. It should be used as a reference guide by MADlib developers.
+    
+### General Naming Conventions
 
-2. Driver functions for complex algorithms:
-   * Parameters: (to be defined...)
-   * Data Input: table/view (to be defined...)
-   * Data Output: 
-     - when the out put is small it could be sent to a predefined table (madlib.<method>_results) or just to the screen. (to be defined...)
-     - new table(s) for each run in a specified schema (to be defined...) - example in k-means, this works better if the result set may be large
-     - we need to be careful about concurrent invocations and the way that new tables are named.
+* Schema
+    
+All installed database objects should be created in the default MADlib 
+schema. Always use `MADLIB_SCHEMA` as the prefix for MADlib db objects. 
+This literal will be replaced during the installation with the user 
+configured target schema name.
+      
+* Database Objects (tables, views, datatypes etc.)
 
-- generic type/table/column validation
-- logging standards
+Should be named using lower case characters separated with an underscore.      
+    
+* Functions/Aggregates
+    
+Should be named using lower case characters separated with an underscore.
+      
+Routines specific to a particular MADlib module ideally should have an 
+acronym of this module as the prefix (e.g. Naive-Bayes classification 
+function can start with "nb_", multiple linear regression with "mregr_").
+      
+General purpose routines should be named without a reference to the source
+module. They should be placed inside one of the support modules. Example:
+function "argmax (integer key, float8 value)".
+      
+* Function Parameters
+    
+Should be named using lower case characters separated with an underscore.      
+    
+### Function name overloading:
+
+    This applies to both single pass user defined functions (UDAs, UDFs) 
+    as well as the multi-pass UDFs (driver functions).
+
+    * Should use the overloading mechanism for different argument data types.
+
+      Example: function F1 from module M1 can have the following versions:
+      
+        Text data type version:
+        - madlib.m1_f1( argset1 TEXT)
+
+        Numberic data type version:
+        - madlib.m1_f1( argset1 BIGINT)
+        - madlib.m1_f1( argset1 FLOAT)
+        etc.
+      
+    * Should use the overloading mechanism for different sets of parameters.
+    
+      Example: if (reqarg1, ..., reqargN) is a set of required parameters for
+      function F1 from module M1, then the following definitions are correct:
+    
+        Required argument set only version:
+        - madlib.m1_f1( reqarg1, ..., reqargN)
+        
+        Optional argument set version:
+        - madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
+        
+4) Multi-pass user defined functions (UDFs)
+
+    * Should follow the naming conventions.
+    
+    * Can be overloaded, by using pl/Python wrappers around the main Python 
+      function.
+    
+    * Input:
+    
+        - Parameters: 
+        
+          Should be supplied individually in the function call, example:            
+          `SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)'
+          
+        - Data:
+        
+          Data is usually passed to the function in the form of a reference to
+          a user table or a view.
+    
+    
+    * Output:
+
+5) Logging Style
+
+6) Parameter Validation
+
+7) Multi-user execution
