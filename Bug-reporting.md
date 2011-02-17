@@ -19,5 +19,5 @@ Then:
 * Create a new issue >> **New Fature**.
 * Fill in the required (and optional) fields.
 
-###Submit 
-the issue and wait for an email confirmation. Thanks for your feedback!
+### Submit the issue.
+And you should receive an email confirmation. Thanks for your feedback!
