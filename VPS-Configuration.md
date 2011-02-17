@@ -18,3 +18,4 @@
 
 * Guide: [[auto-start-atlassian-fisheyecrucible|http://blog.bitcab.com/2010/02/auto-start-atlassian-fisheyecrucible-on.html]]
 * /etc/init.d/fisheye
+* /etc/init.d/jira
