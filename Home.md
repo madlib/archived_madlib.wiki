@@ -28,6 +28,5 @@
 * [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods|Proposed Methods]] 
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
-* [[IT Infrastructure (TODO)|IT Infrastructure]]
 * [[VPS Configuration]]
 * [[Minutes]]
