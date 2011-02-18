@@ -70,11 +70,10 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
         
 ### 4. Multi-pass user defined functions (UDFs)
 
-**4.1.** Should follow the naming conventions.
-    
-**4.2.** Can be overloaded, by using pl/Python wrappers around the main Python function.
+* Should follow the naming conventions.    
+* Follow the function overloading rules, by using pl/Python wrappers around the main Python function.
    
-**4.3.** Input Definition:
+**4.1.** Input Definition:
     
 * **Arguments:** should be supplied individually in the function call, example:            
 ```sql
@@ -94,7 +93,7 @@ z TEXT,
 ```
   * Should be validated inside the function by using helper module (to be defined - maybe plpy.py).
     
-**4.4. Output Definition:**
+**4.2. Output Definition:**
 
 * _Summary:_             
 ```
