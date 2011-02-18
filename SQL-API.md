@@ -1,16 +1,16 @@
 ### 1. Introduction
 
 The purpose of this document is to define the SQL Interface for MADlib 
-algorithms. It should be used as a reference guide by MADlib developers.
+algorithms. It should be used as a guide by MADlib developers.
     
 ### 2. General Naming Conventions
 
 **2.1. Schema**
 
-  All installed database objects should be created in the default MADlib 
-  schema. Always use `MADLIB_SCHEMA` as the prefix for MADlib db objects. 
-  This literal will be replaced during the installation with the user 
-  configured target schema name.
+  All database objects should be created in the default MADlib 
+  schema. Always use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc. 
+  This literal will be replaced during the installation with the target schema name 
+  (configured by the user in `Config.yml`).
       
 **2.2. Database Objects** (tables, views, datatypes etc.)
 
