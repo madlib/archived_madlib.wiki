@@ -88,7 +88,8 @@ _**NOTE**: If function name overloading is not available on a particular DB plat
 * Should follow the naming conventions described in (2).    
 * Should follow the function overloading rules as described in (3). On Greenplum and PostgreSQL this can be achieved by using pl/Python wrapper UDFs around the same main Python code. 
    
-### Input Definition:
+### 4.1. Input Definition
+***      
     
 **Arguments** should be supplied individually in the function calls, for example:            
 ```sql
@@ -111,7 +112,8 @@ TABLE|VIEW (
 def validate_column( relation_name, column_name, data_type) returns Boolean
 ```
     
-### Output Definition:
+### 4.2. Output Definition
+***      
 
 **Execution Summary**             
 
@@ -154,8 +156,8 @@ Time elapsed: 0 minutes 5 seconds.
 
 **Output Structure for Large Data Set**
 
-When dealing with **large** output it's better to direct it into a separate user defined table located 
-in `madlib` schema. This table should be created during the execution of the function and it's name should be 
+When dealing with **large** output it's better to direct it into a separate user defined table. 
+This table should be created during the execution of the function and it's name should be 
 returned in the output summary for easy retrieval. This table (or set of tables) must have a unique name in order 
 to avoid collisions with existing database tables. See (7) for more information on this. 
 
@@ -170,16 +172,47 @@ Parameters:
  - run_id = test1
  - output_schema = my_schema
 Results: 
- - 10 centroids (goodness of fit = 2.9787570001).
+ - analysis based on a sample (9200 out of 10000 points)
+ - generated 10 centroids (goodness of fit = 2.9787570001)
  - table: my_schema.kmeans_out_centroids_test1
  - table: my_schema.kmeans_out_points_test1
 Time elapsed: 0 minutes 10 seconds.
 ```
 
-## 5. Logging Style
+### 4.3. Logging Style
 ***      
 
-## 6. Parameter Validation
+* **ERROR**
+
+If the function encounters a problem it should raise an ERROR using `plpy.error( message)` function. This will ensure 
+the proper end of the execution and error propagation to the calling environment.
+
+* **INFO**
+
+During SQL command line execution of long running functions it may be useful to generate some log output to indicate 
+the current state of the process. This log information could be potentially lost if the SQL calls are generated from
+automated scripts or GUI tools, so it should not carry any critical information which is not included in execution summary.
+Use `plpy.info( message)` function to properly generate information log. Example:
+
+```sql
+SQL> select madlib.kmeans_run( 'my_schema.data_set_1', 10, 1, 'run1', 'my_schema');
+INFO: Parameters:
+INFO:  * k = 10 (number of centroids)
+INFO:  * input_table = my_schema.data_set_1
+INFO:  * goodness = 1 (GOF test on)
+INFO:  * run_id = run1
+INFO:  * output_schema = my_schema
+INFO: Seeding 10 centroids...
+INFO: Using sample data set for analysis... (9200 out of 10000 points)
+INFO: ...Iteration 1
+INFO: ...Iteration 2
+INFO: Exit reason: fraction of reassigned nodes is smaller than the limit: 0.001
+INFO: Expanding cluster assignment to all points...
+INFO: Calculating goodness of fit...
+...
+```
+
+### 4.4. Parameter Validation
 ***      
 
 * Simple Arguments:
@@ -190,7 +223,7 @@ Time elapsed: 0 minutes 10 seconds.
   * Data Size
   * Expected structure
 
-## 7. Multi-User and Parallel Execution
+### 4.5. Multi-User and Parallel Execution
 ***  
 
 * Get a Uniqe ID for output names    
