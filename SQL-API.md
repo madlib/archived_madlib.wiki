@@ -77,7 +77,7 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
     
 * _Arguments:_ should be supplied individually in the function call, example:            
 ```sql
-SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)
+SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)...
 ```
           
 * _Data:_ should passed to the function in the form of a reference to
@@ -86,10 +86,12 @@ a user table or a view, which:
   * Can be located in any schema as long as user executing the function has the read permissions.
   * Should be defined in the method specification, for example:
 ```sql
-x INT, 
-y FLOAT, 
-z TEXT, 
-... 
+TABLE|VIEW (
+  x INT, 
+  y FLOAT, 
+  z TEXT, 
+  ... 
+)
 ```
   * Should be validated inside the function by using helper module (to be defined - maybe plpy.py).
     
