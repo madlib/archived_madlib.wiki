@@ -13,7 +13,7 @@
 * [[Contributor's Guide (TODO)|Contributor's Guide]]
 * [[New Method Checklist (TODO)|Development Checklist]]
 * [[Design Patterns & Best Practices (TODO)|Design Patterns & Best Practices]]
-* [[HowTo : SQL API (TODO)|SQL API]]
+* [[HowTo : SQL API (Under Construction)|SQL API]]
 * [[HowTo : Doxygen documentation (TODO)|Documentation-Guide-(Doxygen)]]
 * [[HowTo : MADlib package manager|PackMan Guide]]
 * [[HowTo : regression/unit tests (TODO)|Testing Procedures]]
