@@ -40,12 +40,12 @@ as well as the multi-pass UDFs (driver functions).
 **3.1.** Should use the overloading mechanism for different argument data types.
 Example: function F1 from module M1 can have the following versions:
       
-* Text data type version:
+* Text data type example:
 ```sql
 madlib.m1_f1( argset1 TEXT)
 ```
 
-* Numeric data type version:
+* Numeric data type example:
 ```sql
 madlib.m1_f1( argset1 BIGINT/FLOAT/etc.)
 ```
@@ -72,17 +72,17 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
    
 **4.3.** Input:
     
-* Arguments: 
-        
-Should be supplied individually in the function call, example:            
+* **Arguments:** should be supplied individually in the function call, example:            
 ```sql
 SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)
 ```
           
-* Data:
-        
-Data is usually passed to the function in the form of a reference to
-a user table or a view.
+* **Data:** should passed to the function in the form of a reference to
+a user table or a view, which:
+ 
+  * Can be located in any schema as long as user executing the function has the read permissions.
+  * Should be defined in the method specification.
+  * Should be validated inside the function by using helper module (to be defined - maybe plpy.py).
     
     
 **4.4.** Output:
