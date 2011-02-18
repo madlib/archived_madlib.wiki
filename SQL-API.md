@@ -3,7 +3,7 @@
 The purpose of this document is to define the SQL Interface for MADlib 
 algorithms. It should be used as a guide by MADlib developers. 
     
-## 2. General naming conventions
+## 2. General Naming Rules
 
 ### Schema
 
@@ -13,22 +13,24 @@ algorithms. It should be used as a guide by MADlib developers.
   (configured by the user in `Config.yml`). Below code examples use prefix `madlib` 
   for post-installation illustration purposes only.
       
-### All Database Objects (tables, views, functions, datatypes, operators, etc.)
+### All Database Objects 
 
-  Should be named using lower case characters separated with an underscore.      
+Applies to tables, views, functions, datatypes, operators, etc.
+
+Should be named using lower case characters separated with an underscore.      
     
 ### Functions & Aggregates
 
-Module specific routines ideally should have an acronym of this module as the prefix in their name.
-    
-_Examples_: 
- * Multi-Linear Regression function: ```madlib.mregr_coef(...)```
- * Naive-Bayes classification: ```madlib.nb_classify_create_view(...)```
+* **Module specific routines** ideally should have a common acronym prefix based on the module the belong to.
+
+_Example_: 
+    * Multi-Linear Regression function: madlib.mregr_coef(...)
+    * Naive-Bayes classification: madlib.nb_classify_create_view(...)
       
-  * General purpose routines should be named without a reference to the source module 
-  and should be written inside one of the support modules. 
+* **General purpose routines** should be named without a reference to the source module 
+  and should be written inside one of the support modules (to be defined...). 
   
-  _Example_: 
+_Example_: 
     * Function returning the key of the row for which value is maximal: argmax (integer key, float8 value)
       
 ### Function Parameters
