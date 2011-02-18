@@ -1,28 +1,29 @@
-### 1. Introduction
+## 1. Introduction
 
 The purpose of this document is to define the SQL Interface for MADlib 
-algorithms. It should be used as a guide by MADlib developers.
+algorithms. It should be used as a guide by MADlib developers. 
     
-### 2. General Naming Conventions
+## 2. General naming conventions
 
-**2.1. Schema**
+### Schema
 
   All database objects should be created in the default MADlib 
   schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc. 
   This literal will be replaced during the installation with the target schema name 
-  (configured by the user in `Config.yml`).
+  (configured by the user in `Config.yml`). Below code examples use prefix `madlib` 
+  for post-installation illustration purposes only.
       
-**2.2. All Database Objects** (tables, views, functions, datatypes, operators, etc.)
+### All Database Objects (tables, views, functions, datatypes, operators, etc.)
 
   Should be named using lower case characters separated with an underscore.      
     
-**2.3. Functions/Aggregates**
+### Functions & Aggregates
 
-  * Module specific routines ideally should have an acronym of this module as the prefix in their name.
+Module specific routines ideally should have an acronym of this module as the prefix in their name.
     
-  _Examples_: 
-    * Multi-Linear Regression function: mregr_coef(...)
-    * Naive-Bayes classification: nb_classify_create_view(...)
+_Examples_: 
+ * Multi-Linear Regression function: ```madlib.mregr_coef(...)```
+ * Naive-Bayes classification: ```madlib.nb_classify_create_view(...)```
       
   * General purpose routines should be named without a reference to the source module 
   and should be written inside one of the support modules. 
@@ -30,16 +31,16 @@ algorithms. It should be used as a guide by MADlib developers.
   _Example_: 
     * Function returning the key of the row for which value is maximal: argmax (integer key, float8 value)
       
-**2.4. Function Parameters**
+### Function Parameters
 
   Should be named using lower case characters separated with an underscore.      
     
-### 3. Function name overloading:
+# 3. Function name overloading:
 
 Applies to both single pass user defined functions (UDAs, UDFs) 
 as well as the multi-pass UDFs (driver functions).
 
-**3.1. Various Data Types** 
+### Various Data Types
 
 Function overloading can be used for different argument data types.
 Example: function F1 from module M1 can have the following versions:
@@ -54,7 +55,7 @@ madlib.m1_f1( argset1 TEXT)
 madlib.m1_f1( argset1 BIGINT/FLOAT/etc.)
 ```
          
-**3.2. Different Argument Sets**
+### Different Argument Sets
  
 Overloading mechanism should also be used for different sets of parameters.
 Example: if `(reqarg1, ..., reqargN)` is a set of required parameters for
@@ -70,7 +71,7 @@ madlib.m1_f1( reqarg1, ..., reqargN)
 madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ```
         
-### 4. Multi-pass user defined functions (UDFs)
+## 4. Multi-pass user defined functions (UDFs)
 
 * Should follow the naming conventions.    
 * Follow the function overloading rules, by using pl/Python wrappers around the main Python function.
@@ -114,8 +115,8 @@ Results:
 Time elapsed: 0 minutes 4.335644 seconds.
 ```
 
-### 5. Logging Style
+## 5. Logging Style
 
-### 6. Parameter Validation
+## 6. Parameter Validation
 
-### 7. Multi-user execution
+## 7. Multi-user execution
