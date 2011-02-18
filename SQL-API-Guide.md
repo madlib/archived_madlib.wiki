@@ -241,7 +241,7 @@ def Boolean check_rel_datasize( relation_name, min, max)
 def Boolean check_rel_column( relation_name, column_name, data_type)
 ```
 
-### 4.5. Multi-User and Parallel Execution
+### 4.5. Multi-User and Multi-Session Execution
 ***  
 
 In order to avoid unpleasant situations of overwriting or loosing results MADlib functions should be ready for execution
