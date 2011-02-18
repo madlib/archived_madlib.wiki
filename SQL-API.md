@@ -37,7 +37,7 @@ function `argmax (integer key, float8 value)`.
 Applies to both single pass user defined functions (UDAs, UDFs) 
 as well as the multi-pass UDFs (driver functions).
 
-3.1. Should use the overloading mechanism for different argument data types.
+**3.1.** Should use the overloading mechanism for different argument data types.
 Example: function F1 from module M1 can have the following versions:
       
 * Text data type version:
@@ -50,7 +50,7 @@ madlib.m1_f1( argset1 TEXT)
 madlib.m1_f1( argset1 BIGINT/FLOAT/etc.)
 ```
          
-3.2. Should use the overloading mechanism for different sets of parameters.
+**3.2.** Should use the overloading mechanism for different sets of parameters.
 Example: if `(reqarg1, ..., reqargN)` is a set of required parameters for
 function F1 from module M1, then the following definitions are correct:
     
@@ -66,28 +66,29 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
         
 ### 4. Multi-pass user defined functions (UDFs)
 
-    * Should follow the naming conventions.
+**4.1.** Should follow the naming conventions.
     
-    * Can be overloaded, by using pl/Python wrappers around the main Python 
-      function.
+**4.2.** Can be overloaded, by using pl/Python wrappers around the main Python function.
+   
+**4.3.** Input:
     
-    * Input:
-    
-        - Parameters: 
+* Arguments: 
         
-          Should be supplied individually in the function call, example:            
-          `SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)'
+Should be supplied individually in the function call, example:            
+```sql
+SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)
+```
           
-        - Data:
+* Data:
         
-          Data is usually passed to the function in the form of a reference to
-          a user table or a view.
+Data is usually passed to the function in the form of a reference to
+a user table or a view.
     
     
-    * Output:
+**4.4.** Output:
 
-5) Logging Style
+### 5. Logging Style
 
-6) Parameter Validation
+### 6. Parameter Validation
 
-7) Multi-user execution
+### 7. Multi-user execution
