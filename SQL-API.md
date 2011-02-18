@@ -113,22 +113,67 @@ def validate_column( relation_name, column_name, data_type) returns Boolean
     
 ### Output Definition:
 
-**Summary**             
+**Execution Summary**             
 
-Each
+Each multi-pass UDF should generate a summary (TEXT) of the following form:
+
 ```
-Finished k-means clustering.
+[MODULE/METHOD/FUCTION NAME] has completed.
+Parameters:
+ - [parameter_name] = [parameter_value] (explanation if needed)
+ - ...
+Results: 
+ - [critical information point]
+ - ...
+ - [output table(s) name] 
+Time elapsed: X minutes Y seconds.
+```
+
+_NOTE: it may be useful to add an option of generating this summary in XML or YML format for easy integration._
+
+**Output Structure for Small Data Set**
+
+When dealing with **small** output it is recommended to store it in a single predefined table located in `madlib` schema. 
+This table should be created during the installation of the module and should have a Primary Key column set
+to make the retrieval of the results possible and easy. See (7) for more info on the PK. 
+
+Example summary:
+
+```
+SV Classification has completed.
+Parameters:
+ - input_table = my_schema.sv_train_data
+ - model_id / run_id = test1
+ - parallel = True
+Results: 
+ - 320 data points in the model
+ - table: madlib.sv_model WHERE id = 'test1'
+ - table: madlib.sv_results WHERE id between 'test10' and 'test11'
+Time elapsed: 0 minutes 5 seconds.
+```
+
+**Output Structure for Large Data Set**
+
+When dealing with **large** output it's better to direct it into a separate user defined table located 
+in `madlib` schema. This table should be created during the execution of the function and it's name should be 
+returned in the output summary for easy retrieval. This table (or set of tables) must have a unique name in order 
+to avoid collisions with existing database tables. See (7) for more information on this. 
+
+Example summary:
+
+```
+K-Means Clustering has completed.
 Parameters:
  - k = 10 (number of centroids)
- - input_table = my_schema.kmeans_input_table
+ - input_table = my_schema.data_set_1
  - goodness = 1 (GOF test on)
- - run_id = my_test_run
+ - run_id = test1
  - output_schema = my_schema
 Results: 
  - 10 centroids (goodness of fit = 2.9787570001).
- - table "my_schema"."kmeans_out_centroids_testrun"
- - table "my_schema"."kmeans_out_points_testrun"
-Time elapsed: 0 minutes 4.335644 seconds.
+ - table: my_schema.kmeans_out_centroids_test1
+ - table: my_schema.kmeans_out_points_test1
+Time elapsed: 0 minutes 10 seconds.
 ```
 
 ## 5. Logging Style
@@ -145,7 +190,10 @@ Time elapsed: 0 minutes 4.335644 seconds.
   * Data Size
   * Expected structure
 
-## 7. Multi-user execution
+## 7. Multi-User and Parallel Execution
 ***  
 
 * Get a Uniqe ID for output names    
+The RUN_ID label can be provided by the user
+as a function argument, but if not provided it should be generated automatically should be returned to the user 
+at the end of the execution. 
