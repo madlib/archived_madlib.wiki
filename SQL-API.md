@@ -1,39 +1,35 @@
-
-### Introduction
+### 1. Introduction
 
 The purpose of this document is to define the SQL Interface for MADlib 
 algorithms. It should be used as a reference guide by MADlib developers.
     
-### General Naming Conventions
+### 2. General Naming Conventions
 
-* Schema
-    
-All installed database objects should be created in the default MADlib 
+* Schema  
+> All installed database objects should be created in the default MADlib 
 schema. Always use `MADLIB_SCHEMA` as the prefix for MADlib db objects. 
 This literal will be replaced during the installation with the user 
 configured target schema name.
       
 * Database Objects (tables, views, datatypes etc.)
+  > Should be named using lower case characters separated with an underscore.      
+    
+* Functions/Aggregates  
 
-Should be named using lower case characters separated with an underscore.      
-    
-* Functions/Aggregates
-    
-Should be named using lower case characters separated with an underscore.
+  > Should be named using lower case characters separated with an underscore.
       
-Routines specific to a particular MADlib module ideally should have an 
+  > Routines specific to a particular MADlib module ideally should have an 
 acronym of this module as the prefix (e.g. Naive-Bayes classification 
 function can start with "nb_", multiple linear regression with "mregr_").
       
-General purpose routines should be named without a reference to the source
+  * General purpose routines should be named without a reference to the source
 module. They should be placed inside one of the support modules. Example:
 function "argmax (integer key, float8 value)".
       
 * Function Parameters
+  Should be named using lower case characters separated with an underscore.      
     
-Should be named using lower case characters separated with an underscore.      
-    
-### Function name overloading:
+### 3. Function name overloading:
 
     This applies to both single pass user defined functions (UDAs, UDFs) 
     as well as the multi-pass UDFs (driver functions).
