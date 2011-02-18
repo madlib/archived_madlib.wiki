@@ -73,14 +73,14 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 * Should follow the naming conventions.    
 * Follow the function overloading rules, by using pl/Python wrappers around the main Python function.
    
-**4.1.** Input Definition:
+**4.1. Input Definition:**
     
-* **Arguments:** should be supplied individually in the function call, example:            
+* _Arguments:_ should be supplied individually in the function call, example:            
 ```sql
 SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)
 ```
           
-* **Data:** should passed to the function in the form of a reference to
+* _Data:_ should passed to the function in the form of a reference to
 a user table or a view, which:
  
   * Can be located in any schema as long as user executing the function has the read permissions.
