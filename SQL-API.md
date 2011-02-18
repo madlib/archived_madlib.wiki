@@ -70,7 +70,7 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
     
 **4.2.** Can be overloaded, by using pl/Python wrappers around the main Python function.
    
-**4.3.** Input:
+**4.3.** Input Definition:
     
 * **Arguments:** should be supplied individually in the function call, example:            
 ```sql
@@ -81,11 +81,16 @@ SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)
 a user table or a view, which:
  
   * Can be located in any schema as long as user executing the function has the read permissions.
-  * Should be defined in the method specification.
+  * Should be defined in the method specification, for example:
+```sql
+x INT, 
+y FLOAT, 
+z TEXT, 
+... 
+```
   * Should be validated inside the function by using helper module (to be defined - maybe plpy.py).
     
-    
-**4.4.** Output:
+**4.4.** Output Definition:
 
 ### 5. Logging Style
 
