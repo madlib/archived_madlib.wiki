@@ -80,8 +80,7 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)...
 ```
           
-* _Data:_ should passed to the function in the form of a reference to
-a user table or a view, which:
+* _Data:_ should be passed to the function by reference to a user table or a view, which:
  
   * Can be located in any schema as long as user executing the function has the read permissions.
   * Should be defined in the method specification, for example:
