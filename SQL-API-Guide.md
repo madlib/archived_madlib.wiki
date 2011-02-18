@@ -250,11 +250,11 @@ in multi-session or multi-user environment. Hence the following requirements sho
 * Input relations (tables or views) should be used for read only purposes. 
  
 * Common output tables should have a PK column set to ensure data safety. The unique ID can be supplied by the user as an
-argument or, if nor provided, should be auto-generated based on a sequence. Separate sequence should be created for each table during module installation, for example:
+argument or, if nor provided, should be auto-generated based on a sequence. Separate sequence should be created for each table during module installation, for example to create a sequence for `madlib.sv_model` table:
 ```sql
 CREATE SEQUENCE madlib_sv_model START 1;
 ```
-Then it can be used in the following way:
+Then the unique ID can be generated in the following way:
 ```sql
 SELECT nextval('madlib_sv_model');
  nextval 
