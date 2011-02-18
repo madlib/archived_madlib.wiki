@@ -37,7 +37,9 @@ function `argmax (integer key, float8 value)`.
 Applies to both single pass user defined functions (UDAs, UDFs) 
 as well as the multi-pass UDFs (driver functions).
 
-**3.1.** Should use the overloading mechanism for different argument data types.
+**3.1. Various Data Types** 
+
+Function overloading can be used for different argument data types.
 Example: function F1 from module M1 can have the following versions:
       
 * Text data type example:
@@ -50,16 +52,18 @@ madlib.m1_f1( argset1 TEXT)
 madlib.m1_f1( argset1 BIGINT/FLOAT/etc.)
 ```
          
-**3.2.** Should use the overloading mechanism for different sets of parameters.
+**3.2. Different Argument Sets**
+ 
+Overloading mechanism should also be used for different sets of parameters.
 Example: if `(reqarg1, ..., reqargN)` is a set of required parameters for
 function F1 from module M1, then the following definitions are correct:
     
-* Required argument set only version:
+* Only required arguments:
 ```sql
 madlib.m1_f1( reqarg1, ..., reqargN)
 ```
         
-* Optional argument set version:
+* Required and optional arguments:
 ```sql
 madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ```
@@ -90,7 +94,23 @@ z TEXT,
 ```
   * Should be validated inside the function by using helper module (to be defined - maybe plpy.py).
     
-**4.4.** Output Definition:
+**4.4. Output Definition:**
+
+* _Summary:_             
+```
+Finished k-means clustering.
+Parameters:
+ - k = 10 (number of centroids)
+ - input_table = my_schema.kmeans_input_table
+ - goodness = 1 (GOF test on)
+ - run_id = my_test_run
+ - output_schema = my_schema
+Results: 
+ - 10 centroids (goodness of fit = 2.9787570001).
+ - table "my_schema"."kmeans_out_centroids_testrun"
+ - table "my_schema"."kmeans_out_points_testrun"
+Time elapsed: 0 minutes 4.335644 seconds.
+```
 
 ### 5. Logging Style
 
