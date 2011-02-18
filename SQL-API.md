@@ -8,25 +8,25 @@ algorithms. It should be used as a guide by MADlib developers.
 **2.1. Schema**
 
   All database objects should be created in the default MADlib 
-  schema. Always use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc. 
+  schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc. 
   This literal will be replaced during the installation with the target schema name 
   (configured by the user in `Config.yml`).
       
-**2.2. Database Objects** (tables, views, datatypes etc.)
+**2.2. All Database Objects** (tables, views, functions, datatypes, operators, etc.)
 
   Should be named using lower case characters separated with an underscore.      
     
 **2.3. Functions/Aggregates**
 
-  * Should be named using lower case characters separated with an underscore.
+  * Module specific routines ideally should have an acronym of this module as the prefix in their name.
+    > Examples: 
+    * Multi-Linear Regression function: `mregr_coef(...)`
+    * Naive-Bayes classification: `nb_classify_create_view(...)`
       
-  * Routines specific to a particular MADlib module ideally should have an 
-acronym of this module as the prefix (e.g. Naive-Bayes classification 
-function can start with `nb_`, multiple linear regression with `mregr_`).
-      
-  * General purpose routines should be named without a reference to the source
-module. They should be placed inside one of the support modules. Example:
-function `argmax (integer key, float8 value)`.
+  * General purpose routines should be named without a reference to the source module 
+  and should be written inside one of the support modules. 
+  > Example: A function return the key of the row for which value is maximal. 
+    `argmax (integer key, float8 value)`.
       
 **2.4. Function Parameters**
 
