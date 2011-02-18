@@ -20,15 +20,15 @@ algorithms. It should be used as a guide by MADlib developers.
 
   * Module specific routines ideally should have an acronym of this module as the prefix in their name.
     
-  Examples: 
+  _Examples_: 
     * Multi-Linear Regression function: mregr_coef(...)
     * Naive-Bayes classification: nb_classify_create_view(...)
       
   * General purpose routines should be named without a reference to the source module 
   and should be written inside one of the support modules. 
   
-  Example: 
-    * Function return the key of the row for which value is maximal: argmax (integer key, float8 value)
+  _Example_: 
+    * Function returning the key of the row for which value is maximal: argmax (integer key, float8 value)
       
 **2.4. Function Parameters**
 
