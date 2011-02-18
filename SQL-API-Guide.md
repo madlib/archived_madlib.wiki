@@ -1,7 +1,6 @@
 ## 1. Introduction
 ***
-The purpose of this document is to define the SQL Interface for MADlib 
-algorithms. It should be used as a guide by MADlib developers. 
+The purpose of this document is to define the SQL Interface for MADlib algorithms. 
     
 ## 2. General Naming Rules
 ***
@@ -12,29 +11,33 @@ algorithms. It should be used as a guide by MADlib developers.
   schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc. 
   This literal will be replaced during the installation with the target schema name 
   (configured by the user in `Config.yml`). Below code examples use prefix `madlib` 
-  for post-installation illustration purposes only.
+  for illustration purposes only.
       
 ### All Database Objects 
 
 This rule applies to tables, views, functions, function parameters, datatypes, operators, etc.
 
-Names should have lower case characters separated with an underscore.      
+Names should use lower case characters separated with underscores.      
     
 ### Functions & Aggregates
 
-**Module specific routines** ideally should have a common acronym prefix based on the module the belong to. Example: 
+A single pass UDF is either an aggregate function or a UDF which does not dispatch any SQL statements.
 
- * Multi-Linear Regression function: 
+A multi-pass UDF is a function that reads (and/or modifies) data multiple times using static or dynamic SQL statements.
+
+**Module specific routines** ideally should have a common prefix based on the module they belong to, for example: 
+
+ * Multi-Linear Regression function starting with `mregr_`: 
 ```sql
 madlib.mregr_coef(...)
 ```
- * Naive-Bayes classification: 
+ * Naive-Bayes classification function starting with `nb_classify_`: 
 ```sql
 madlib.nb_classify_create_view(...)
 ```
       
-**General purpose routines** should be named without a reference to the source module 
-and should be written inside one of the support modules (to be defined...). Example: 
+**General purpose routines** should be named without a reference to any module 
+and should be written inside one of the MADlib support modules (TO DO), for example: 
 
  * Function returning the key of the row for which value is maximal: 
 ```sql
@@ -48,11 +51,9 @@ Applies to both single pass user defined functions (UDAs, UDFs) as well as the m
 
 ### Different Data Types
 
-Function overloading can be used for different argument data types.
-Example: function F1 from module M1 can have the following versions:
+Function overloading can be used for different argument data types. For example, function F1 from module M1 can have the following versions:
       
 * TEXT data type example:
-
 ```sql
 madlib.m1_f1( argset1 TEXT)
 ```
@@ -62,7 +63,7 @@ madlib.m1_f1( argset1 TEXT)
 madlib.m1_f1( argset1 BIGINT/FLOAT/etc.)
 ```
 
-_**NOTE**: If function name overloading is not available on a particular DB platform use different function names to perform the same operations on different data types or provide conversion code/instructions for different data types._
+_**NOTE**: If function name overloading is not available on a particular DB platform you can provide conversion code/instructions for other data types or use different function names to perform the same operations on other data types._
          
 ### Different Argument Sets
  
@@ -80,13 +81,13 @@ madlib.m1_f1( reqarg1, ..., reqargN)
 madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ```
 
-_**NOTE**: If function name overloading is not available on a particular DB platform use different function names to perform the same operations on different argument sets or use default argument values (if available)._
+_**NOTE**: If function name overloading is not available on a particular DB platform you can use default argument values (if available) or different function names to perform the same operations on other argument sets._
         
 ## 4. Multi-Pass User Defined Functions (UDFs)
 ***      
 
-* Should follow the naming conventions described in (2).    
-* Should follow the function overloading rules as described in (3). On Greenplum and PostgreSQL this can be achieved by using pl/Python wrapper UDFs around the same main Python code. 
+* Should follow the naming conventions described in section 2.    
+* Should follow the function overloading rules as described in section 3. On Greenplum and PostgreSQL this can be achieved via pl/Python wrapper UDFs based on the same main Python code. 
    
 ### 4.1. Input Definition
 ***      
@@ -107,7 +108,7 @@ TABLE|VIEW (
   col_z TEXT
 )
 ```
-  * All columns of the input view/table which are used by the function should be validated inside the function. See chapter 4.4. for more information.
+  * All columns of the input view/table which are used by the function should be validated inside the function. See section 4.4. for more information.
     
 ### 4.2. Output Definition
 ***      
@@ -134,7 +135,7 @@ _NOTE: it may be useful to add an option of generating this summary in XML or YM
 
 When dealing with **small** output it is recommended to store it in a single predefined table located in `madlib` schema. 
 This table should be created during the installation of the module and should have a Primary Key column set
-to make the retrieval of the results possible and easy. See (7) for more info on the PK. 
+to make the retrieval of the results possible and easy. See section 4.5 for more details. 
 
 Example summary:
 
@@ -156,7 +157,7 @@ Time elapsed: 0 minutes 5 seconds.
 When dealing with **large** output it's better to direct it into a separate user defined table. 
 This table should be created during the execution of the function and it's name should be 
 returned in the output summary for easy retrieval. This table (or set of tables) must have a unique name in order 
-to avoid collisions with existing database tables. See (7) for more information on this. 
+to avoid collisions with existing database tables. See section 4.5 for more details. 
 
 Example summary:
 
@@ -243,7 +244,7 @@ def Boolean check_rel_column( relation_name, column_name, data_type)
 ### 4.5. Multi-User and Parallel Execution
 ***  
 
-In order to avoid "unpleasant" situation of overwriting or loosing results MADlib functions should be ready for execution
+In order to avoid unpleasant situations of overwriting or loosing results MADlib functions should be ready for execution
 in multi-session or multi-user environment. Hence the following requirements should be met:
 
 * Input relations (tables or views) should be used for read only purposes. 
