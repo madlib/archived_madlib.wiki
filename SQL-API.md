@@ -90,28 +90,32 @@ _**NOTE**: If function name overloading is not available on a particular DB plat
    
 ### Input Definition:
     
-* *Arguments* should be supplied individually in the function calls, example:            
+**Arguments** should be supplied individually in the function calls, for example:            
 ```sql
-SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)...
+SELECT madlib.m1_f1( par1 TEXT/INT/etc, par2 TEXT[]/INT[]/etc, ...)
 ```
           
-* *Data* should be passed to the function by reference to a user table or a view, which:
+**Data** should be passed to the function by reference to a user table or a view, which:
  
-  * Can be located in any schema as long as user executing the function has the read permissions.
-  * Should be defined in the method specification, for example:
+  * Can be located in any schema as long as database user executing the function has the read permissions.
+  * Should be defined in the method documentation, for example:
 ```sql
 TABLE|VIEW (
-  x INT, 
-  y FLOAT, 
-  z TEXT, 
-  ... 
+  col_x INT, 
+  col_y FLOAT, 
+  col_z TEXT
 )
 ```
-  * Should be validated inside the function by using helper module (to be defined - maybe plpy.py).
+  * All columns of the input view/table which are used by the function should be validated inside the function with the help of support module (to be defined - perhaps part of plpy.py). An example of such a helper function could be:
+```python
+def validate_column( relation_name, column_name, data_type) returns Boolean
+```
     
 ### Output Definition:
 
-* _Summary:_             
+**Summary**             
+
+Each
 ```
 Finished k-means clustering.
 Parameters:
@@ -133,5 +137,15 @@ Time elapsed: 0 minutes 4.335644 seconds.
 ## 6. Parameter Validation
 ***      
 
+* Simple Arguments:
+  * Data Type
+  * Value Range
+* Table/view Reference:
+  * Existance (including schema)
+  * Data Size
+  * Expected structure
+
 ## 7. Multi-user execution
-***      
+***  
+
+* Get a Uniqe ID for output names    
