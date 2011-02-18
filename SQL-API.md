@@ -5,18 +5,18 @@ algorithms. It should be used as a reference guide by MADlib developers.
     
 ### 2. General Naming Conventions
 
-**2.1 Schema**
+**2.1. Schema**
 
   All installed database objects should be created in the default MADlib 
   schema. Always use `MADLIB_SCHEMA` as the prefix for MADlib db objects. 
   This literal will be replaced during the installation with the user 
   configured target schema name.
       
-**2.2 Database Objects** (tables, views, datatypes etc.)
+**2.2. Database Objects** (tables, views, datatypes etc.)
 
   Should be named using lower case characters separated with an underscore.      
     
-**2.3 Functions/Aggregates**
+**2.3. Functions/Aggregates**
 
   * Should be named using lower case characters separated with an underscore.
       
@@ -28,7 +28,7 @@ function can start with `nb_`, multiple linear regression with `mregr_`).
 module. They should be placed inside one of the support modules. Example:
 function `argmax (integer key, float8 value)`.
       
-**2.4 Function Parameters**
+**2.4. Function Parameters**
 
   Should be named using lower case characters separated with an underscore.      
     
@@ -37,27 +37,34 @@ function `argmax (integer key, float8 value)`.
 Applies to both single pass user defined functions (UDAs, UDFs) 
 as well as the multi-pass UDFs (driver functions).
 
-* Should use the overloading mechanism for different argument data types.
-  Example: function F1 from module M1 can have the following versions:
+3.1. Should use the overloading mechanism for different argument data types.
+Example: function F1 from module M1 can have the following versions:
       
-  * Text data type version:
-    * ```madlib.m1_f1( argset1 TEXT)```
+* Text data type version:
+```sql
+madlib.m1_f1( argset1 TEXT)
+```
 
-  * Numeric data type version:
-    * ```madlib.m1_f1( argset1 BIGINT)```
-    * ```madlib.m1_f1( argset1 FLOAT)```
+* Numeric data type version:
+```sql
+madlib.m1_f1( argset1 BIGINT/FLOAT/etc.)
+```
          
-* Should use the overloading mechanism for different sets of parameters.
-  Example: if (reqarg1, ..., reqargN) is a set of required parameters for
-  function F1 from module M1, then the following definitions are correct:
+3.2. Should use the overloading mechanism for different sets of parameters.
+Example: if `(reqarg1, ..., reqargN)` is a set of required parameters for
+function F1 from module M1, then the following definitions are correct:
     
-  * Required argument set only version:
-  madlib.m1_f1( reqarg1, ..., reqargN)
+* Required argument set only version:
+```sql
+madlib.m1_f1( reqarg1, ..., reqargN)
+```
         
-  * Optional argument set version:
-  madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
+* Optional argument set version:
+```sql
+madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
+```
         
-4) Multi-pass user defined functions (UDFs)
+### 4. Multi-pass user defined functions (UDFs)
 
     * Should follow the naming conventions.
     
