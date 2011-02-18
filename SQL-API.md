@@ -46,7 +46,7 @@ madlib.argmax (integer key, float8 value)
 
 Applies to both single pass user defined functions (UDAs, UDFs) as well as the multi-pass UDFs (driver functions).
 
-### Various Data Types
+### Different Data Types
 
 Function overloading can be used for different argument data types.
 Example: function F1 from module M1 can have the following versions:
@@ -85,17 +85,17 @@ _**NOTE**: If function name overloading is not available on a particular DB plat
 ## 4. Multi-Pass User Defined Functions (UDFs)
 ***      
 
-* Should follow the naming conventions.    
-* Follow the function overloading rules, by using pl/Python wrappers around the main Python function.
+* Should follow the naming conventions described in (2).    
+* Should follow the function overloading rules as described in (3). On Greenplum and PostgreSQL this can be achieved by using pl/Python wrapper UDFs around the same main Python code. 
    
-**4.1. Input Definition:**
+### Input Definition:
     
-* _Arguments:_ should be supplied individually in the function call, example:            
+* *Arguments* should be supplied individually in the function calls, example:            
 ```sql
 SELECT madlib.m1_f1( par1 TEXT/INT/etc., par2 TEXT[]/INT[]/etc.)...
 ```
           
-* _Data:_ should be passed to the function by reference to a user table or a view, which:
+* *Data* should be passed to the function by reference to a user table or a view, which:
  
   * Can be located in any schema as long as user executing the function has the read permissions.
   * Should be defined in the method specification, for example:
@@ -109,7 +109,7 @@ TABLE|VIEW (
 ```
   * Should be validated inside the function by using helper module (to be defined - maybe plpy.py).
     
-**4.2. Output Definition:**
+### Output Definition:
 
 * _Summary:_             
 ```
