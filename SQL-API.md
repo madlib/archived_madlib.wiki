@@ -1,9 +1,10 @@
 ## 1. Introduction
-
+***
 The purpose of this document is to define the SQL Interface for MADlib 
 algorithms. It should be used as a guide by MADlib developers. 
     
 ## 2. General Naming Rules
+***
 
 ### Schema
 
@@ -15,65 +16,74 @@ algorithms. It should be used as a guide by MADlib developers.
       
 ### All Database Objects 
 
-Applies to tables, views, functions, datatypes, operators, etc.
+This rule applies to tables, views, functions, function parameters, datatypes, operators, etc.
 
-Should be named using lower case characters separated with an underscore.      
+Names should have lower case characters separated with an underscore.      
     
 ### Functions & Aggregates
 
-* **Module specific routines** ideally should have a common acronym prefix based on the module the belong to.
+**Module specific routines** ideally should have a common acronym prefix based on the module the belong to. Example: 
 
-_Example_: 
-    * Multi-Linear Regression function: madlib.mregr_coef(...)
-    * Naive-Bayes classification: madlib.nb_classify_create_view(...)
+ * Multi-Linear Regression function: 
+```sql
+madlib.mregr_coef(...)
+```
+ * Naive-Bayes classification: 
+```sql
+madlib.nb_classify_create_view(...)
+```
       
-* **General purpose routines** should be named without a reference to the source module 
-  and should be written inside one of the support modules (to be defined...). 
-  
-_Example_: 
-    * Function returning the key of the row for which value is maximal: argmax (integer key, float8 value)
-      
-### Function Parameters
+**General purpose routines** should be named without a reference to the source module 
+and should be written inside one of the support modules (to be defined...). Example: 
 
-  Should be named using lower case characters separated with an underscore.      
-    
-# 3. Function name overloading:
+ * Function returning the key of the row for which value is maximal: 
+```sql
+madlib.argmax (integer key, float8 value)
+```
 
-Applies to both single pass user defined functions (UDAs, UDFs) 
-as well as the multi-pass UDFs (driver functions).
+## 3. Function Name Overloading
+***      
+
+Applies to both single pass user defined functions (UDAs, UDFs) as well as the multi-pass UDFs (driver functions).
 
 ### Various Data Types
 
 Function overloading can be used for different argument data types.
 Example: function F1 from module M1 can have the following versions:
       
-* Text data type example:
+* TEXT data type example:
+
 ```sql
 madlib.m1_f1( argset1 TEXT)
 ```
 
-* Numeric data type example:
+* NUMERIC data type example:
 ```sql
 madlib.m1_f1( argset1 BIGINT/FLOAT/etc.)
 ```
+
+_**NOTE**: If function name overloading is not available on a particular DB platform use different function names to perform the same operations on different data types or provide conversion code/instructions for different data types._
          
 ### Different Argument Sets
  
 Overloading mechanism should also be used for different sets of parameters.
-Example: if `(reqarg1, ..., reqargN)` is a set of required parameters for
-function F1 from module M1, then the following definitions are correct:
+For example, if `(reqarg1, ..., reqargN)` is a set of required parameters for
+function F1 from module M1, then the following definitions would be correct:
     
-* Only required arguments:
+* A version for required arguments only:
 ```sql
 madlib.m1_f1( reqarg1, ..., reqargN)
 ```
         
-* Required and optional arguments:
+* A version for both required and optional arguments:
 ```sql
 madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ```
+
+_**NOTE**: If function name overloading is not available on a particular DB platform use different function names to perform the same operations on different argument sets or use default argument values (if available)._
         
-## 4. Multi-pass user defined functions (UDFs)
+## 4. Multi-Pass User Defined Functions (UDFs)
+***      
 
 * Should follow the naming conventions.    
 * Follow the function overloading rules, by using pl/Python wrappers around the main Python function.
@@ -118,7 +128,10 @@ Time elapsed: 0 minutes 4.335644 seconds.
 ```
 
 ## 5. Logging Style
+***      
 
 ## 6. Parameter Validation
+***      
 
 ## 7. Multi-user execution
+***      
