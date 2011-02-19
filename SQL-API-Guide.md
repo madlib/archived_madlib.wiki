@@ -115,7 +115,7 @@ TABLE|VIEW (
 
 **Execution Summary**             
 
-Each multi-pass UDF should generate a summary (TEXT) of the following form:
+Each multi-pass UDF should return a summary TEXT value in the following format:
 
 ```
 [MODULE/METHOD/FUCTION NAME] has completed.
