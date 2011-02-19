@@ -1,3 +1,5 @@
+Created on Feb-18-2010.
+
 ## 1. Introduction
 ***
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
