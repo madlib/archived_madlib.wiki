@@ -16,7 +16,7 @@
 * [[HowTo : SQL API|SQL API Guide]]
 * [[HowTo : Doxygen documentation (TODO)|Documentation-Guide-(Doxygen)]]
 * [[HowTo : MADlib package manager|PackMan Guide]]
-* [[HowTo : regression/unit tests |Testing Procedures]]
+* [[HowTo : regression/unit tests (TODO)|Testing Procedures]]
 * [[HowTo : code style (TODO)|Code Style Guide]]
 
 **General Info:**
@@ -24,7 +24,7 @@
 * [[Dev Status|Development Status]]
 * [[To Do List (by method)]]
 * [[OS-Port Matrix|OS-Port-Matrix]]
-* [[Automated Regression Tests (TODO)|Automated Regression Tests]]
+* [[Automated Regression Tests|Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods|Proposed Methods]] 
 * [[0.1beta Project Plan|0.1beta---Project-Plan]]
