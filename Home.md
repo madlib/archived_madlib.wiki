@@ -16,7 +16,7 @@
 * [[HowTo : SQL API|SQL API Guide]]
 * [[HowTo : Doxygen documentation (TODO)|Documentation-Guide-(Doxygen)]]
 * [[HowTo : MADlib package manager|PackMan Guide]]
-* [[HowTo : regression/unit tests (TODO)|Testing Procedures]]
+* [[HowTo : regression/unit tests |Testing Procedures]]
 * [[HowTo : code style (TODO)|Code Style Guide]]
 
 **General Info:**
