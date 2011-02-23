@@ -2,6 +2,7 @@
 
 * /etc/httpd/conf/httpd.conf (Apache)
 * /etc/aliases (Email Lists)
+* /etc/postfix/main.cf (Postfix Config)
 
 ### Scripts:
 
