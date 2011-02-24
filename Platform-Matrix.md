@@ -1,4 +1,4 @@
-<table border="2">
+<table border="1" align='center'>
 <tr><th>OS</th><th>Database</th><th>Tested</th></tr>
 <tr><td>OSX</td><td>Greenplum</td><td><input type="checkbox" disabled checked /></td></tr>
 <tr><td>OSX</td><td>PostgreSQL</td><td><input type="checkbox" disabled checked /></td></tr>
