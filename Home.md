@@ -21,7 +21,7 @@
 
 **General Info:**
 
-* [[Dev Status|Development Status]]
+* [[Development Status|Development Status]]
 * [[To Do List (by method)]]
 * [[OS-Port Matrix|OS-Port-Matrix]]
 * [[Automated Regression Tests|Automated Regression Tests]]
