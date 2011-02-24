@@ -23,7 +23,7 @@
 
 * [[Development Status|Development Status]]
 * [[To Do List (by method)]]
-* [[OS-Port Matrix|OS-Port-Matrix]]
+* [[Platform Matrix]]
 * [[Automated Regression Tests|Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods|Proposed Methods]] 
