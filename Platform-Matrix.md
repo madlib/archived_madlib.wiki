@@ -1,0 +1,11 @@
+<table border="2">
+<tr><th>OS</th><th>Database</th><th>Tested</th></tr>
+<tr><td>OSX</td><td>Greenplum</td><td><input type="checkbox" disabled checked /></td></tr>
+<tr><td>OSX</td><td>PostgreSQL</td><td><input type="checkbox" disabled checked /></td></tr>
+<tr><td>CentOS</td><td>Greenplum</td><td><input type="checkbox" disabled checked /></td></tr>
+<tr><td>CentOS</td><td>PostgreSQL</td><td><input type="checkbox" disabled /></td></tr>
+<tr><td>Ubuntu</td><td>Greenplum</td><td><input type="checkbox" disabled /></td></tr>
+<tr><td>Ubuntu</td><td>PostgreSQL</td><td><input type="checkbox" disabled checked /></td></tr>
+<tr><td>Solaris</td><td>Greenplum</td><td><input type="checkbox" disabled checked /></td></tr>
+<tr><td>Solaris</td><td>PostgreSQL</td><td><input type="checkbox" disabled /></td></tr>
+</table>
