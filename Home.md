@@ -27,6 +27,6 @@
 * [[Automated Regression Tests|Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
 * [[Proposed Methods|Proposed Methods]] 
-* [[Project Plan : 0.1beta]]
+* [[0.1beta Project Plan]]
 * [[VPS Configuration]]
 * [[Minutes]]
