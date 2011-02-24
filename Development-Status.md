@@ -1,15 +1,56 @@
 [Started]
 
 <table border="2">
-<tr align='center'><th>Method</th><th>Desc</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Documentation</th><th>Unit Test</th><th>Performance Test</th></tr>
-<tr align='center'><td>bayes</td><td>naive-bayes classification</td>
-<td>Florian S.</td><td><input type="checkbox" disabled checked /></td>
+<tr align='center'><th>Module/Method</th><th>Desc</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Documentation</th><th>Unit Test</th><th>Performance Test</th></tr>
+<tr align='center'><td>bayes</td><td>Naive-Bayes Classification</td>
+<td>Florian S.</td>
+<td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
-<tr align='center'><td>sketches</td>
+<tr align='center'><td>k-means</td><td>k-Means Clustering</td>
+<td>Eugene F. / Aleks G.</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+<tr align='center'><td>kernel-machines</td><td>Support Vector Machines</td>
+<td>KeeSiong N.</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+<tr align='center'><td>profile</td><td>Sketch-based Profile</td>
+<td>Joe H.</td><td>
+<input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+<tr align='center'><td>quantile</td><td>Quantile</td>
+<td>Eugene F.</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+<tr align='center'><td>regress</td><td>Linear & Logistic Regression</td>
+<td>Florian S.</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+<tr align='center'><td>sketch</td><td>Sketch-based Estimators</td>
 <td>Joe H.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
@@ -17,58 +58,17 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
-<tr align='center'><td>madpack</td>
-<td>Joe H.</td><td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
-<tr align='center'><td>profile</td>
-<td>Joe H.</td><td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
-<tr align='center'><td>k-means clustering</td>
-<td>Eugene F./ Aleks G.</td>
+<tr align='center'><td>svd-mf</td><td>SVD Matrix Factorisation</td>
+<td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
-<tr align='center'><td>linear regression</td>
-<td>Florian S.</td><td><input type="checkbox" disabled checked /></td>
+<tr align='center'><td>svec</td><td>Sparse Vectors</td>
+<td>KeeSiong N.</td>
 <td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
-<tr align='center'><td>sparse vector</td>
-<td>KeeSiong N.</td><td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
-<tr align='center'><td>kernel-machines</td>
-<td>KeeSiong N.</td><td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
-<tr align='center'><td>svd matrix factorisation</td>
-<td>Eugene F.</td><td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
-<tr align='center'><td>logistic regression</td>
-<td>Florian S.</td><td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
