@@ -1,7 +1,7 @@
 [Started]
 
 <table border="2">
-<tr align='center'><th>Module/Method</th><th>Desc</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Documentation</th><th>Unit Test</th><th>Performance Test</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Documentation</th><th>Unit Test</th><th>Performance Test</th></tr>
 <tr align='center'><td>bayes</td><td>Naive-Bayes Classification</td>
 <td>Florian S.</td>
 <td><input type="checkbox" disabled checked /></td>
