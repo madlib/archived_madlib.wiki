@@ -19,14 +19,17 @@
 * [[HowTo : regression/unit tests (TODO)|Testing Procedures]]
 * [[HowTo : code style (TODO)|Code Style Guide]]
 
-**General Info:**
+**Current Status:**
 
 * [[Development Status|Development Status]]
-* [[To Do List (by method)]]
 * [[Platform Matrix]]
-* [[Automated Regression Tests|Automated Regression Tests]]
+* [[3rd Party Code]]
+* [[To Do List (by method)]]
+* [[Proposed Methods (TO BE MOVED TO JIRA - FEATURE REQUESTS)|Proposed Methods]] 
+
+**General Info:**
+
+* [[Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
-* [[Proposed Methods|Proposed Methods]] 
-* [[0.1beta Project Plan]]
 * [[VPS Configuration]]
 * [[Minutes]]
