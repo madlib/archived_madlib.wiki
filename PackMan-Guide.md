@@ -1,7 +1,7 @@
 # Using MadLib PackMan
 * updated on 1/3/2011*
 * updated version 12/21/2010*
-* [[Older PackMan Notes|Package Manager Notes]]
+* [[Initial PackMan Notes|Package Manager Notes]]
 
 These instructions assume you have Greenplum in `$GPHOME`, and a `gpadmin` user account with sudo privileges.
 
