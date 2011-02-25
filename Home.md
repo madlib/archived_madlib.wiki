@@ -32,4 +32,4 @@
 * [[Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
 * [[VPS Configuration]]
-* [[Minutes]]
+* [[0.1beta Project Plan]]
