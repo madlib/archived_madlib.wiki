@@ -1,5 +1,6 @@
 <table border="2">
 <tr align='center'><th>Library / Software</th><th>Licence</th><th>Link</th><th>Used in:</th></tr>
-<tr><td>Lapack: f2c.h</td><td>modified BSD</td><td>[[http://www.netlib.org/lapack/]]</td><td>regress</td></tr>
+<tr><td>Lapack</td><td>modified BSD</td><td>[[http://www.netlib.org/lapack/]]</td><td>Pseudo-Inverse (pinv.c)</td></tr>
+<tr><td>f2c.h Header File</td><td><i>unclear</i></td><td>[[http://www.netlib.org/f2c/]], other sources available</td><td>needed for Lapack</td></tr>
 <tr><td>Armadillo, C++ linear algebra library</td><td>LGPL</td><td>[[http://arma.sourceforge.net/]]</td><td><i>planned</i></td></tr>
 </table>
