@@ -1,6 +1,6 @@
 * updated on 1/3/2011*
 * updated version 12/21/2010*
-* [[Initial PackMan Notes|Package Manager Notes]]
+* [[MADlib Installer Notes (2010 Oct)]]
 
 These instructions assume you have Greenplum in `$GPHOME`, and a `gpadmin` user account with sudo privileges.
 
