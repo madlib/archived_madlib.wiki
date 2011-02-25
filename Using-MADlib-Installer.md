@@ -1,4 +1,3 @@
-# Using MadLib PackMan
 * updated on 1/3/2011*
 * updated version 12/21/2010*
 * [[Initial PackMan Notes|Package Manager Notes]]
