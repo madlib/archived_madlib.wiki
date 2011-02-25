@@ -42,7 +42,7 @@ newly created database will automatically contain MADlib.
 SQL function madlib.version() should report the version of MADlib installed
 in a db.
 
-8. Politics once MADlib has left its infancy:
+8) Politics once MADlib has left its infancy:
 - GP Community Edition should always come with MADlib preinstalled and
 preconfigured. (Perhaps, GP should also come as a proper rpm/deb/...
 installer package on its supported platforms?)
