@@ -4,8 +4,12 @@ Created on Feb-18-2010.
 ***
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
     
-## 2. General Naming Rules
+## 2. Naming Conventions
 ***
+
+Names should use lower case characters separated with underscores. 
+
+This is applicable to all database objects (tables, views, functions, function parameters, datatypes, operators, etc).
 
 ### Schema
 
@@ -14,18 +18,8 @@ The purpose of this document is to define the SQL Interface for MADlib algorithm
   This literal will be replaced during the installation with the target schema name 
   (configured by the user in `Config.yml`). Below code examples use prefix `madlib` 
   for illustration purposes only.
-      
-### All Database Objects 
-
-This rule applies to tables, views, functions, function parameters, datatypes, operators, etc.
-
-Names should use lower case characters separated with underscores.      
-    
+          
 ### Functions & Aggregates
-
-A single pass UDF is either an aggregate function or a UDF which does not dispatch any SQL statements.
-
-A multi-pass UDF is a function that reads (and/or modifies) data multiple times using static or dynamic SQL statements.
 
 **Module specific routines** ideally should have a common prefix based on the module they belong to, for example: 
 
@@ -49,7 +43,11 @@ madlib.argmax (integer key, float8 value)
 ## 3. Function Name Overloading
 ***      
 
-Applies to both single pass user defined functions (UDAs, UDFs) as well as the multi-pass UDFs (driver functions).
+A single pass UDF is either an aggregate function or a UDF which does not dispatch any SQL statements.
+
+A multi-pass UDF is a function that reads (and/or modifies) data multiple times using static or dynamic SQL statements.
+
+Below suggestions on overloading apply to both single pass user defined functions (UDAs, UDFs) as well as the multi-pass UDFs (driver functions).
 
 ### Different Data Types
 
