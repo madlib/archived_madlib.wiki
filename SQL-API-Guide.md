@@ -246,7 +246,7 @@ def Boolean check_rel_column( relation_name, column_name, data_type)
 ### 4.5. Multi-User and Multi-Session Execution
 ***  
 
-In order to avoid unpleasant situations of overwriting or loosing results MADlib functions should be ready for execution
+In order to avoid unpleasant situations of overwriting or losing results MADlib functions should be ready for execution
 in multi-session or multi-user environment. Hence the following requirements should be met:
 
 * Input relations (tables or views) should be used for read only purposes. 
