@@ -10,6 +10,14 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
+<tr align='center'><td>decision-tree</td><td>Decision Tree</td>
+<td>Florian S.</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
 <tr align='center'><td>k-means</td><td>k-Means Clustering</td>
 <td>Eugene F. / Aleks G.</td>
 <td><input type="checkbox" disabled checked /></td>
