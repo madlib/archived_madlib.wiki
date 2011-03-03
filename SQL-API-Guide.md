@@ -1,3 +1,6 @@
+Previous versions:
+* [[SQL API Guide (v0.1)|v0.1]]
+
 ## 1. Introduction
 ***
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
@@ -14,24 +17,24 @@ This is applicable to all database objects (tables, views, functions, function p
   All database objects should be created in the default MADlib 
   schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc. 
   This literal will be replaced during the installation with the target schema name 
-  (configured by the user in `Config.yml`). Below code examples use prefix `madlib` 
+  (configured by the user in `Config.yml`). Code examples below use prefix `madlib` 
   for illustration purposes only.
           
 ### Functions & Aggregates
 
 **Module specific routines** ideally should have a common prefix based on the module they belong to, for example: 
 
- * Multi-Linear Regression function starting with `mregr_`: 
+ * Multi-Linear Regression function could start with `mregr_`: 
 ```sql
 madlib.mregr_coef(...)
 ```
- * Naive-Bayes classification function starting with `nb_classify_`: 
+ * Naive-Bayes classification function could start with `nb_classify_`: 
 ```sql
 madlib.nb_classify_create_view(...)
 ```
       
 **General purpose routines** should be named without a reference to any module 
-and should be written inside one of the MADlib support modules (TO DO), for example: 
+and should be written inside one of the MADlib support modules (TO BE DEFINED), for example: 
 
  * Function returning the key of the row for which value is maximal: 
 ```sql
@@ -47,7 +50,7 @@ A multi-pass UDF is a function that reads (and/or modifies) data multiple times 
 
 Below suggestions on overloading apply to both single pass user defined functions (UDAs, UDFs) as well as the multi-pass UDFs (driver functions).
 
-### Different Data Types
+### Data Types
 
 Function overloading can be used for different argument data types. For example, function F1 from module M1 can have the following versions:
       
@@ -63,7 +66,7 @@ madlib.m1_f1( arg1 BIGINT/FLOAT/etc.)
 
 _**NOTE**: If function name overloading is not available on a particular DB platform you can provide conversion code/instructions for other data types or use different function names to perform the same operations on other data types._
          
-### Different Argument Sets
+### Argument Sets
  
 Overloading mechanism should also be used for different sets of parameters.
 For example, if `(reqarg1, ..., reqargN)` is a set of required parameters for
@@ -90,14 +93,14 @@ _**NOTE**: If function name overloading is not available on a particular DB plat
 ### 4.1. Input Definition
 ***      
     
-**Arguments** should be supplied individually in the function calls, for example:            
+**Arguments** should be supplied individually in function calls, for example:            
 ```sql
 SELECT madlib.m1_f1( par1 TEXT/INT/etc, par2 TEXT[]/INT[]/etc, ...)
 ```
           
 **Data** should be passed to the function by reference to a user table or a view, which:
  
-  * Can be located in any schema as long as database user executing the function has the read permissions.
+  * Can be located in any schema as long as database user executing the function has read permissions.
   * Should be defined in the method documentation, for example:
 ```sql
 TABLE|VIEW (
@@ -122,20 +125,21 @@ Each multi-pass UDF should return some summary output in the form of a record/ro
 
 ```
 
-_NOTE: it may be useful to add an option of generating this summary in XML or YML format for easy integration._
+_NOTE: it may be useful to add an option of generating this summary in XML or YML formats._
 
-**Output Structure for Small Data Set**
+**Returning Small Data Set**
 
 When dealing with **small** output it is recommended to store it in predefined table(s) located in `madlib` schema. 
-This table should be created during the installation of the module and should have a Primary Key column set
-to make the retrieval of the results possible and easy. See section 4.5 for more details. 
+These tables should be created during the installation of the module and should have a PK column set defined
+to make the retrieval of the results possible and easy. The PK value corresponding to the current run should be
+returned in the output summary. 
 
-**Output Structure for Large Data Set**
+**Returning Large Data Set**
 
 When dealing with **large** output it is better to direct it into a separate user defined table. 
-This table should be created during the execution of the function and it's name should be 
-returned in the output summary for easy retrieval. This table (or set of tables) must have a unique name in order 
-to avoid collisions with existing database tables. See section 4.5 for more details. 
+These tables should be created during the execution of the function. Their names should be provided by the user 
+as function arguments and don't need to be returned in the output. In a rare occurrence of returning variable
+number of tables from a method, they can be auto generated based on a prefix given by the user. 
 
 ### 4.3. Logging Style
 ***      
@@ -173,7 +177,7 @@ INFO: Calculating goodness of fit...
 ### 4.4. Parameter Validation
 ***      
 
-Parameter validation should be performed in each MADlib function with the help of support module (TO DO). List of common validation tests (TO DO):
+Parameter validation should be performed in each MADlib function with the help of support module (TO BE DEFINED). Below is a sample list of common validation tests:
 
 **For simple arguments (scalar, array):**
 
@@ -210,7 +214,7 @@ in multi-session or multi-user environment. Hence the following requirements sho
 * Input relations (tables or views) should be used for read only purposes. 
  
 * Common output tables should have a PK column set to ensure data safety. The unique ID can be supplied by the user as an
-argument or, if not provided, should be auto-generated based on a sequence. Separate sequences should be created for each table during module installation, for example to create a sequence for `madlib.sv_model` table:
+argument or, if not provided, should be auto-generated from on a sequence. Separate sequences should be created for each table during module installation, for example to create a sequence for `madlib.sv_model` table you can run:
 ```sql
 CREATE SEQUENCE madlib_sv_model START 1;
 ```
