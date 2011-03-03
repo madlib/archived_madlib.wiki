@@ -55,12 +55,12 @@ Function overloading can be used for different argument data types. For example,
       
 * TEXT data type example:
 ```sql
-madlib.m1_f1( argset1 TEXT)
+madlib.m1_f1( arg1 TEXT)
 ```
 
 * NUMERIC data type example:
 ```sql
-madlib.m1_f1( argset1 BIGINT/FLOAT/etc.)
+madlib.m1_f1( arg1 BIGINT/FLOAT/etc.)
 ```
 
 _**NOTE**: If function name overloading is not available on a particular DB platform you can provide conversion code/instructions for other data types or use different function names to perform the same operations on other data types._
