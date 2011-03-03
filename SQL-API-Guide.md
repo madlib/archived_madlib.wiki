@@ -113,69 +113,31 @@ TABLE|VIEW (
 ### 4.2. Output Definition
 ***      
 
-**Execution Summary**             
+**Summary**             
 
-Each multi-pass UDF should return a summary TEXT value in the following format:
+Each multi-pass UDF should return some summary output in the form of a record/row. Each attribute/column of the output should be clearly defined in the method documentation. For example, k-means clustering output could look like this:
 
 ```
-[MODULE/METHOD/FUCTION NAME] has completed.
-Parameters:
- - [parameter_name] = [parameter_value] (explanation if needed)
- - ...
-Results: 
- - [critical information point]
- - ...
- - [output table(s) name] 
-Time elapsed: X minutes Y seconds.
+ clusters | pct_input_used | output_schema | cluster_table        | point_table 
+----------+----------------+---------------+----------------------+-------------------
+       10 |            100 | my_schema     | kmeans_out_centroids | kmeans_out_points
+
 ```
 
 _NOTE: it may be useful to add an option of generating this summary in XML or YML format for easy integration._
 
 **Output Structure for Small Data Set**
 
-When dealing with **small** output it is recommended to store it in a single predefined table located in `madlib` schema. 
+When dealing with **small** output it is recommended to store it in predefined table(s) located in `madlib` schema. 
 This table should be created during the installation of the module and should have a Primary Key column set
 to make the retrieval of the results possible and easy. See section 4.5 for more details. 
 
-Example summary:
-
-```
-SV Classification has completed.
-Parameters:
- - input_table = my_schema.sv_train_data
- - model_id / run_id = test1
- - parallel = True
-Results: 
- - 320 data points in the model
- - table: madlib.sv_model WHERE id = 'test1'
- - table: madlib.sv_results WHERE id between 'test10' and 'test11'
-Time elapsed: 0 minutes 5 seconds.
-```
-
 **Output Structure for Large Data Set**
 
-When dealing with **large** output it's better to direct it into a separate user defined table. 
+When dealing with **large** output it is better to direct it into a separate user defined table. 
 This table should be created during the execution of the function and it's name should be 
 returned in the output summary for easy retrieval. This table (or set of tables) must have a unique name in order 
 to avoid collisions with existing database tables. See section 4.5 for more details. 
-
-Example summary:
-
-```
-K-Means Clustering has completed.
-Parameters:
- - k = 10 (number of centroids)
- - input_table = my_schema.data_set_1
- - goodness = 1 (GOF test on)
- - run_id = test1
- - output_schema = my_schema
-Results: 
- - analysis based on a sample (9200 out of 10000 points)
- - generated 10 centroids (goodness of fit = 2.9787570001)
- - table: my_schema.kmeans_out_centroids_test1
- - table: my_schema.kmeans_out_points_test1
-Time elapsed: 0 minutes 10 seconds.
-```
 
 ### 4.3. Logging Style
 ***      
