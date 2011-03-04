@@ -37,8 +37,7 @@ and should be written inside one of the MADlib support modules (TO BE DEFINED), 
 madlib.argmax (integer key, float8 value)
 ```
 
-## 3. Function Name Overloading
-***      
+## 3. Function Name Overloading    
 
 A single pass UDF is either an aggregate function or a UDF which does not dispatch any SQL statements.
 
@@ -81,7 +80,6 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 _**NOTE**: If function name overloading is not available on a particular DB platform you can use default argument values (if available) or different function names to perform the same operations on other argument sets._
         
 ## 4. Multi-Pass User Defined Functions (UDFs)
-***      
 
 * Should follow the naming conventions described in section 2.    
 * Should follow the function overloading rules as described in section 3. On Greenplum and PostgreSQL this can be achieved via pl/Python wrapper UDFs based on the same main Python code. 
