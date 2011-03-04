@@ -1,9 +1,8 @@
+ 
 ## 1. Introduction
-***
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
-    
+
 ## 2. Naming Conventions
-***
 
 Names should use lower case characters separated with underscores. 
 
@@ -113,16 +112,38 @@ TABLE|VIEW (
 
 **Summary**             
 
-Each multi-pass UDF should return some summary output in the form of a record/row. Each attribute/column of the output should be clearly defined in the method documentation. For example, k-means clustering output could look like this:
+Each multi-pass UDF should return some summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. For example, output of k-means clustering algorithm could look like this:
 
 ```
- clusters | pct_input_used | output_schema | cluster_table        | point_table 
+ clusters | pct_input_used | output_schema |    cluster_table     |    point_table    
 ----------+----------------+---------------+----------------------+-------------------
        10 |            100 | my_schema     | kmeans_out_centroids | kmeans_out_points
 
 ```
-
 _NOTE: it may be useful to add an option of generating this summary in XML or YML formats._
+
+The above output can be achieved in the following way:
+
+1) Create data type for the return set `madlib.results`
+```sql
+CREATE TYPE madlib.kmeans_result AS (
+  clusters          INTEGER,
+  pct_input_used    FLOAT,
+  output_schema     TEXT,
+  cluster_table     TEXT,
+  point_table       TEXT
+);
+```
+
+2) Used `yield` and `return` to generate a single row of output:
+```sql
+CREATE OR REPLACE FUNCTION madlib.kmeans_dummy()
+  RETURNS SETOF madlib.kmeans_result
+AS $$
+  yield ( [ 10, 100.0, 'my_schema', 'kmeans_out_centroids', 'kmeans_out_points' ]);
+  return;
+$$ LANGUAGE plpythonu;
+```
 
 **Returning Small Data Set**
 
@@ -138,8 +159,8 @@ These tables should be created during the execution of the function. Their names
 as function arguments and don't need to be returned in the output. In a rare occurrence of returning variable
 number of tables from a method, they can be auto generated based on a prefix given by the user. 
 
-### 4.3. Logging Style
-***      
+### 4.3. Logging Style  
+***
 
 * **ERROR**
 
@@ -172,7 +193,7 @@ INFO: Calculating goodness of fit...
 ```
 
 ### 4.4. Parameter Validation
-***      
+***
 
 Parameter validation should be performed in each MADlib function with the help of support module (TO BE DEFINED). Below is a sample list of common validation tests:
 
