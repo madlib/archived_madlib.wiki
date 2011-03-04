@@ -193,9 +193,9 @@ def Boolean check_value_range( arg_value, expected_type, min, max)
 ```python
 def Boolean check_rel_existence( relation_name) 
 ```
-  * data size sanity check
+  * row count sanity check (in rare cases)
 ```python
-def Boolean check_rel_datasize( relation_name, min, max) 
+def Boolean check_rel_rowcount( relation_name, min, max) 
 ```
   * expected structure check
 ```python
