@@ -115,9 +115,9 @@ TABLE|VIEW (
 Each multi-pass UDF should return some summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. For example, output of k-means clustering algorithm could look like this:
 
 ```
- clusters | pct_input_used | output_schema |    cluster_table     |    point_table
-----------+----------------+---------------+----------------------+-------------------
-       10 |            100 | my_schema     | kmeans_out_centroids | kmeans_out_points
+ clusters | pct_input_used | output_schema | cluster_table | point_table 
+----------+----------------+---------------+---------------+-------------
+       10 |            100 | my_schema     | my_centroids  | my_points
 ```
 _NOTE: it may be useful to add an option of generating this summary in XML or YML formats._
 
@@ -139,7 +139,7 @@ CREATE TYPE madlib.kmeans_result AS (
 CREATE OR REPLACE FUNCTION madlib.kmeans_dummy()
   RETURNS SETOF madlib.kmeans_result
 AS $$
-  yield ( [ 10, 100.0, 'my_schema', 'kmeans_out_centroids', 'kmeans_out_points' ]);
+  yield ( [ 10, 100.0, 'my_schema', 'my_centroids', 'my_points' ]);
   return;
 $$ LANGUAGE plpythonu;
 ```
