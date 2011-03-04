@@ -115,10 +115,9 @@ TABLE|VIEW (
 Each multi-pass UDF should return some summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. For example, output of k-means clustering algorithm could look like this:
 
 ```
- clusters | pct_input_used | output_schema |    cluster_table     |    point_table    
+ clusters | pct_input_used | output_schema |    cluster_table     |    point_table
 ----------+----------------+---------------+----------------------+-------------------
        10 |            100 | my_schema     | kmeans_out_centroids | kmeans_out_points
-
 ```
 _NOTE: it may be useful to add an option of generating this summary in XML or YML formats._
 
