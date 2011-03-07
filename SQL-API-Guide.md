@@ -41,11 +41,13 @@ madlib.__argmax (integer key, float8 value)
 
 ## 3. Function Name Overloading    
 
-A *single-pass* UDF is either an aggregate function or a UDF that does not dispatch any SQL statements.
+First of all, in order to simplify this document, we'd like to divide the user defined functions into three categories:
 
-A *multi-pass* UDF is a function that reads (and/or modifies) data multiple times using static or dynamic SQL statements.
+* *UDAs* - user defined aggregates, which perform a single scan of the data source and return an aggregated value for a group of rows. 
+* *Row Level UDFs* - functions that operate on the arguments only and do not generate any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on.
+* *Driver UDFs* - functions that usually drive an execution of an data processing algorithm, and may perform multiple SQL operations including data modification.
 
-Below suggestions on overloading apply to both single pass user defined functions (UDAs, UDFs) as well as the multi-pass UDFs (driver functions).
+Below suggestions on name overloading apply to all above mentioned types of user defined functions.
 
 ### Data Types
 
@@ -81,7 +83,7 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 
 _**NOTE**: If function name overloading is not available on a particular DB platform you can use default argument values (if available) or different function names to perform the same operations on other argument sets._
         
-## 4. Multi-Pass User Defined Functions (UDFs)
+## 4. Guide to Driver UDFs
 
 * Should follow the naming conventions described in section 2.    
 * Should follow the function overloading rules as described in section 3. On Greenplum and PostgreSQL this can be achieved via pl/Python wrapper UDFs based on the same main Python code. 
@@ -112,7 +114,7 @@ TABLE|VIEW (
 
 **Summary**             
 
-Each multi-pass UDF should return some summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. For example, output of k-means clustering algorithm could look like this:
+Each *Driver UDF* should return some summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. For example, output of k-means clustering algorithm could look like this:
 
 ```
  clusters | pct_input_used | output_schema | cluster_table | point_table 
