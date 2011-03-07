@@ -89,7 +89,7 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ### 4.1. Input Definition
 ***      
     
-**Parameters** of the execution should be supplied directly in the function call (as opposed to, passing a reference ID to a parameter set stored in a table), for example:            
+**Parameters** of the execution should be supplied directly in the function call (as opposed to passing a reference ID to a parameter set stored in a table), for example:            
 ```sql
 SELECT madlib.m1_f1( par1 TEXT/INT/etc, par2 TEXT[]/INT[]/etc, ...)
 ```
@@ -119,7 +119,6 @@ Each *Driver UDF* should return some summary output in the form of a predefined 
 ----------+----------------+---------------+---------------+-------------
        10 |            100 | my_schema     | my_centroids  | my_points
 ```
-_NOTE: it may be useful to add an option of generating this summary in XML or YML formats._
 
 The above output can be achieved in the following way:
 
