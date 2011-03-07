@@ -11,7 +11,7 @@ This is applicable to all database objects (tables, views, functions, function p
 ### Schema
 
   All database objects should be created in the default MADlib 
-  schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc. 
+  schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc in any scripts. 
   This literal will be replaced during the installation with the target schema name 
   (configured by the user in `Config.yml`). Code examples below use prefix `madlib` 
   for illustration purposes only.
