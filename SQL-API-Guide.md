@@ -39,9 +39,9 @@ madlib.argmax (integer key, float8 value)
 
 ## 3. Function Name Overloading    
 
-A single pass UDF is either an aggregate function or a UDF which does not dispatch any SQL statements.
+A *single-pass* UDF is either an aggregate function or a UDF that does not dispatch any SQL statements.
 
-A multi-pass UDF is a function that reads (and/or modifies) data multiple times using static or dynamic SQL statements.
+A *multi-pass* UDF is a function that reads (and/or modifies) data multiple times using static or dynamic SQL statements.
 
 Below suggestions on overloading apply to both single pass user defined functions (UDAs, UDFs) as well as the multi-pass UDFs (driver functions).
 
