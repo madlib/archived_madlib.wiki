@@ -18,6 +18,8 @@ This is applicable to all database objects (tables, views, functions, function p
           
 ### Functions & Aggregates
 
+All non-user facing routines should be named with a "__" (double underscore) prefix to make the catalog easier to read.
+
 **Module specific routines** ideally should have a common prefix based on the module they belong to, for example: 
 
  * Multi-Linear Regression function could start with `mregr_`: 
@@ -28,13 +30,13 @@ madlib.mregr_coef(...)
 ```sql
 madlib.nb_classify_create_view(...)
 ```
-      
+   
 **General purpose routines** should be named without a reference to any module 
 and should be written inside one of the MADlib support modules (TO BE DEFINED), for example: 
 
  * Function returning the key of the row for which value is maximal: 
 ```sql
-madlib.argmax (integer key, float8 value)
+madlib.__argmax (integer key, float8 value)
 ```
 
 ## 3. Function Name Overloading    
