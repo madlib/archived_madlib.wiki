@@ -64,8 +64,6 @@ madlib.m1_f1( arg1 TEXT)
 ```sql
 madlib.m1_f1( arg1 BIGINT/FLOAT/etc.)
 ```
-
-_**NOTE**: If function name overloading is not available on a particular DB platform you can provide conversion code/instructions for other data types or use different function names to perform the same operations on other data types._
          
 ### Argument Sets
  
@@ -82,8 +80,6 @@ madlib.m1_f1( reqarg1, ..., reqargN)
 ```sql
 madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ```
-
-_**NOTE**: If function name overloading is not available on a particular DB platform you can use default argument values (if available) or different function names to perform the same operations on other argument sets._
         
 ## 4. Guide to Driver UDFs
 
