@@ -51,7 +51,9 @@ Below suggestions on name overloading apply to all above mentioned types of user
 
 ### Data Types
 
-Function overloading can be used for different argument data types. For example, function F1 from module M1 can have the following versions:
+Some platforms (like PostgreSQL) allows usage of ANYELEMENT/ANYARRAY datatype which can be used by MADlib routines (whenever makes sense) in order to minimize the code duplication. 
+
+If ANYELEMENT/ANYARRAY functionality is not available or not feasible function name overloading can be used for different argument data types. For example, function F1 from module M1 can have the following versions:
       
 * TEXT data type example:
 ```sql
