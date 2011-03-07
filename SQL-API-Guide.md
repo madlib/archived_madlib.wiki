@@ -89,12 +89,12 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ### 4.1. Input Definition
 ***      
     
-**Arguments** should be supplied individually in function calls, for example:            
+**Parameters** of the execution should be supplied directly in the function call (as opposed to, passing a reference ID to a parameter set stored in a table), for example:            
 ```sql
 SELECT madlib.m1_f1( par1 TEXT/INT/etc, par2 TEXT[]/INT[]/etc, ...)
 ```
           
-**Data** should be passed to the function by reference to a user table or a view, which:
+**Data** should be passed to the function by in a form of a text argument `schema.table` representing an existing table or a view, which:
  
   * Can be located in any schema as long as database user executing the function has read permissions.
   * Should be defined in the method documentation, for example:
@@ -105,7 +105,7 @@ TABLE|VIEW (
   col_z TEXT
 )
 ```
-  * All columns of the input view/table which are used by the function should be validated inside the function. See section 4.4. for more information.
+  * The input relation and it's attributes needed by the function should be validated using helper primitives. See section 4.4. for more information.
     
 ### 4.2. Output Definition
 ***      
