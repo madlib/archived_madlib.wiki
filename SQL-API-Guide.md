@@ -39,13 +39,19 @@ and should be written inside one of the MADlib support modules (TO BE DEFINED), 
 madlib.__argmax (integer key, float8 value)
 ```
 
-## 3. Function Name Overloading    
+## 3. Functions and Languages    
 
-First of all, in order to simplify this document, we'd like to divide the user defined functions into three categories:
+First of all, to simplify this guide, we'd like to divide the user defined functions into three categories:
 
-* *UDAs* - user defined aggregates, which perform a single scan of the data source and return an aggregated value for a group of rows. 
-* *Row Level UDFs* - functions that operate on the arguments only and do not generate any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on.
-* *Driver UDFs* - functions that usually drive an execution of an data processing algorithm, and may perform multiple SQL operations including data modification.
+* *UDAs* - user defined aggregates, which perform a single scan of the data source and return an aggregated value for a group of rows. All UDA component functions should be written in PL/C (C/C++) for performance and portability reasons.
+
+* *Row Level UDFs* - functions that operate on the arguments only and do not generate any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on. Recommended language is the same as for UDAs.
+
+* *Driver UDFs* - functions that usually drive an execution of an data processing algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plan Python modules. The DB access inside the Python modules should be implemented using `plpy.py` module that will serve as the abstraction layer. 
+
+__NOTE: This topic is cover in much more details in [[Design Patterns & Best Practices]].__
+
+## 4. Function Name Overloading    
 
 Below suggestions on name overloading apply to all above mentioned types of user defined functions.
 
@@ -81,12 +87,12 @@ madlib.m1_f1( reqarg1, ..., reqargN)
 madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ```
         
-## 4. Guide to Driver UDFs
+## 5. Guide to Driver UDFs
 
 * Should follow the naming conventions described in section 2.    
-* Should follow the function overloading rules as described in section 3. On Greenplum and PostgreSQL this can be achieved via pl/Python wrapper UDFs based on the same main Python code. 
+* Should follow the function overloading rules as described in section 4. On Greenplum and PostgreSQL this can be achieved via pl/Python wrapper UDFs based on the same main Python code. 
    
-### 4.1. Input Definition
+### 5.1. Input Definition
 ***      
     
 **Parameters** of the execution should be supplied directly in the function call (as opposed to passing a reference ID to a parameter set stored in a table), for example:            
@@ -105,9 +111,9 @@ TABLE|VIEW (
   col_z TEXT
 )
 ```
-  * The input relation and it's attributes needed by the function should be validated using helper primitives. See section 4.4. for more information.
+  * The input relation and it's attributes needed by the function should be validated using helper primitives. See section 5.4. for more information.
     
-### 4.2. Output Definition
+### 5.2. Output Definition
 ***      
 
 **Summary**             
@@ -133,7 +139,7 @@ CREATE TYPE madlib.kmeans_result AS (
 );
 ```
 
-2) Used `yield` and `return` to generate a single row of output:
+2) Assuming the implementation is done in the recommended language (see section 3 for recommended implementation) use `yield` and `return` to generate a single row of output inside a Python routine:
 ```sql
 CREATE OR REPLACE FUNCTION madlib.kmeans_dummy()
   RETURNS SETOF madlib.kmeans_result
@@ -157,7 +163,7 @@ These tables should be created during the execution of the function. Their names
 as function arguments and don't need to be returned in the output. In a rare occurrence of returning variable
 number of tables from a method, they can be auto generated based on a prefix given by the user. 
 
-### 4.3. Logging Style  
+### 5.3. Logging Style  
 ***
 
 * **ERROR**
@@ -190,7 +196,7 @@ INFO: Calculating goodness of fit...
 ...
 ```
 
-### 4.4. Parameter Validation
+### 5.4. Parameter Validation
 ***
 
 Parameter validation should be performed in each MADlib function with the help of support module (TO BE DEFINED). Below is a sample list of common validation tests:
@@ -221,7 +227,7 @@ def Boolean check_rel_rowcount( relation_name, min, max)
 def Boolean check_rel_column( relation_name, column_name, data_type)
 ```
 
-### 4.5. Multi-User and Multi-Session Execution
+### 5.5. Multi-User and Multi-Session Execution
 ***  
 
 In order to avoid unpleasant situations of overwriting or losing results MADlib functions should be ready for execution
