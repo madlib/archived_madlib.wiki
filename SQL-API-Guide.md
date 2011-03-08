@@ -1,4 +1,4 @@
-## Contents
+## Contents:
 1. Introduction
 2. Naming Conventions
 3. Functions and Languages
