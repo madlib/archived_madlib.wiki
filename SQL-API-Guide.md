@@ -43,13 +43,13 @@ madlib.__argmax (integer key, float8 value)
 
 First of all, to simplify this guide, we'd like to divide the user defined functions into three categories:
 
-* *UDAs* - user defined aggregates, which perform a single scan of the data source and return an aggregated value for a group of rows. All UDA component functions should be written in PL/C (C/C++) for performance and portability reasons.
+* **UDAs** - user defined aggregates, which perform a single scan of the data source and return an aggregated value for a group of rows. All UDA component functions should be written in PL/C (C/C++) for performance and portability reasons.
 
-* *Row Level UDFs* - functions that operate on the arguments only and do not generate any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on. Recommended language is the same as for UDAs.
+* **Row Level UDFs** - functions that operate on the arguments only and do not generate any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on. Recommended language is the same as for UDAs.
 
-* *Driver UDFs* - functions that usually drive an execution of an data processing algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plan Python modules. The DB access inside the Python modules should be implemented using `plpy.py` module that will serve as the abstraction layer. 
+* **Driver UDFs** - functions that usually drive an execution of an data processing algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plan Python modules. The DB access inside the Python modules should be implemented using `plpy.py` module that will serve as the abstraction layer. 
 
-__NOTE: This topic is cover in much more details in [[Design Patterns & Best Practices]].__
+***NOTE:** This topic is cover in much more details in [[Design Patterns & Best Practices]].*
 
 ## 4. Function Name Overloading    
 
