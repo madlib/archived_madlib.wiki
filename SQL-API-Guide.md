@@ -38,19 +38,19 @@ All non-user facing routines should be named with a "__" (double underscore) pre
 
 **Module specific routines** should have a SHORT and COMMON prefix based on the module they belong to, for example: 
 
- * Multi-Linear Regression functions could start with `mregr_`: 
+ * Multi-Linear Regression functions could start with **mregr_**: 
 ```sql
 madlib.mregr_coef(...)
 ```
- * Naive-Bayes classification functions could start with `nb_`: 
+ * Naive-Bayes classification functions could start with **nb_**: 
 ```sql
 madlib.nb_create_view(...)
 ```
    
-See the current function catalog for more examples (`\dfa madlib.*`).
+See the current function catalog for more examples.
 
 **General purpose routines** should be named without a reference to any module 
-and should be written inside one of the MADlib support modules (TO BE DEFINED), for example: 
+and should be created inside the MADlib base module `madbase`. For example: 
 
  * Function returning the key of the row for which value is maximal: 
 ```sql
@@ -59,15 +59,15 @@ madlib.__argmax (integer key, float8 value)
 
 # 3. Functions and Languages    
 
-First of all, to simplify this guide, we'd like to divide the user defined functions into three categories:
+To simplify this guide, we'd like to introduce three categories of user defined functions:
 
 * **UDAs** - user defined aggregates, which perform a single scan of the data source and return an aggregated value for a group of rows. All UDA component functions should be written in PL/C (C/C++) for performance and portability reasons.
 
-* **Row Level UDFs** - functions that operate on the arguments only and do not generate any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on. Recommended language is the same as for UDAs.
+* **Row Level UDFs** - functions that operate on their arguments only and do not dispatch any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on. Recommended language is the same as for UDAs.
 
-* **Driver UDFs** - functions that usually drive an execution of an data processing algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plan Python modules. The DB access inside the Python modules should be implemented using using "classic" PyGreSQL interface ([[http://www.pygresql.org/pg.html]]). 
+* **Driver UDFs** - functions that usually drive an execution of an algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plan Python modules. The DB access inside the Python modules should be implemented using using "classic" PyGreSQL interface ([[http://www.pygresql.org/pg.html]]). 
 
-***NOTE:** This topic is cover in much more details in [[Design Patterns & Best Practices]].*
+***NOTE:** This topic will be cover in much more details in [[Design Patterns & Best Practices]].*
 
 # 4. Function Name Overloading    
 
@@ -117,7 +117,7 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 SELECT madlib.m1_f1( par1 TEXT/INT/etc, par2 TEXT[]/INT[]/etc, ...)
 ```
           
-**Data** should be passed to the function by in a form of a text argument `schema.table` representing an existing table or a view, which:
+**Data** should be passed to the function in a form of a text argument `schema.table` representing an existing table or a view, which:
  
   * Can be located in any schema as long as database user executing the function has read permissions.
   * Should be defined in the method documentation, for example:
@@ -128,7 +128,7 @@ TABLE|VIEW (
   col_z TEXT
 )
 ```
-  * The input relation and it's attributes needed by the function should be validated using helper primitives. See section 5.4. for more information.
+  * The input relation and it's attributes needed by the function should be validated using primitive funtctions from the `helper.py` module. See section 5.4. for more information.
     
 ## 5.2. Output Definition
 
@@ -186,14 +186,14 @@ The above output can be achieved in the following way:
 ```sql
 CREATE TYPE madlib.kmeans_result AS (
   clusters          INTEGER,
-  pct_input_used    FLOAT,
+  pct_input_used    PERCENT,
   output_schema     TEXT,
   cluster_table     TEXT,
   point_table       TEXT
 );
 ```
 
-2) Assuming the implementation is done in the recommended language (see section 3 for recommended implementation) use `yield` and `return` to generate a single row of output inside a Python routine:
+2) If using the recommended PL/Python language (see section 3 for more info) use `yield` and `return` to generate a single row of output inside a Python routine:
 ```sql
 CREATE OR REPLACE FUNCTION madlib.kmeans_dummy()
   RETURNS SETOF madlib.kmeans_result
@@ -212,16 +212,17 @@ the proper end of the execution and error propagation to the calling environment
 
 * **INFO**
 
-If desired, long-running methods can send runtime status to the log.  But be aware that this information may not be propagated to clients in many cases, and it will enlarge the stored log file. Informational loggin should be turned off by default, and activated only with explicit user command (*verbose* parameter). Use `plpy.info( message)` function (see section 6.1) to properly generate information log. Example log output:
+If specified by the user (*verbose* flag/parameter), long-running methods can send runtime status to the log.  But be aware that this information may not be propagated to clients in many cases, and it will enlarge the stored log file. Informational loggin should be turned off by default, and activated only with explicit user command. Use `plpy.info( message)` function (see section 6.1) to properly generate information log. Example log output:
 
 ```sql
-SQL> select madlib.kmeans_run( 'my_schema.data_set_1', 10, 1, 'run1', 'my_schema');
+SQL> select madlib.kmeans_run( 'my_schema.data_set_1', 10, 1, 'run1', 'my_schema', 1);
 INFO: Parameters:
 INFO:  * k = 10 (number of centroids)
 INFO:  * input_table = my_schema.data_set_1
 INFO:  * goodness = 1 (GOF test on)
 INFO:  * run_id = run1
 INFO:  * output_schema = my_schema
+INFO:  * verbose = 1 (on)
 INFO: Seeding 10 centroids...
 INFO: Using sample data set for analysis... (9200 out of 10000 points)
 INFO: ...Iteration 1
@@ -237,7 +238,7 @@ INFO: Calculating goodness of fit...
 Parameter validation should be performed in each function to avoid any preventable errors.
 
 For **simple arguments (scalar, array)** sanity checks should be done by the author. 
-Some common parameters with known value domains should be validated using SQL domains, for example:
+Some common parameters with known value domains should be validated using SQL domains, which should be defined in the `madbase` module for common use, for example:
 
 * Percent
 ```sql
@@ -259,39 +260,15 @@ For **table/view and column arguments** please see section 6.2 (describing usage
 
 ## 5.5. Multi-User and Multi-Session Execution
 
-In order to avoid unpleasant situations of overwriting or losing results MADlib functions should be ready for execution
+In order to avoid unpleasant situations of overwriting or deleting results MADlib functions should be ready for execution
 in multi-session or multi-user environment. Hence the following requirements should be met:
 
 * Input relations (tables or views) should be used for read only purposes. 
  
-* Any common results table should be locked in ACCESS SHARE MODE.
-```sql
-LOCK TABLE madlib.sv_model IN ACCESS SHARE MODE;
-```
+* Any user output table given as an argument must not overwrite an existing database relation. In such case an error should be returned. 
 
-Any execution specific tables should be locked in EXCLUSIVE MODE after creation.
-```sql
-LOCK TABLE my_schema.my_output_1 IN EXCLUSIVE MODE;
-```
-
+* Any execution specific tables should be locked in EXCLUSIVE MODE after creation. This functionality will be implemented inside the `helper.py` module routines, which should be used by MADlib developers whenever possible. 
 There is no need to release LOCKS as they will persist anyway until the end of the main UDF.
-
-* Common output tables should have a PK column set to ensure data safety. The unique ID can be supplied by the user as an
-argument or, if not provided, should be auto-generated from a sequence. Separate sequences should be created for each table during module installation, for example to create a sequence for `madlib.sv_model` table you can run:
-```sql
-CREATE SEQUENCE madlib_sv_model START 1;
-```
-Then the unique ID can be generated in the following way:
-```sql
-SELECT nextval('madlib_sv_model');
- nextval 
----------
-       1
-SELECT nextval('madlib_sv_model');
- nextval 
----------
-       2
-```
 
 # 6. Support Modules
 
