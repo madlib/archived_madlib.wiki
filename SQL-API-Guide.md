@@ -126,7 +126,7 @@ TABLE|VIEW (
 
 **Summary**             
 
-Each *Driver UDF* should return some summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. For example, output of k-means clustering algorithm could look like this:
+Each *Driver UDF* should return a summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. If any tables/views are created or populated during the execution their full name should be returned in the summary. For example, output of k-means clustering algorithm could look like this:
 
 ```
  clusters | pct_input_used | output_schema | cluster_table | point_table 
@@ -157,19 +157,13 @@ AS $$
 $$ LANGUAGE plpythonu;
 ```
 
-**Returning Small Data Set**
+**Returning Model Coeficients**
 
-When dealing with **small** output it is recommended to store it in predefined table(s) located in `madlib` schema. 
-These tables should be created during the installation of the module and should have a PK column set defined
-to make the retrieval of the results possible and easy. The PK value corresponding to the current run should be
-returned in the output summary. 
+... 
 
-**Returning Large Data Set**
+**Returning Data Sets**
 
-When dealing with **large** output it is better to direct it into a separate user defined table. 
-These tables should be created during the execution of the function. Their names should be provided by the user 
-as function arguments and don't need to be returned in the output. In a rare occurrence of returning variable
-number of tables from a method, they can be auto generated based on a prefix given by the user. 
+...
 
 ### 5.3. Logging Style  
 ***
