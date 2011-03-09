@@ -37,7 +37,7 @@ madlib.mregr_coef(...)
 madlib.nb_create_view(...)
 ```
    
-See the current methods for more examples.
+See the current function catalog for more examples (`\dfa madlib.*`).
 
 **General purpose routines** should be named without a reference to any module 
 and should be written inside one of the MADlib support modules (TO BE DEFINED), for example: 
