@@ -1,19 +1,19 @@
 ## Contents:
 1. Introduction
 2. Naming Conventions
-   - Schema
-   - Functions & Aggregates
+   - 2.1. Schema
+   - 2.2. Functions & Aggregates
 3. Functions and Languages
 4. Function Name Overloading
-   - Input Definition
-   - Output Definition
-   - Logging Style
-   - Parameter Validation
-   - Multi-User and Multi-Session Execution
 5. Guide to Driver UDFs
+   - 5.1. Input Definition
+   - 5.2. Output Definition
+   - 5.3. Logging Style
+   - 5.4. Parameter Validation
+   - 5.5. Multi-User and Multi-Session Execution
 6. Support Modules
-   - plpy.py
-   - helper.py
+   - 6.1. plpy.py
+   - 6.2. helper.py
 
 # 1. Introduction
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
@@ -136,7 +136,7 @@ TABLE|VIEW (
 
 We recommend to use Standard Output to return a predefined single record structure for all cases when results of a method or a model definition is in a human readable format. See examples below:
 
-* Example of returning a model ([[Linear Regression|http://doc.madlib.net/group__grp__linreg.html]]):
+* Returning a model ([[Linear Regression|http://doc.madlib.net/group__grp__linreg.html]]):
 ```sql
 select mregr_coef(price, array[1, bedroom, bath, size]) from houses;
              mregr_coef             
@@ -144,7 +144,7 @@ select mregr_coef(price, array[1, bedroom, bath, size]) from houses;
  {27923.4,-35524.8,2269.34,130.794}
 ```
 
-* Example of returning results ([[Count-Min Sketch|http://doc.madlib.net/group__grp__countmin.html]]):
+* Returning results ([[Count-Min Sketch|http://doc.madlib.net/group__grp__countmin.html]]):
 ```sql
 SELECT madlib.cmsketch_count(pronargs, 3) FROM pg_proc;  
  cmsketch_count 
@@ -182,7 +182,7 @@ Each *Driver UDF* should return a summary output in the form of a predefined rec
 
 The above output can be achieved in the following way:
 
-1) Create data type for the return set `madlib.results`
+1) Create data type for the return set `madlib.results`:
 ```sql
 CREATE TYPE madlib.kmeans_result AS (
   clusters          INTEGER,
