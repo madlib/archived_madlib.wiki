@@ -14,7 +14,7 @@ Names should use lower case characters separated with underscores.
 
 This is applicable to all database objects (tables, views, functions, function parameters, datatypes, operators, etc).
 
-### Schema
+### 2.1. Schema
 
   All database objects should be created in the default MADlib 
   schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc in any scripts. 
@@ -22,7 +22,7 @@ This is applicable to all database objects (tables, views, functions, function p
   (configured by the user in `Config.yml`). Code examples below use prefix `madlib` 
   for illustration purposes only.
           
-### Functions & Aggregates
+### 2.2. Functions & Aggregates
 
 All non-user facing routines should be named with a "__" (double underscore) prefix to make the catalog easier to read.
 
