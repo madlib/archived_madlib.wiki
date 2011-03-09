@@ -176,10 +176,7 @@ the proper end of the execution and error propagation to the calling environment
 
 * **INFO**
 
-During SQL command line execution of long running functions it may be useful to generate some log output to indicate 
-the current state of the process. This log information could be potentially lost if the SQL calls are generated from
-automated scripts or GUI tools, so it should not carry any critical information which is not included in execution summary.
-Use `plpy.info( message)` function (see section 6.1) to properly generate information log. Example log output:
+If desired, long-running methods can send runtime status to the log.  But be aware that this information may not be propagated to clients in many cases, and it will enlarge the stored log file. Informational loggin should be turned off by default, and activated only with explicit user command (*verbose* parameter). Use `plpy.info( message)` function (see section 6.1) to properly generate information log. Example log output:
 
 ```sql
 SQL> select madlib.kmeans_run( 'my_schema.data_set_1', 10, 1, 'run1', 'my_schema');
@@ -279,9 +276,9 @@ Current functions:
 
   * table/view existence check (including schema)
 ```python
-def Boolean check_rel_exist( relation_name) 
+def Boolean __check_rel_exist( relation_name) 
 ```
   * expected structure check
 ```python
-def Boolean check_rel_column( relation_name, column_name, data_type)
+def Boolean __check_rel_column( relation_name, column_name, data_type)
 ```
