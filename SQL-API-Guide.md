@@ -15,16 +15,16 @@
    - plpy.py
    - helper.py
 
-## 1. Introduction
+# 1. Introduction
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
 
-## 2. Naming Conventions
+# 2. Naming Conventions
 
 Names should use lower case characters separated with underscores. 
 
 This is applicable to all database objects (tables, views, functions, function parameters, datatypes, operators, etc).
 
-### 2.1. Schema
+## 2.1. Schema
 
   All database objects should be created in the default MADlib 
   schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc in any scripts. 
@@ -32,7 +32,7 @@ This is applicable to all database objects (tables, views, functions, function p
   (configured by the user in `Config.yml`). Code examples below use prefix `madlib` 
   for illustration purposes only.
           
-### 2.2. Functions & Aggregates
+## 2.2. Functions & Aggregates
 
 All non-user facing routines should be named with a "__" (double underscore) prefix to make the catalog easier to read.
 
@@ -57,7 +57,7 @@ and should be written inside one of the MADlib support modules (TO BE DEFINED), 
 madlib.__argmax (integer key, float8 value)
 ```
 
-## 3. Functions and Languages    
+# 3. Functions and Languages    
 
 First of all, to simplify this guide, we'd like to divide the user defined functions into three categories:
 
@@ -69,7 +69,7 @@ First of all, to simplify this guide, we'd like to divide the user defined funct
 
 ***NOTE:** This topic is cover in much more details in [[Design Patterns & Best Practices]].*
 
-## 4. Function Name Overloading    
+# 4. Function Name Overloading    
 
 Below suggestions on name overloading apply to all above mentioned types of user defined functions.
 
@@ -130,8 +130,7 @@ TABLE|VIEW (
 ```
   * The input relation and it's attributes needed by the function should be validated using helper primitives. See section 5.4. for more information.
     
-### 5.2. Output Definition
-***      
+## 5.2. Output Definition
 
 **Returning Simple Results or Models**
 
@@ -204,8 +203,7 @@ AS $$
 $$ LANGUAGE plpythonu;
 ```
 
-### 5.3. Logging Style  
-***
+## 5.3. Logging Style  
 
 * **ERROR**
 
@@ -234,8 +232,7 @@ INFO: Calculating goodness of fit...
 ...
 ```
 
-### 5.4. Parameter Validation
-***
+## 5.4. Parameter Validation
 
 Parameter validation should be performed in each function to avoid any preventable errors.
 
@@ -260,8 +257,7 @@ CHECK(
 
 For **table/view and column arguments** please see section 6.2 (describing usage of the helper.py module).
 
-### 5.5. Multi-User and Multi-Session Execution
-***  
+## 5.5. Multi-User and Multi-Session Execution
 
 In order to avoid unpleasant situations of overwriting or losing results MADlib functions should be ready for execution
 in multi-session or multi-user environment. Hence the following requirements should be met:
@@ -297,11 +293,11 @@ SELECT nextval('madlib_sv_model');
        2
 ```
 
-## 6. Support Modules
+# 6. Support Modules
 
 A set of Python functions to make coding easier.
    
-### 6.1. Module: plpy.py
+## 6.1. Module: plpy.py
 
 This module serves as the database access abstraction layer. Even though currently not used this module will provide easy portability between various MADlib platforms and interfaces. To clarify: PostrgreSQL PL/Python language currently uses internal plpy.py module to implement seamless DB access (using "classic" PyGreSQL interface - see [[http://www.pygresql.org/pg.html]]). By adding MADlib version of plpy.py we'll be able to easier port code written for MADlib.  
 
@@ -314,7 +310,7 @@ def info( msg)
 def error( msg)
 ```
 
-### 6.2. Module: helper.py (TO DO)
+## 6.2. Module: helper.py (TO DO)
 
 This module consists of a set of functions to support common data validation and database object management tasks. 
 
