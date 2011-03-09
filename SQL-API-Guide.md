@@ -4,6 +4,7 @@
 3. Functions and Languages
 4. Function Name Overloadin
 5. Guide to Driver UDFs
+6. Support Modules
 
 ## 1. Introduction
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
@@ -201,33 +202,20 @@ INFO: Calculating goodness of fit...
 ### 5.4. Parameter Validation
 ***
 
-Parameter validation should be performed in each MADlib function with the help of support module (TO BE DEFINED). Below is a sample list of common validation tests:
+Parameter validation should be performed in each function to avoid any preventable errors.
 
-**For simple arguments (scalar, array):**
+For **simple arguments (scalar, array)** sanity checks should be done by the author. 
+Some common parameters with known value domains should be validated using SQL domains, for example:
 
-  * data type check
-```python
-def Boolean check_type( arg_value, expected_type) 
-```
-  * value range check
-```python
-def Boolean check_value_range( arg_value, expected_type, min, max) 
+* Percent
+```sql
+CREATE DOMAIN percent AS INTEGER
+CHECK(
+   VALUE >= 0 AND VALUE <= 100
+);
 ```
 
-**For table/view reference arguments:**
-
-  * existence check (including schema)
-```python
-def Boolean check_rel_existence( relation_name) 
-```
-  * row count sanity check (in rare cases)
-```python
-def Boolean check_rel_rowcount( relation_name, min, max) 
-```
-  * expected structure check
-```python
-def Boolean check_rel_column( relation_name, column_name, data_type)
-```
+For **table/view and column arguments** please see section 6.2 (describing usage of the helper.py module).
 
 ### 5.5. Multi-User and Multi-Session Execution
 ***  
@@ -264,4 +252,36 @@ SELECT nextval('madlib_sv_model');
  nextval 
 ---------
        2
+```
+
+## 6. Support Modules
+
+A set of Python functions to make coding easier.
+   
+### 6.1. Module: plpy.py
+
+This module serves as the database access abstraction layer. Even though currently not used this module will provide easy portability between various MADlib platforms and interfaces. To clarify: PostrgreSQL PL/Python language currently uses internal plpy.py module to implement seamless DB access (using "classic" PyGreSQL interface - see [[http://www.pygresql.org/pg.html]]). By adding MADlib version of plpy.py we'll be able to easier port code written for MADlib.  
+
+Currently implemented basic functionality:
+```python
+def connect ( dbname, host, port, user, passwd)
+def close()
+def execute( sql)
+def info( msg)
+def error( msg)
+```
+
+### 6.2. Module: helper.py (TO DO)
+
+This module consists of a set of functions to support common data validation and database object management tasks. 
+
+Current functions:
+
+  * table/view existence check (including schema)
+```python
+def Boolean check_rel_exist( relation_name) 
+```
+  * expected structure check
+```python
+def Boolean check_rel_column( relation_name, column_name, data_type)
 ```
