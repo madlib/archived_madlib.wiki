@@ -1,10 +1,19 @@
 ## Contents:
 1. Introduction
 2. Naming Conventions
+   - Schema
+   - Functions & Aggregates
 3. Functions and Languages
-4. Function Name Overloadin
+4. Function Name Overloading
+   - Input Definition
+   - Output Definition
+   - Logging Style
+   - Parameter Validation
+   - Multi-User and Multi-Session Execution
 5. Guide to Driver UDFs
 6. Support Modules
+   - plpy.py
+   - helper.py
 
 ## 1. Introduction
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
@@ -96,13 +105,12 @@ madlib.m1_f1( reqarg1, ..., reqargN)
 madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 ```
         
-## 5. Guide to Driver UDFs
+# 5. Guide to Driver UDFs
 
 * Should follow the naming conventions described in section 2.    
 * Should follow the function overloading rules as described in section 4. On Greenplum and PostgreSQL this can be achieved via pl/Python wrapper UDFs based on the same main Python code. 
    
-### 5.1. Input Definition
-***      
+## 5.1. Input Definition     
     
 **Parameters** of the execution should be supplied directly in the function call (as opposed to passing a reference ID to a parameter set stored in a table), for example:            
 ```sql
@@ -137,7 +145,7 @@ select mregr_coef(price, array[1, bedroom, bath, size]) from houses;
  {27923.4,-35524.8,2269.34,130.794}
 ```
 
-* Example of returning a result ([[Count-Min Sketch|http://doc.madlib.net/group__grp__countmin.html]]):
+* Example of returning results ([[Count-Min Sketch|http://doc.madlib.net/group__grp__countmin.html]]):
 ```sql
 SELECT madlib.cmsketch_count(pronargs, 3) FROM pg_proc;  
  cmsketch_count 
@@ -145,20 +153,32 @@ SELECT madlib.cmsketch_count(pronargs, 3) FROM pg_proc;
             290
 ```
 
+**Note**: If it turns out that large user population would prefer to have the model output saved in a table, you can add optional parameters as described in the following section.
+
 **Returning Complex Models**
 
-When there is a need for saving lot's of model definition (coefficients) by a particular method we recommend to allow the user to pass the name of the output table into the function call. 
+If a particular method returs a complex model that is represented in multiple rows it should be saved into a table with a predefined structure. The name of this table (including target schema) should be passed in the function call as an argument. 
+
+* Example ([[Decision Tree|http://doc.madlib.net/group__grp__dectree.html]]):
+```sql
+SELECT * FROM madlib.dtree_train( 'user_schema.user_table', 3, 10);  
+ output_table 
+------------------------
+ user_schema.user_table
+```
 
 **Returning Large Result Sets**
 
-**Summary**             
+Case for returning one or many data sets is similar to returning a complex model. The name(s) for all tables that will be created during the execution of the function must be supplied by the user in the function call. See the below section (Summary Output) for an example of multiple table output method.
+
+**Summary Output**             
 
 Each *Driver UDF* should return a summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. If any tables/views are created or populated during the execution their full name should be returned in the summary. For example, output of k-means clustering algorithm could look like this:
 
 ```
- clusters | pct_input_used | output_schema | cluster_table | point_table 
-----------+----------------+---------------+---------------+-------------
-       10 |            100 | my_schema     | my_centroids  | my_points
+ clusters | pct_input_used | cluster_table           | point_table 
+----------+----------------+-------------------------+---------------------
+       10 |            100 | my_schema.my_centroids  | my_schema.my_points
 ```
 
 The above output can be achieved in the following way:
