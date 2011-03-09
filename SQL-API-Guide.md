@@ -56,7 +56,7 @@ First of all, to simplify this guide, we'd like to divide the user defined funct
 
 * **Row Level UDFs** - functions that operate on the arguments only and do not generate any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on. Recommended language is the same as for UDAs.
 
-* **Driver UDFs** - functions that usually drive an execution of an data processing algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plan Python modules. The DB access inside the Python modules should be implemented using `plpy.py` module that will serve as the abstraction layer. 
+* **Driver UDFs** - functions that usually drive an execution of an data processing algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plan Python modules. The DB access inside the Python modules should be implemented using using "classic" PyGreSQL interface ([[http://www.pygresql.org/pg.html]]). 
 
 ***NOTE:** This topic is cover in much more details in [[Design Patterns & Best Practices]].*
 
@@ -171,7 +171,7 @@ $$ LANGUAGE plpythonu;
 
 * **ERROR**
 
-If the function encounters a problem it should raise an error using `plpy.error( message)` function. This will ensure 
+If the function encounters a problem it should raise an error using `plpy.error( message)` function (see section 6.1). This will ensure 
 the proper end of the execution and error propagation to the calling environment.
 
 * **INFO**
@@ -179,7 +179,7 @@ the proper end of the execution and error propagation to the calling environment
 During SQL command line execution of long running functions it may be useful to generate some log output to indicate 
 the current state of the process. This log information could be potentially lost if the SQL calls are generated from
 automated scripts or GUI tools, so it should not carry any critical information which is not included in execution summary.
-Use `plpy.info( message)` function to properly generate information log. Example log output:
+Use `plpy.info( message)` function (see section 6.1) to properly generate information log. Example log output:
 
 ```sql
 SQL> select madlib.kmeans_run( 'my_schema.data_set_1', 10, 1, 'run1', 'my_schema');
