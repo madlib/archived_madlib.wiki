@@ -26,15 +26,15 @@ This is applicable to all database objects (tables, views, functions, function p
 
 All non-user facing routines should be named with a "__" (double underscore) prefix to make the catalog easier to read.
 
-**Module specific routines** ideally should have a common prefix based on the module they belong to, for example: 
+**Module specific routines** should have a SHORT and COMMON prefix based on the module they belong to, for example: 
 
- * Multi-Linear Regression function could start with `mregr_`: 
+ * Multi-Linear Regression functions could start with `mregr_`: 
 ```sql
 madlib.mregr_coef(...)
 ```
- * Naive-Bayes classification function could start with `nb_classify_`: 
+ * Naive-Bayes classification functions could start with `nb_`: 
 ```sql
-madlib.nb_classify_create_view(...)
+madlib.nb_create_view(...)
 ```
    
 **General purpose routines** should be named without a reference to any module 
