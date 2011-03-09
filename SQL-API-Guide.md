@@ -125,6 +125,32 @@ TABLE|VIEW (
 ### 5.2. Output Definition
 ***      
 
+**Returning Simple Results or Models**
+
+We recommend to use Standard Output to return a predefined single record structure for all cases when results of a method or a model definition is in a human readable format. See examples below:
+
+* Example of returning a model ([[Linear Regression|http://doc.madlib.net/group__grp__linreg.html]]):
+```sql
+select mregr_coef(price, array[1, bedroom, bath, size]) from houses;
+             mregr_coef             
+------------------------------------
+ {27923.4,-35524.8,2269.34,130.794}
+```
+
+* Example of returning a result ([[Count-Min Sketch|http://doc.madlib.net/group__grp__countmin.html]]):
+```sql
+SELECT madlib.cmsketch_count(pronargs, 3) FROM pg_proc;  
+ cmsketch_count 
+----------------
+            290
+```
+
+**Returning Complex Models**
+
+When there is a need for saving lot's of model definition (coefficients) by a particular method we recommend to allow the user to pass the name of the output table into the function call. 
+
+**Returning Large Result Sets**
+
 **Summary**             
 
 Each *Driver UDF* should return a summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. If any tables/views are created or populated during the execution their full name should be returned in the summary. For example, output of k-means clustering algorithm could look like this:
@@ -157,14 +183,6 @@ AS $$
   return;
 $$ LANGUAGE plpythonu;
 ```
-
-**Returning Model Coeficients**
-
-... 
-
-**Returning Data Sets**
-
-...
 
 ### 5.3. Logging Style  
 ***
@@ -206,9 +224,17 @@ Some common parameters with known value domains should be validated using SQL do
 
 * Percent
 ```sql
-CREATE DOMAIN percent AS INTEGER
+CREATE DOMAIN percent AS FLOAT
 CHECK(
-   VALUE >= 0 AND VALUE <= 100
+   VALUE >= 0.0 AND VALUE <= 100.0
+);
+```
+
+* Probability
+```sql
+CREATE DOMAIN probability AS FLOAT
+CHECK(
+   VALUE >= 0.0 AND VALUE <= 1.0
 );
 ```
 
