@@ -24,8 +24,8 @@
 * [[Development Status|Development Status]]
 * [[Platform Matrix]]
 * [[3rd Party Code]]
-* [[To Do List (by method)]]
-* [[Proposed Methods (TO BE MOVED TO JIRA - FEATURE REQUESTS)|Proposed Methods]] 
+* [[To Do List (TO BE MOVED TO JIRA : TASKS)|To Do List (by method)]]
+* [[Proposed Methods (TO BE MOVED TO JIRA : NEW FEATURES)|Proposed Methods]] 
 
 **General Info:**
 
