@@ -10,7 +10,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>decision-tree</td><td>Decision Tree</td>
 <td>Eugene F.</td>
@@ -30,7 +30,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>kernel-machines</td><td>Support Vector Machines</td>
 <td>KeeSiong N.</td>
@@ -40,7 +40,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>profile</td><td>Sketch-based Profile</td>
 <td>Joe H.</td><td>
@@ -50,7 +50,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>quantile</td><td>Quantile</td>
 <td>Eugene F.</td>
@@ -60,7 +60,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>regress</td><td>Linear & Logistic Regression</td>
 <td>Florian S.</td>
@@ -70,7 +70,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>sketch</td><td>Sketch-based Estimators</td>
 <td>Joe H.</td>
@@ -80,7 +80,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>svd-mf</td><td>SVD Matrix Factorisation</td>
 <td>Eugene F.</td>
@@ -90,7 +90,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>svec</td><td>Sparse Vectors</td>
 <td>KeeSiong N.</td>
@@ -100,7 +100,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /></td>
 </tr>
 </table>
 
