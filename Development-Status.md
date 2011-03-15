@@ -1,7 +1,7 @@
 [Started]
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Documentation</th><th>Unit Test</th><th>Performance Test</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th><th>In Contrib</th><th>In Main</th></tr>
 <tr align='center'><td>bayes</td><td>Naive-Bayes Classification</td>
 <td>Florian S.</td>
 <td><input type="checkbox" disabled checked /></td>
@@ -9,10 +9,14 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>decision-tree</td><td>Decision Tree</td>
 <td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
@@ -25,6 +29,8 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>kernel-machines</td><td>Support Vector Machines</td>
 <td>KeeSiong N.</td>
@@ -32,6 +38,8 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>profile</td><td>Sketch-based Profile</td>
@@ -41,6 +49,8 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>quantile</td><td>Quantile</td>
 <td>Eugene F.</td>
@@ -48,6 +58,8 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>regress</td><td>Linear & Logistic Regression</td>
@@ -57,6 +69,8 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>sketch</td><td>Sketch-based Estimators</td>
 <td>Joe H.</td>
@@ -64,6 +78,8 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>svd-mf</td><td>SVD Matrix Factorisation</td>
@@ -73,6 +89,8 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>svec</td><td>Sparse Vectors</td>
 <td>KeeSiong N.</td>
@@ -80,6 +98,8 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
 </table>
