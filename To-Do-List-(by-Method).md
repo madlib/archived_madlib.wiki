@@ -1,3 +1,5 @@
+## This document has been moved to jira.madlib.net as Tasks or New Features
+
 ### Madpack:
 - Add info output about target db and schema during installation/updates etc.
 
