@@ -24,11 +24,10 @@
 * [[Development Status|Development Status]]
 * [[Platform Matrix]]
 * [[3rd Party Code]]
-* [[To Do List (TO BE MOVED TO JIRA : TASKS)|To Do List (by method)]]
-* [[Proposed Methods (TO BE MOVED TO JIRA : NEW FEATURES)|Proposed Methods]] 
 
 **General Info:**
 
+* [[Proposed Methods|Proposed Methods]] 
 * [[Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
 * [[VPS Configuration]]
