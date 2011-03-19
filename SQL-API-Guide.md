@@ -20,14 +20,14 @@ The purpose of this document is to define the SQL Interface for MADlib algorithm
 
 # 2. Naming Conventions
 
-Names should use lower case characters separated with underscores. 
+Names should use lower-case characters separated with underscores. 
 
 This is applicable to all database objects (tables, views, functions, function parameters, datatypes, operators, etc).
 
 ## 2.1. Schema
 
   All database objects should be created in the default MADlib 
-  schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions etc in any scripts. 
+  schema. Use `MADLIB_SCHEMA` as the schema prefix for your tables/views/functions/etc. in any scripts. 
   This literal will be replaced during the installation with the target schema name 
   (configured by the user in `Config.yml`). Code examples below use prefix `madlib` 
   for illustration purposes only.
@@ -36,7 +36,7 @@ This is applicable to all database objects (tables, views, functions, function p
 
 All non-user facing routines should be named with a "__" (double underscore) prefix to make the catalog easier to read.
 
-**Module specific routines** should have a SHORT and COMMON prefix based on the module they belong to, for example: 
+**Module specific routines** should have a SHORT and COMMON prefix based on the module they belong to; for example: 
 
  * Multi-Linear Regression functions could start with **mregr_**: 
 ```sql
@@ -59,25 +59,25 @@ madlib.__argmax (integer key, float8 value)
 
 # 3. Functions and Languages    
 
-To simplify this guide, we'd like to introduce three categories of user defined functions:
+To simplify this guide, we'd like to introduce three categories of user-defined functions:
 
-* **UDAs** - user defined aggregates, which perform a single scan of the data source and return an aggregated value for a group of rows. All UDA component functions should be written in PL/C (C/C++) for performance and portability reasons.
+* **UDAs** - user-defined aggregates, which perform a single scan of the data source and return an aggregated value for a group of rows. All UDA component functions should be written in PL/C (C/C++) for performance and portability reasons.
 
 * **Row Level UDFs** - functions that operate on their arguments only and do not dispatch any SQL statements. These functions generate a result for each argument set, or for each tuple they are executed on. Recommended language is the same as for UDAs.
 
-* **Driver UDFs** - functions that usually drive an execution of an algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plan Python modules. The DB access inside the Python modules should be implemented using using "classic" PyGreSQL interface ([[http://www.pygresql.org/pg.html]]). 
+* **Driver UDFs** - functions that usually drive an execution of an algorithm, and may perform multiple SQL operations including data modification. In order to make this part of the code portable we suggest using PL/Python wrapper functions based on plain Python modules. The DB access inside the Python modules should be implemented using "classic" PyGreSQL interface ([[http://www.pygresql.org/pg.html]]). 
 
-***NOTE:** This topic will be cover in much more details in [[Design Patterns & Best Practices]].*
+***NOTE:** This topic will be covered in much more detail in [[Design Patterns & Best Practices]].*
 
 # 4. Function Name Overloading    
 
-Below suggestions on name overloading apply to all above mentioned types of user defined functions.
+The suggestions below on name overloading apply to all the above-mentioned types of user-defined functions.
 
 ### Data Types
 
-Some platforms (like PostgreSQL) allow to use ANYELEMENT/ANYARRAY datatype which can be used by MADlib routines (whenever makes sense) in order to minimize the code duplication. 
+Some platforms (like PostgreSQL) allow one to use the ANYELEMENT/ANYARRAY datatype which can be used by MADlib routines (whenever it makes sense) in order to minimize code duplication. 
 
-If ANYELEMENT/ANYARRAY functionality is not available or not feasible function name overloading can be used for different argument data types. For example, function F1 from module M1 can have the following versions:
+If ANYELEMENT/ANYARRAY functionality is not available or not feasible, function-name overloading can be used for different argument data types. For example, function F1 from module M1 can have the following versions:
       
 * TEXT data type example:
 ```sql
@@ -91,7 +91,7 @@ madlib.m1_f1( arg1 BIGINT/FLOAT/etc.)
          
 ### Argument Sets
  
-Overloading mechanism should also be used for different sets of parameters.
+Overloading mechanisms should also be used for different sets of parameters.
 For example, if `(reqarg1, ..., reqargN)` is a set of required parameters for
 function F1 from module M1, then the following definitions would be correct:
     
@@ -108,19 +108,19 @@ madlib.m1_f1( reqarg1, ..., reqargN, optarg1, ..., optargN)
 # 5. Guide to Driver UDFs
 
 * Should follow the naming conventions described in section 2.    
-* Should follow the function overloading rules as described in section 4. On Greenplum and PostgreSQL this can be achieved via pl/Python wrapper UDFs based on the same main Python code. 
+* Should follow the function overloading rules as described in section 4. On Greenplum and PostgreSQL this can be achieved via PL/Python wrapper UDFs based on the same main Python code. 
    
 ## 5.1. Input Definition     
     
-**Parameters** of the execution should be supplied directly in the function call (as opposed to passing a reference ID to a parameter set stored in a table), for example:            
+**Parameters** of the execution should be supplied directly in the function call (as opposed to passing a reference ID to a parameter-set stored in a table); for example:            
 ```sql
 SELECT madlib.m1_f1( par1 TEXT/INT/etc, par2 TEXT[]/INT[]/etc, ...)
 ```
           
-**Data** should be passed to the function in a form of a text argument `schema.table` representing an existing table or a view, which:
+**Data** should be passed to the function in the form of a text argument `schema.table` representing an existing table or a view, which:
  
-  * Can be located in any schema as long as database user executing the function has read permissions.
-  * Should be defined in the method documentation, for example:
+  * Can be located in any schema as long as the database user executing the function has read permissions.
+  * Should be defined in the method documentation; for example:
 ```sql
 TABLE|VIEW (
   col_x INT, 
@@ -128,13 +128,13 @@ TABLE|VIEW (
   col_z TEXT
 )
 ```
-  * The input relation and it's attributes needed by the function should be validated using primitive funtctions from the `helper.py` module. See section 5.4. for more information.
+  * The input relation and its attributes needed by the function should be validated using primitive funtctions from the `helper.py` module. See section 5.4 for more information.
     
 ## 5.2. Output Definition
 
 **Returning Simple Results or Models**
 
-We recommend to use Standard Output to return a predefined single record structure for all cases when results of a method or a model definition is in a human readable format. See examples below:
+We recommend using Standard Output to return a predefined single record structure for all cases when the results of a method or a model definition is in a human readable format. See examples below:
 
 * Returning a model ([[Linear Regression|http://doc.madlib.net/group__grp__linreg.html]]):
 ```sql
@@ -152,11 +152,11 @@ SELECT madlib.cmsketch_count(pronargs, 3) FROM pg_proc;
             290
 ```
 
-**Note**: If it turns out that large user population would prefer to have the model output saved in a table, you can add optional parameters as described in the following section.
+**Note**: If it turns out that a large user population would prefer to have the model output saved in a table, you can add optional parameters as described in the following section.
 
 **Returning Complex Models**
 
-If a particular method returs a complex model that is represented in multiple rows it should be saved into a table with a predefined structure. The name of this table (including target schema) should be passed in the function call as an argument. 
+If a particular method returns a complex model that is represented in multiple rows it should be saved into a table with a pre-defined structure. The name of this table (including target schema) should be passed in the function call as an argument. 
 
 * Example ([[Decision Tree|http://doc.madlib.net/group__grp__dectree.html]]):
 ```sql
@@ -168,11 +168,11 @@ SELECT * FROM madlib.dtree_train( 'user_schema.user_table', 3, 10);
 
 **Returning Large Result Sets**
 
-Case for returning one or many data sets is similar to returning a complex model. The name(s) for all tables that will be created during the execution of the function must be supplied by the user in the function call. See the below section (Summary Output) for an example of multiple table output method.
+The case for returning one or many data sets is similar to returning a complex model. The name(s) for all tables that will be created during the execution of the function must be supplied by the user in the function call. See the below section (Summary Output) for an example of multiple table output method.
 
 **Summary Output**             
 
-Each *Driver UDF* should return a summary output in the form of a predefined record/row. Each attribute of the result should be clearly defined in the method documentation. If any tables/views are created or populated during the execution their full name should be returned in the summary. For example, output of k-means clustering algorithm could look like this:
+Each *Driver UDF* should return a summary output in the form of a pre-defined record/row. Each attribute of the result should be clearly defined in the method documentation. If any tables/views are created or populated during the execution their full names should be returned in the summary. For example, the output of a k-means clustering algorithm could look like this:
 
 ```
  clusters | pct_input_used | cluster_table           | point_table 
@@ -207,12 +207,11 @@ $$ LANGUAGE plpythonu;
 
 * **ERROR**
 
-If the function encounters a problem it should raise an error using `plpy.error( message)` function (see section 6.1). This will ensure 
-the proper end of the execution and error propagation to the calling environment.
+If a function encounters a problem it should raise an error using the `plpy.error( message)` function (see section 6.1). This will ensure the proper end of the execution and error propagation to the calling environment.
 
 * **INFO**
 
-If specified by the user (*verbose* flag/parameter), long-running methods can send runtime status to the log.  But be aware that this information may not be propagated to clients in many cases, and it will enlarge the stored log file. Informational loggin should be turned off by default, and activated only with explicit user command. Use `plpy.info( message)` function (see section 6.1) to properly generate information log. Example log output:
+If specified by the user (*verbose* flag/parameter), long-running methods can send runtime status to the log.  But be aware that this information may not be propagated to clients in many cases, and it will enlarge the stored log file. Informational logging should be turned off by default, and activated only with an explicit user command. Use `plpy.info( message)` function (see section 6.1) to properly generate information logs. Example log output:
 
 ```sql
 SQL> select madlib.kmeans_run( 'my_schema.data_set_1', 10, 1, 'run1', 'my_schema', 1);
@@ -260,7 +259,7 @@ For **table/view and column arguments** please see section 6.2 (describing usage
 
 ## 5.5. Multi-User and Multi-Session Execution
 
-In order to avoid unpleasant situations of overwriting or deleting results MADlib functions should be ready for execution
+In order to avoid unpleasant situations of over-writing or deleting results, MADlib functions should be ready for execution
 in multi-session or multi-user environment. Hence the following requirements should be met:
 
 * Input relations (tables or views) should be used for read only purposes. 
@@ -276,7 +275,7 @@ A set of Python functions to make coding easier.
    
 ## 6.1. Module: plpy.py
 
-This module serves as the database access abstraction layer. Even though currently not used this module will provide easy portability between various MADlib platforms and interfaces. To clarify: PostrgreSQL PL/Python language currently uses internal plpy.py module to implement seamless DB access (using "classic" PyGreSQL interface - see [[http://www.pygresql.org/pg.html]]). By adding MADlib version of plpy.py we'll be able to easier port code written for MADlib.  
+This module serves as the database access abstraction layer. Even though currently not used this module will provide easy portability between various MADlib platforms and interfaces. To clarify: PostrgreSQL PL/Python language currently uses an internal plpy.py module to implement seamless DB access (using "classic" PyGreSQL interface - see [[http://www.pygresql.org/pg.html]]). By adding a MADlib version of plpy.py we'll be able to more easily port code written for MADlib.  
 
 Currently implemented basic functionality:
 ```python
