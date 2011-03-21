@@ -8,7 +8,7 @@
 5. Guide to Driver UDFs
    - 5.1. Input Definition
    - 5.2. Output Definition
-   - 5.3. Logging Style
+   - 5.3. Logging
    - 5.4. Parameter Validation
    - 5.5. Multi-User and Multi-Session Execution
 6. Support Modules
