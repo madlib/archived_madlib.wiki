@@ -203,7 +203,7 @@ AS $$
 $$ LANGUAGE plpythonu;
 ```
 
-## 5.3. Logging Style  
+## 5.3. Logging  
 
 * **ERROR**
 
@@ -277,7 +277,7 @@ A set of Python functions to make coding easier.
 
 This module serves as the database access abstraction layer. Even though currently not used this module will provide easy portability between various MADlib platforms and interfaces. To clarify: PostrgreSQL PL/Python language currently uses an internal plpy.py module to implement seamless DB access (using "classic" PyGreSQL interface - see [[http://www.pygresql.org/pg.html]]). By adding a MADlib version of plpy.py we'll be able to more easily port code written for MADlib.  
 
-Currently implemented basic functionality:
+Currently implemented functionality:
 ```python
 def connect ( dbname, host, port, user, passwd)
 def close()
