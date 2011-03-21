@@ -51,12 +51,36 @@ flaws taint the reputation of the project.
 - **Just works.** The tool should work intuitively.
 - **Completeness.** The host of minor features which make the tool polished and able to be used in
 unexpected ways.
-- **Portability.** The ability to deploy packages for a variety of data processing platforms. 
-In the initial release, these will be RedHat/CentOS (rpm/yum), Solaris (pkg-get) and Mac OS X
+- **Portability.** The ability to deploy packages for a variety of data processing platforms. In 
+the initial release, these will be RedHat/CentOS (rpm/yum), Solaris (pkg-get) and Mac OS X
 (MacPorts) on the system level, and Greenplum and Postgres on the database level. Support
 will follow soon after for other RDBMS platforms. 
 
-3. Package Managers
+# 3. Package Managers
+There are a signicant number of software package managers in the open source world. Some
+popular used package managers are the RPM Package Manager (RPM)1, the Comprehensive Perl
+Archive Network (CPAN)2, RubyGems3 and Debian Packages (dpkg)4. Though they target different 
+users and platforms, these package managers share several things in common:
+
+- **Well defined interface.** A command line tool and API are provided. The API allows users to
+write extensions, such as GUIs.
+- **Internet-based repository.** A centralised location for the publishing and retrieval of packages.
+The client ships with pre-defined methods of locating repositories.
+Packages are downloaded via common Internet protocols like HTTP or FTP.
+- **Versions.** Packages can be versioned and version information is understood by the package man-
+ager.
+- **Dependencies.** A graph of arbitrary complexity can be constructed and managed to determine
+dependencies of one package upon another.
+- **Robust management.** Packages can be downloaded as source or as a platform specic binary,
+they can be built locally, activated, deactivated, rebuilt, listed, searched, removed and more.
+The installation step itself provides the ability to add scripts for pre and post processing.
+The package manager allows users to construct their own packages for local use or publishing
+to the centralized repository.
+- **Architecture awareness.** Packages are availability for specic architectures and platforms and the
+package manager is smart enough to install the appropriate package for the host platform.
+
+
+
 4. Requirements for (OS-level) Installation
 5. Requirements for Command-Line Tool 
 6. Functional Specs
