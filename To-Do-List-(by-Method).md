@@ -1,6 +1,6 @@
 ## Do Not edit his document!
 ## It's content has been moved to jira.madlib.net as Tasks or New Features
-## If you want to add a new TODO item do it on JIRA [[http://jira.madlib.net]]
+## If you want to add a new TODO item add it on JIRA [[http://jira.madlib.net]]
 
 ### Madpack:
 - Add info output about target db and schema during installation/updates etc.
