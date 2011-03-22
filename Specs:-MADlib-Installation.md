@@ -79,9 +79,15 @@ to the centralized repository.
 - **Architecture awareness.** Packages are availability for specic architectures and platforms and the
 package manager is smart enough to install the appropriate package for the host platform.
 
+# 4. Requirements for (OS-level) Installation
+<table border="2">
+<tr><th>Requirement</th><th>Description</th></tr>
+<tr align="center"><th colspan="2">Version 1.0</th></tr>
+<tr><td>P1</td><td>If possible, MADlib package will provide binaries only. Installation from source will only occur where necessary (e.g., MacPorts).</td></tr>
+<tr><td>P2</td><td>MADlib installation will not interfere with other packages. In particular, uninstalling the databases that MADlib was used in will never leave stray les.</td></tr>
+<tr><td>P3</td><td>All dependencies on 3rd party packages (e.g., LAPACK) will be automatically resolved when possible.</td></tr>
+</table>
 
-
-4. Requirements for (OS-level) Installation
 5. Requirements for Command-Line Tool 
 6. Functional Specs
    - 6.1. OS-level Installation
