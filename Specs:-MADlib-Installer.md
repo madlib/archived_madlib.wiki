@@ -122,13 +122,13 @@ The basic form for the command-line tool's arguments is:
 ```bash
 madpack <command> <command-options> <connect-string>
 ```
-where, **<commands>** are:
+where, **commands** are:
 
 - **install/update** Installs or updates the database layer MADlib code.
 - **uninstall** Removes all database level objects w/o "touching" the OS layer.
 - **version** Reports version of the MADlib OS and/or DB layer.
 
-**<command options>** are:
+**command-options** are:
 
 - **-s _schemaname_** The name of the target database schema for MADlib objects. If not specied, "madlib" will be used by default.
 - **-p _password_** Database password for the user specified in connect string. If no password is specified but 
@@ -136,6 +136,7 @@ required to connect, a prompt will be shown on the console.
 - **-v _verbose_** Verbose output style. 
 - **-db _database-type_** 
 
+**connect-string** is:
 
      - 6.2.1. Installing/Updating MADlib
      - 6.2.2. Uninstalling MADlib
