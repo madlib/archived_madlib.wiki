@@ -128,20 +128,66 @@ where, **commands** are:
 - **uninstall** Removes all database level objects w/o "touching" the OS layer.
 - **version** Reports version of the MADlib OS and/or DB layer.
 
-**command-options** are:
+and **command-options** are:
 
 - **-s _schemaname_** The name of the target database schema for MADlib objects. If not specied, "madlib" will be used by default.
-- **-p _password_** Database password for the user specified in connect string. If no password is specified but 
-required to connect, a prompt will be shown on the console.
 - **-v _verbose_** Verbose output style. 
-- **-db _database-type_** 
+- **-db _database-type_** Type of the target database platform, like PostgerSQL or Greenplum.
 
-**connect-string** is:
+and **connect-string** is: **user[/pass]@[host:]port/dbname**
 
-     - 6.2.1. Installing/Updating MADlib
-     - 6.2.2. Uninstalling MADlib
-     - 6.2.3. Displaying version info
-7. Design Considerations
-   - 7.1. Instance, Database, Schema
-   - 7.2. Multi-host environments
-   - 7.3. User dependencies on MADlib code
+- **user** Database user name to connect as.
+- **pass** Password for the database user. If not supplied the installer will prompt for it.
+- **host** Database host to connect to. If not supplied thet defaults to "localhost".
+- **port** TCP port to connect to.
+- **dbname** Database name to install MADlib into.
+
+### 6.2.1. Installing/Updating MADlib
+The install command installs/updates the MADlib in-database API to the MADlib installation
+installed at the OS-level. Installation can therefore be the first setup, an upgrade or a downgrade.
+For example:
+```bash
+madpack install -s madlib -db gp gpadmin@mdw:5432/testdb
+```
+
+### 6.2.2. Uninstalling MADlib
+Example of uninstall command (with verbose option):
+For example:
+```bash
+madpack uninstall -db gp gpadmin@mdw:5432/testdb
+```
+
+### 6.2.3. Displaying version info
+The version command reports the version of MADlib installed in the database as well as the
+version of the madlib command-line tool (which is the version of the files installed at OS-level).
+For example:
+```bash
+madpack version -db gp gpadmin@mdw:5432/testdb
+```
+If there is no dbtype and connect-string supplied only the version of the madpack tool is reported.
+
+# 7. Design Considerations
+
+## 7.1. Instance, Database, Schema
+These terms are very charged in the database world. Postgres and Greenplum Database have
+instances, which host databases, which themselves host schemas, which contain objects. Oracle
+on the other hand denes an instance as the instantiation of a given database. {We need to research 
+the details of this for all possible db platform ports and perhaps make the database & schema optional.}
+
+## 7.2. Multi-host environments
+While Postgres and the Greenplum Database largely present identically to the user, the latter is a
+cluster of networked hosts. To create a C language user defined function, the shared library that
+the C function was compiled to needs to be present on all hosts comprising the cluster. This means
+that installing the package is not just a case of copying the data from the package to the file
+system invoking the package management client.
+For the Greenplum Database, we must assemble a host list and call `gpssh` utility to run the OS-level
+package manager on all nodes. While MADlib is not part of mainstream repositories, we must
+include detailed instructions on how to modify the package-manger congurations on all nodes at
+once.
+
+## 7.3. User dependencies on MADlib code
+Users are going to create views and functions which reference objects created by MADlib packages. 
+This establishes a dependency outside of the MADlib schema. By understanding major and
+minor version changes, that is, those revisions which modify an interface and those which do not,
+the command-line tool can attempt to install a new revision of a package without breaking an
+application which uses it.
