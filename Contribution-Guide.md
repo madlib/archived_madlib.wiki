@@ -1,12 +1,23 @@
-Assumptions:
-- Have some idea what MADlib is for.
-- Get familiar with the project, and the hotest issues:
+## Before You Start:
+* You should have some idea about the project and it's purpose. If you don't... start here: [[http://madlib.net]]
+* You should be familiar with the project contents. If you are not... look at this:
+  * Existing Methods: [[http://devdoc.madlib.net]]
+  * [[Development Status]]
+  * Future Methods: [[Contrib Status|https://github.com/madlib/contrib/wiki/Contrib-Status]]
+* You should have some knowledge on relational databases, SQL, Python, C/C++, statistics and machine learning.
 
-## 0. Get
+## Step 1: Make friends with GitHub
+* Create an account on [[GitHub.com|http://github.com]].
+* Get a git client from [[git-scm.com|http://git-scm.com/]].
+* Play with it. Follow Bootcamp guides on [[help.github.com|http://help.github.com/]] to gain some confidence.
 
-## 1. Decide what to work on. Get advice using Google groups.
+## Step 2: Pick your project
+* Create an account on [[MADlib JIRA|http://jira.madlib.net]] and review the Open issues.
+* Found one that you like? Write a Comment and ask for assignment.
+* Can't find anything to work on or have a question? Send a message to [[Dev Forum|https://groups.google.com/forum/#!forum/madlib-dev-forum]]
 
-## 2. Get access to GitHub and Fork MADlib project. 
+## Step 3: Fork MADlib project
+* Go to GitHub and [[fork MADlib project|https://github.com/madlib/madlib/fork]]
 
 ## 3. Develop away using your own copy/fork of the MADlib repo. Things to watch for:
 
