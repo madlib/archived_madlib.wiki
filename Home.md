@@ -32,4 +32,5 @@
 * [[Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
 * [[VPS Configuration]]
+* [[MADlib Installer Specs]]
 * [[0.1beta Project Plan]]
