@@ -16,7 +16,7 @@
 * [[HowTo : Coding Patterns & Best Practices (TODO)|Coding Patterns & Best Practices Guide]]
 * [[HowTo : SQL API|SQL API Guide]]
 * [[HowTo : Doxygen documentation (TODO)|Documentation Guide (Doxygen)]]
-* [[HowTo : MADlib installer (TODO)|Using MADlib Installer]]
+* [[HowTo : MADlib Installer (TODO)|MADlib Installer Guide]]
 * [[HowTo : Unit Testing (TODO)|Unit Testing Guide]]
 * [[HowTo : Code Style (TODO)|Code Style Guide]]
 
