@@ -171,8 +171,8 @@ If there is no dbtype and connect-string supplied only the version of the madpac
 ## 7.1. Instance, Database, Schema
 These terms are very charged in the database world. Postgres and Greenplum Database have
 instances, which host databases, which themselves host schemas, which contain objects. Oracle
-on the other hand denes an instance as the instantiation of a given database. {We need to research 
-the details of this for all possible db platform ports and perhaps make the database & schema optional.}
+on the other hand denes an instance as the instantiation of a given database. 
+_TODO: We need to research the details of this for all possible db platform ports and perhaps make the database & schema optional._
 
 ## 7.2. Multi-host environments
 While Postgres and the Greenplum Database largely present identically to the user, the latter is a
