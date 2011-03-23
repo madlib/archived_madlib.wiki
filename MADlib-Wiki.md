@@ -1,6 +1,4 @@
-### Welcome to the MADlib wiki!
-
-**For Users:**
+## For Users:
 
 * [[Installation Guide (Greenplum)]]
 * [[Installation Guide (PostgreSQL)]]
@@ -9,7 +7,7 @@
 * [[Platform Tips]]
 * [[Bug Reporting]]
 
-**For Developers:**
+## For Developers:
 
 * [[Contributor's Guide (TODO)|Contributor's Guide]]
 * [[New Method Checklist (TODO)|Development Checklist]]
@@ -20,13 +18,13 @@
 * [[HowTo : Unit Testing (TODO)|Unit Testing Guide]]
 * [[HowTo : Code Style (TODO)|Code Style Guide]]
 
-**Current Status:**
+## Current Status:
 
 * [[Development Status|Development Status]]
 * [[Platform Matrix]]
 * [[3rd Party Code]]
 
-**General Info:**
+## General Info:
 
 * [[Proposed Methods|Proposed Methods]] 
 * [[Automated Regression Tests]]
