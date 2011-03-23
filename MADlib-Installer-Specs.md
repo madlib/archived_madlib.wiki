@@ -160,6 +160,7 @@ madpack uninstall -db gp gpadmin@mdw:5432/testdb
 ```
 
 **6.2.3. Displaying version info**
+
 The version command reports the version of MADlib installed in the database as well as the
 version of the madlib command-line tool (which is the version of the files installed at OS-level).
 For example:
