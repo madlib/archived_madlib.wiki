@@ -25,3 +25,9 @@ Graph algorithms (e.g. for social network analysis)
 * [[centrality metrics|http://en.wikipedia.org/wiki/Centrality]]
 
 Sampling methods.
+
+# Sets of primitives necessary for algorithm development:
+* vector operations: assume _v_ and _w_ to be vectors, _M_ to be matrix and _a_ to be scalar. We need
+hash(v), element wise operations - v*w, v+w, v/w, v-w, v*a, v-a, dot(v,v), v^a, versions of same where null=0, sum(v), ditance(v,w) with some options, covariance(v,w)
+* expose functionality of Lapack to SQL, including: matrix transforms, decompositions, inversions and so on.
+* Sets of statistical functions. For each distribution (Uniform, Gaussian, Poisson, Chi Sq, Exp, Binomial, Multinomial, T) provide number generator, PDF, CDF, inverse CDF (if applicable).   
