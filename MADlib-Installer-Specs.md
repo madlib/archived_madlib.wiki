@@ -142,7 +142,8 @@ and **connect-string** is: **user[/pass]@[host:]port/dbname**
 - **port** TCP port to connect to.
 - **dbname** Database name to install MADlib into.
 
-### 6.2.1. Installing/Updating MADlib
+**6.2.1. Installing/Updating MADlib**
+
 The install command installs/updates the MADlib in-database API to the MADlib installation
 installed at the OS-level. Installation can therefore be the first setup, an upgrade or a downgrade.
 For example:
@@ -150,14 +151,15 @@ For example:
 madpack install -s madlib -db gp gpadmin@mdw:5432/testdb
 ```
 
-### 6.2.2. Uninstalling MADlib
+**6.2.2. Uninstalling MADlib**
+
 Example of uninstall command (with verbose option):
 For example:
 ```bash
 madpack uninstall -db gp gpadmin@mdw:5432/testdb
 ```
 
-### 6.2.3. Displaying version info
+**6.2.3. Displaying version info**
 The version command reports the version of MADlib installed in the database as well as the
 version of the madlib command-line tool (which is the version of the files installed at OS-level).
 For example:
@@ -166,15 +168,15 @@ madpack version -db gp gpadmin@mdw:5432/testdb
 ```
 If there is no dbtype and connect-string supplied only the version of the madpack tool is reported.
 
-# 7. Design Considerations
+## 7. Design Considerations
 
-## 7.1. Instance, Database, Schema
+### 7.1. Instance, Database, Schema
 These terms are very charged in the database world. Postgres and Greenplum Database have
 instances, which host databases, which themselves host schemas, which contain objects. Oracle
 on the other hand denes an instance as the instantiation of a given database. 
 _TODO: We need to research the details of this for all possible db platform ports and perhaps make the database & schema optional._
 
-## 7.2. Multi-host environments
+### 7.2. Multi-host environments
 While Postgres and the Greenplum Database largely present identically to the user, the latter is a
 cluster of networked hosts. To create a C language user defined function, the shared library that
 the C function was compiled to needs to be present on all hosts comprising the cluster. This means
@@ -185,7 +187,7 @@ package manager on all nodes. While MADlib is not part of mainstream repositorie
 include detailed instructions on how to modify the package-manger congurations on all nodes at
 once.
 
-## 7.3. User dependencies on MADlib code
+### 7.3. User dependencies on MADlib code
 Users are going to create views and functions which reference objects created by MADlib packages. 
 This establishes a dependency outside of the MADlib schema. By understanding major and
 minor version changes, that is, those revisions which modify an interface and those which do not,
