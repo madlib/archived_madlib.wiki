@@ -26,11 +26,11 @@
 ## Step 4: Develop away... 
 by using your own copy/fork of the MADlib repository. And remember about:
 
-* Good coding practices: [[Coding Patterns & Best Practices Guide]]
+* Good coding practices: [[Coding Patterns & Best Practices Guide (COMING SOON)|Coding Patterns & Best Practices Guide]]
 * Proper API: [[SQL API Guide]]
-* Full documentation: [[Documentation Guide (Doxygen)]] 
-* Installer compliance: [[MADlib Installer Guide]] 
-* Comprehensive unit tests: [[Unit Testing Guide]] 
+* Full documentation: [[Documentation Guide (NEEDS REVIEW)|Documentation Guide (Doxygen)]] 
+* Installer compliance: [[MADlib Installer Guide (NEEDS REVIEW)|MADlib Installer Guide]] 
+* Comprehensive unit tests: [[Unit Testing Guide (NEEDS REVIEW)|Unit Testing Guide]] 
 
 ## Step 5: Send pull-request
 * Done with coding? 
