@@ -15,7 +15,9 @@
 * Create an account on [[MADlib JIRA|http://jira.madlib.net]] and review the Open issues.
 * Found one that you like? 
   * Write a Comment and ask for assignment.
-* Can't find anything to work on or have any other question? 
+* Know what you want to work and we don't have it on JIRA. 
+  * Open a JIRA ticket (bug, task, or new feature) and let us know (in a Comment) you are working on it.
+* Don't know what to work on or have any other question? 
   * Post a message to [[MADlib Dev Forum|https://groups.google.com/forum/#!forum/madlib-dev-forum]]
 
 ## Step 3: Fork MADlib project
@@ -34,6 +36,6 @@ by using your own copy/fork of the MADlib repository. And remember about:
 
 ## Step 5: Send pull-request
 * Done with coding? 
-  * Make a pull-request from your forked repository. Get some help on pull-requests [[here|http://help.github.com/pull-requests/]]
-* This will generate an email to project commiters. 
+  * Make a pull-request from your forked repository. Get some help on pull-requests [[here|http://help.github.com/pull-requests/]].
+* This will generate an email to project committers. 
 * Someone will review your changes and merge them into MADlib master repository.
