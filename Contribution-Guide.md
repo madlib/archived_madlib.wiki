@@ -21,17 +21,18 @@
 ## Step 3: Fork MADlib project
 * Go to GitHub and [[fork MADlib project|https://github.com/madlib/madlib/fork]]. 
   * This step will create a "connected" copy of madlib/madlib repo under yourGitHubAccount/madlib.
+  * Need some help with forking? Check [[here|http://help.github.com/fork-a-repo/]]
 
-## 3. Develop away using your own copy/fork of the MADlib repo. Things to watch for:
+## Step 4: Develop away... 
+Uusing your own copy/fork of the MADlib repository. And remember about:
+* Good coding practices: [[Coding Patterns & Best Practices Guide]]
+* Proper API: [[SQL API Guide]]
+* Full documentation: [[Documentation Guide (Doxygen)]] 
+* Installer Compliance: [[MADlib Installer Guide]] 
+* Comprehensive Unit Tests: [[Unit Testing Guide]] 
 
-* <input type="checkbox" disabled /> Good coding practices: [[Coding Patterns & Best Practices Guide]]
-* <input type="checkbox" disabled /> Proper API: [[SQL API Guide]]
-* <input type="checkbox" disabled /> Full documentation: [[Documentation Guide (Doxygen)]] 
-* <input type="checkbox" disabled /> Installer Compliance: [[MADlib Installer Guide]] 
-* <input type="checkbox" disabled /> Good Unit Tests: [[Unit Testing Guide]] 
-
-## 4. Done? Send pull-request from your fork. This will generate an email to project commiters. Someone will review your changes and merge them or not.
-
-4. Schedule code reviews (use Caleb, Gavin for now, unless you know someone else can help) using Crucible at [[http://codereview.madlibrary.org]]:
-    * Initial code review on whole files.
-    * Further code review on full files or specific commits.
+## Step 5: Send pull-request
+* Done with coding? 
+  * Make a pull-request from your forked repository. Help on [[pull-requests|http://help.github.com/pull-requests/]]
+* This will generate an email to project commiters. 
+* Someone will review your changes and merge them into madlib/madlib.
