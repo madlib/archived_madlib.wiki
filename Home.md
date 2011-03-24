@@ -11,14 +11,12 @@
 
 ### For Developers:
 
-* [[Contributor's Guide (TODO)|Contributor's Guide]]
-* [[New Method Checklist (TODO)|Development Checklist]]
-* [[HowTo : Coding Patterns & Best Practices (TODO)|Coding Patterns & Best Practices Guide]]
+* [[Contribution Guide]]
+* [[HowTo : Coding Patterns & Best Practices (COMING SOON)|Coding Patterns & Best Practices Guide]]
 * [[HowTo : SQL API|SQL API Guide]]
-* [[HowTo : Documentation (TODO)|Documentation Guide (Doxygen)]]
-* [[HowTo : MADlib Installer (TODO)|MADlib Installer Guide]]
-* [[HowTo : Unit Testing (TODO)|Unit Testing Guide]]
-* [[HowTo : Code Style (TODO)|Code Style Guide]]
+* [[HowTo : Documentation (NEEDS REVIEW)|Documentation Guide (Doxygen)]]
+* [[HowTo : MADlib Installer (NEEDS REVIEW)|MADlib Installer Guide]]
+* [[HowTo : Unit Testing (NEEDS REVIEW)|Unit Testing Guide]]
 
 ### Current Status:
 
