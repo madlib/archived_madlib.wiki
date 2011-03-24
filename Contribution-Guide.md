@@ -29,11 +29,11 @@ by using your own copy/fork of the MADlib repository. And remember about:
 * Good coding practices: [[Coding Patterns & Best Practices Guide]]
 * Proper API: [[SQL API Guide]]
 * Full documentation: [[Documentation Guide (Doxygen)]] 
-* Installer Compliance: [[MADlib Installer Guide]] 
-* Comprehensive Unit Tests: [[Unit Testing Guide]] 
+* Installer compliance: [[MADlib Installer Guide]] 
+* Comprehensive unit tests: [[Unit Testing Guide]] 
 
 ## Step 5: Send pull-request
 * Done with coding? 
-  * Make a pull-request from your forked repository. Help on [[pull-requests|http://help.github.com/pull-requests/]]
+  * Make a pull-request from your forked repository. Get some help on pull-requests [[here|http://help.github.com/pull-requests/]]
 * This will generate an email to project commiters. 
-* Someone will review your changes and merge them into madlib/madlib.
+* Someone will review your changes and merge them into MADlib master repository.
