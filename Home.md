@@ -5,7 +5,7 @@
 * [[Installation Guide (Greenplum)]]
 * [[Installation Guide (PostgreSQL)]]
 * [[User Documentation|http://doc.madlib.net]]
-* [[Best Practices (TODO)|Best Practices]]
+* [[Best Practices (COMING SOON)|Best Practices]]
 * [[Platform Tips]]
 * [[Bug Reporting]]
 
