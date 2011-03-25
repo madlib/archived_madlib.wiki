@@ -1,3 +1,9 @@
+### MADlib Doxygen Sites:
+* User Doc (latest release) [[http://doc.madlib.net/]]
+* Developer Doc (latest release) [[http://devdoc.madlib.net/]]
+* User Doc (main/master branch) [[http://doc-main.madlib.net/]]
+* Developer Doc (main/master branch) [[http://devdoc-main.madlib.net/]]
+
 ### Documenting SQL:
 
 - SQL documentation is supported by a [Doxygen filter](http://www.stack.nl/~dimitri/doxygen/config.html#cfg_filter_patterns) that translates CREATE FUNCTION / CREATE AGGREGATE statements to (empty) C++ function definitions. This functionality is currently in beta status. Let me ([Florian](mailto:Florian.Schoppmann@emc.com)) know of bugs or feature requests. If you are interested, the source code for the SQL2C++ filter consists of the [flex](http://flex.sourceforge.net/) and [bison](http://www.gnu.org/software/bison/) files [sql.ll](https://github.com/madlib/madlib/blob/master/doc/etc/sql.ll) and [sql.yy](https://github.com/madlib/madlib/blob/master/doc/etc/sql.yy) at [[https://github.com/madlib/madlib/tree/master/doc/etc]].
