@@ -15,7 +15,8 @@
 * [[HowTo : Coding Patterns & Best Practices (COMING SOON)|Coding Patterns & Best Practices Guide]]
 * [[HowTo : SQL API|SQL API Guide]]
 * [[HowTo : Documentation (NEEDS REVIEW)|Documentation Guide (Doxygen)]]
-* [[HowTo : MADlib Installer (NEEDS REVIEW)|MADlib Installer Guide]]
+* [[HowTo : MADlib Installer (v0.1alpha)|MADlib Installer Guide (v0.1alpha)]]
+* [[HowTo : MADlib Installer (Under Construction)|MADlib Installer Guide]]
 * [[HowTo : Unit Testing (NEEDS REVIEW)|Unit Testing Guide]]
 
 ### Current Status:
