@@ -62,7 +62,7 @@ methods:
 
 Say, you'd like to add a new DB port to MADlib installer, for example `PostgreSQL 10.0`. Apart from creating a source code version compatibile with this DB version, you will need to:
 
-### 4.1 Edit `Ports.yml` and add new yml element:
+* 4.1. Edit `Ports.yml` and add new yml element:
 
 ```yml
     - name:   PostgreSQL 10.0
@@ -71,4 +71,4 @@ Say, you'd like to add a new DB port to MADlib installer, for example `PostgreSQ
       dbapi2: pygresql.pgdb
 ```
 
-### 4.1 Create the `ports/DBport.yml` and `ports/DBport.mk` config files for the new DB port.
+* 4.2. Create the `ports/DBport.yml` and `ports/DBport.mk` config files for the new DB port.
