@@ -193,13 +193,12 @@ CREATE TYPE madlib.kmeans_result AS (
 );
 ```
 
-2) If using the recommended PL/Python language (see section 3 for more info) use `yield` and `return` to generate a single row of output inside a Python routine:
+2) If using the recommended PL/Python language (see section 3 for more info) you can use the following example to generate a single row of output inside a Python routine:
 ```sql
 CREATE OR REPLACE FUNCTION madlib.kmeans_dummy()
   RETURNS SETOF madlib.kmeans_result
 AS $$
-  yield ( [ 10, 100.0, 'my_schema', 'my_centroids', 'my_points' ]);
-  return;
+  return ( [ 10, 100.0, 'my_schema', 'my_centroids', 'my_points' ]);
 $$ LANGUAGE plpythonu;
 ```
 
