@@ -29,8 +29,8 @@ MADlib installer consists of the config files and scripts located in `./config` 
 
 * **Ports.yml** - list of DB ports that MADlib will be compiled for.
 * **Version.yml** - current MADlib version.
-* **ports/[DBPortID].yml** - list of the MADlib methods supported by DBPortID (eg. pg90.yml).
-* **ports/[DBPortID].mk** - Makefile template for a specific DB port (eg. pg90.mk).
+* **ports/_DBPortID_.yml** - list of the MADlib methods supported by DBPortID (eg. pg90.yml).
+* **ports/_DBPortID_.mk** - Makefile template for a specific DB port (eg. pg90.mk).
 
 ## 2. Updating MADlib Version
 
