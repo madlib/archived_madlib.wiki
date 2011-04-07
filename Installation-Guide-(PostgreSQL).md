@@ -2,7 +2,7 @@
 The following software must be installed before proceeding with the **Installation Steps**:
 
 * Database: PostgreSQL 8.2 or higher
-* Other software: LAPACK (http://www.netlib.org/lapack/)
+* Other software: LAPACK-DEVEL (http://www.netlib.org/lapack/)
 
 ## Installation Steps:
 These instructions assume your database is installed in `$PGHOME` (example: /Library/PostgreSQL/9.0), and you have sudo access to the database installation user account (default: `postgres`).
