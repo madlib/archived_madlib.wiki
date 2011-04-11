@@ -1,6 +1,7 @@
 ## Solaris 5.10
 
 Requirements:
+
  *   gcc 3.4.3 (sic!, shipped with Solaris 10)
  *   Oracle Solaris Studio 12.2 (freely available on the Oracle Web page)
     *   This provides liblapack as part of libsunperf
