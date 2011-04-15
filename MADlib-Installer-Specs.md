@@ -13,10 +13,11 @@ Edited by Florian Schoppmann, Aleks Gorajek.
      - 6.2.1. Installing/Updating MADlib
      - 6.2.2. Uninstalling MADlib
      - 6.2.3. Displaying version info
-7. Design Considerations
-   - 7.1. Instance, Database, Schema
-   - 7.2. Multi-host environments
-   - 7.3. User dependencies on MADlib code
+7. Database Objects Migration
+8. Design Considerations
+   - 8.1. Instance, Database, Schema
+   - 8.2. Multi-host environments
+   - 8.3. User dependencies on MADlib code
 
 ## 1. Introduction
 Many database systems already support some statistical functions. MADlib is an open source
@@ -169,13 +170,13 @@ madpack version -db gp gpadmin@mdw:5432/testdb
 ```
 If there is no dbtype and connect-string supplied only the version of the madpack tool is reported.
 
-## 7. Database Objects Installation
+## 7. Database Objects Migration
 
 In order to provide an easy way to install MADlib objects and avoid any destructive actions on the user objects dependent on the old version MADlib objects we propose the following design.
 
 Definitions:
 
- * MADLIB_SCHEMA - name of the schema to install MADlib objects into
+ * MADLIB_SCHEMA - name of the schema to install MADlib objects into, specified by the user (or read from the default value: madlib)
 
 <table border="2">
  <tr><th>Case</th><th>Install Actions</th><th>Rollback Actions (if needed during Installation)</th></tr>
