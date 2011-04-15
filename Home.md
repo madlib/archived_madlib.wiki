@@ -18,7 +18,7 @@
 * [[HowTo : MADlib Installer (v0.1alpha)|MADlib Installer Guide (v0.1alpha)]]
 * [[HowTo : MADlib Installer (Under Construction)|MADlib Installer Guide]]
 * [[HowTo : Unit Testing (NEEDS REVIEW)|Unit Testing Guide]]
-* [[HowTo : MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
+* [[The MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
 
 ### Current Status:
 
