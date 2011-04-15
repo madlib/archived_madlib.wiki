@@ -25,8 +25,10 @@ AnyValue student_t_cdf(AbstractDBInterface &db, AnyValue args) {
 - Performs type checking of function argument
   - Lossless conversion of pass-by-value is done implicitly (e.g., from uint32_t to uint64_t)
   - Implicit lossy conversion will throw an exception (e.g., from uint64_t to uint32_t)
-- Supports pass-by-reference (for performance reasons). However, if the user code asks for a mutable object and but the database prohibits direct modification, a copy is automatically created.
-- The only means for user code to communicate with the DBMS backend is through the interface provided by `AbstractDBInterface`/`AbstractAllocator`
+- Supports pass-by-reference whenever possible (performance!). However, if the user code asks for a mutable object but the database prohibits direct modification, a copy is automatically created.
+  - Well-behaved/non-hacky user code cannot accidentally corrupt database data
+- The only supported means for user code to communicate with the DBMS backend is through the interface provided by `AbstractDBInterface`/`AbstractAllocator` (truly platform-independent!).
+- Integration of Armadillo for linear algebra operations (Armadillo itself is a C++ wrapper for LAPACK). This allows for [intuitive math notation](http://arma.sourceforge.net/docs.html#syntax) in C++ code.
 
 ## Interesting Implementation Details
 
