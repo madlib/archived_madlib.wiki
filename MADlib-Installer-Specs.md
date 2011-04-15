@@ -169,15 +169,33 @@ madpack version -db gp gpadmin@mdw:5432/testdb
 ```
 If there is no dbtype and connect-string supplied only the version of the madpack tool is reported.
 
-## 7. Design Considerations
+## 7. Database Objects Installation
 
-### 7.1. Instance, Database, Schema
+In order to provide an easy way to install MADlib objects and avoid any destructive actions on the user objects dependent on the old version MADlib objects we propose the following design.
+
+Definitions:
+
+ * MADLIB_SCHEMA - name of the schema to install MADlib objects into
+
+<table border="2">
+ <tr><th>Case</th><th>Install Actions</th><th>Rollback Actions (if needed during Installation)</th></tr>
+ <tr align="center"><th colspan="3">Version 1.0</th></tr>
+ <tr><td>MADLIB_SCHEMA does not exist</td><td> 1) Create MADLIB_SCHEMA <br/> 2) Create MADlib objects</td><td>Drop MADLIB_SCHEMA</td></tr>
+ <tr><td>MADLIB_SCHEMA exists <br/> w/o MADlib objects</td><td>1) Create MADlib objects</td><td> WARNING Message: <br/> <i>Drop MADLIB_SCHEMA before retrying <br/> OR install MADlib into a different schema</i></td></tr>
+ <tr><td>MADLIB_SCHEMA exists <br/> w/ MADlib objects</td><td>1) INFO Message: <br/> <i>MADLIB_SCHEMA will be renamed to MADLIB_SCHEMA_vXYZ</i> <br/> 2) Create MADLIB_SCHEMA <br/> 3) Create MADlib objects</td><td> 1) Drop MADLIB_SCHEMA <br/> 2) Rename MADLIB_SCHEMA_vXYZ to MADLIB_SCHEMA </td></tr>
+ <tr align="center"><th colspan="3">After Version 1.0</th></tr>
+ <tr><td>MADLIB_SCHEMA exists <br/> w/ MADlib objects</td><td> Upgrade MADlib objects one by one (if possible) based on MADlib metadata about each version </td><td> Undo all steps executed so far. More research is needed here.</td></tr>
+</table>
+
+## 8. Design Considerations
+
+### 8.1. Instance, Database, Schema
 These terms are very charged in the database world. Postgres and Greenplum Database have
 instances, which host databases, which themselves host schemas, which contain objects. Oracle
 on the other hand denes an instance as the instantiation of a given database. 
 _TODO: We need to research the details of this for all possible db platform ports and perhaps make the database & schema optional._
 
-### 7.2. Multi-host environments
+### 8.2. Multi-host environments
 While Postgres and the Greenplum Database largely present identically to the user, the latter is a
 cluster of networked hosts. To create a C language user defined function, the shared library that
 the C function was compiled to needs to be present on all hosts comprising the cluster. This means
@@ -188,7 +206,7 @@ package manager on all nodes. While MADlib is not part of mainstream repositorie
 include detailed instructions on how to modify the package-manger congurations on all nodes at
 once.
 
-### 7.3. User dependencies on MADlib code
+### 8.3. User dependencies on MADlib code
 Users are going to create views and functions which reference objects created by MADlib packages. 
 This establishes a dependency outside of the MADlib schema. By understanding major and
 minor version changes, that is, those revisions which modify an interface and those which do not,
