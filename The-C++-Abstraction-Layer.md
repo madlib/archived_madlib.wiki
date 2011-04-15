@@ -28,7 +28,9 @@ AnyValue student_t_cdf(AbstractDBInterface &db, AnyValue args) {
 - Supports pass-by-reference (for performance reasons). However, if the user code asks for a mutable object and but the database prohibits direct modification, a copy is automatically created.
 - The only means for user code to communicate with the DBMS backend is through the interface provided by `AbstractDBInterface`/`AbstractAllocator`
 
-## Interesting PostgreSQL Implementation Details
+## Interesting Implementation Details
+
+### PostgreSQL port
 - Overloads the global throw/nothrow variants of `operator new` and `operator delete` to use `palloc`/`pfree`
 - All memory allocation is funneled through the `PGAllocator` class
 - All callbacks into the backend (in particular `palloc`/`pfree`) occur within `PG_TRY`/`PG_CATCH` blocks. This ensures that  any postgres exception raised by `ereport` will return back to the calling C++ function. There we throw a C++ exception, which is caught at just above the C/C++ boundary. From there the PostgreSQL exception is rethrown. This procedure ensures that the C++ stack is always unwinded properly (otherwise the longjump done by `ereport` would lead to behavior that is undefined by the C++ standard).
