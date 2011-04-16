@@ -183,7 +183,7 @@ Definitions:
  <tr align="center"><th colspan="3">Version 1.0</th></tr>
  <tr><td>MADLIB_SCHEMA does not exist</td><td> 1) Create MADLIB_SCHEMA <br/> 2) Create MADlib objects</td><td>Drop MADLIB_SCHEMA</td></tr>
  <tr><td>MADLIB_SCHEMA exists <br/> w/o MADlib objects</td><td>1) Create MADlib objects</td><td> WARNING Message: <br/> <i>Drop MADLIB_SCHEMA before retrying <br/> OR install MADlib into a different schema</i></td></tr>
- <tr><td>MADLIB_SCHEMA exists <br/> w/ MADlib objects</td><td>1) INFO Message: <br/> <i>MADLIB_SCHEMA will be renamed to MADLIB_SCHEMA_vXYZ</i> <br/> 2) Rename MADLIB_SCHEMA to MADLIB_SCHEMA_vXYZ </br> 3) Create MADLIB_SCHEMA <br/> 4) Create MADlib objects</td><td> 1) Drop MADLIB_SCHEMA <br/> 2) Rename MADLIB_SCHEMA_vXYZ to MADLIB_SCHEMA </td></tr>
+ <tr><td>MADLIB_SCHEMA exists <br/> w/ MADlib objects</td><td>1) INFO Message: <br/> <i>MADLIB_SCHEMA will be renamed to MADLIB_SCHEMA_vXYZ</i> <br/> 2) Rename MADLIB_SCHEMA to MADLIB_SCHEMA_vXYZ <br/> 3) Create MADLIB_SCHEMA <br/> 4) Create MADlib objects</td><td> 1) Drop MADLIB_SCHEMA <br/> 2) Rename MADLIB_SCHEMA_vXYZ to MADLIB_SCHEMA </td></tr>
  <tr align="center"><th colspan="3">After Version 1.0</th></tr>
  <tr><td>MADLIB_SCHEMA exists <br/> w/ MADlib objects</td><td> Upgrade MADlib objects one by one (if possible) based on MADlib metadata about each version </td><td> Undo all steps executed so far. More research is needed here.</td></tr>
 </table>
