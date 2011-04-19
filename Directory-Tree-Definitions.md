@@ -1,4 +1,4 @@
-### MADlib Source Directory 
+### MADlib Source Directory:
 
 ```text
 madlib/
@@ -48,7 +48,7 @@ madlib/
                 ...
 ```
 
-### MADlib Build/Target Directory 
+### MADlib Build/Target Directory: 
 
 ```text
 /usr/local/share/madlib/
