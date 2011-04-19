@@ -1,0 +1,121 @@
+## MADlib Source Directory 
+
+```text
+madlib/
+
+    doc/                    # documentation tools
+
+    examples/               # sample code for users
+
+    python/                 # python code
+        ext/                    # 3rd party modules
+            pygresql.py
+            sqlparse
+            plpy.py
+            ...
+        madpack/                # madpack modules
+            madpack             # main executable
+            build.py            # DistUtils build helper
+            configyml.py        # YML config files helper
+            
+    config/                 # configuration files
+        Ports.yml               # list of all target ports
+        Version.yml             # MADlib version file        
+        Methods.yml             # default/full list of MADlib methods
+        ports/                  # port dependent method lists
+            pg90/
+                Methods.yml     # method list for pg90 (PostgreSQL 9.0)
+            gp40/
+                Methods.yml     # method list for gp40 (Greenplum 4.0)
+            ...
+
+    methods/                # methods' source code
+        bayes/                  # method directory, follows Method.yml naming
+            pg_gp/                  # source port, example: pg_gp, ora, nz
+                Install.yml             # config file (dependency info) 
+                *.c
+                *.cpp
+                *.h
+                bayes.sql               # DB objects creation script, its name follows: <method>.sql
+                bayes.py                # Python module for this method, its follows: <method>.sql
+                /tests                  # test script dir (called by "madpack install-check")    
+                    bayes.sql               # main test script, its name follows: <method>.sql
+                    bayes.1.sql             # optional detail test scripts
+                    bayes.X.sql               
+        k-means/
+                ...
+        decision-tree/
+                ...
+```
+
+## MADlib Build/Target Directory 
+
+```text
+/usr/local/share/madlib/
+
+    bin/                    # binaries
+        madpack        
+
+    examples/               # sample code for users
+
+    doc/                    # documentation (example: local doxygen)
+
+    man/                    # man pages
+        man3/
+            madpack.1
+
+    config/                 # default/global config files
+        Ports.yml
+        Version.yml
+        Methods.yml
+        
+    python/                 # default Python code (non-port dependent)
+        madpack/                # madpack python modules
+            configyml.py
+        ext/                # 3rd party modules
+            pygresql.py
+            sqlparse
+            plpy.py
+            ...
+        methods/            # default methods' modules
+            bayes.py
+            kmeans.py
+            regress.py
+            ...
+
+    sql/                    # default SQL code (non-port dependent)
+        byes.sql
+        kmeans.sql
+        svm.sql
+        regress.sql
+        ...
+        test/
+            bayes.sql
+            ...
+    ports/                  # port dependent code and configuration
+        gp40/
+            madlib.so
+            python/
+                kmeans.py
+                ...
+            sql/
+                svm.sql
+                ...
+            config/
+                Methods.yml
+        pg90/
+        ...
+```
+
+## MADlib links:
+
+```text
+/usr/local
+
+    bin/
+        madpack -> /usr/local/shared/bin/madpack
+        
+    man/
+        man3/
+            madpack.1 -> ...
+```
