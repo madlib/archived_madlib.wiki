@@ -19,6 +19,7 @@
 * [[HowTo : MADlib Installer (Under Construction)|MADlib Installer Guide]]
 * [[HowTo : Unit Testing (NEEDS REVIEW)|Unit Testing Guide]]
 * [[The MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
+* [[Directory Tree Definitions]]
 
 ### Current Status:
 
