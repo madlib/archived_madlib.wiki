@@ -89,7 +89,7 @@ madlib/
         svm.sql
         regress.sql
         ...
-        test/
+        tests/
             bayes.sql
             ...
     ports/                  # port dependent code and configuration
