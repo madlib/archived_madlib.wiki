@@ -23,9 +23,9 @@ madlib/
         Version.yml             # MADlib version file        
         Methods.yml             # default/full list of MADlib methods
         ports/                  # port dependent method lists
-            pg90/
+            postgres/
                 Methods.yml     # method list for pg90 (PostgreSQL 9.0)
-            gp40/
+            greenplum/
                 Methods.yml     # method list for gp40 (Greenplum 4.0)
             ...
 
@@ -97,7 +97,7 @@ madlib/
             bayes.sql
             ...
     ports/                  # port dependent code and configuration
-        gp40/
+        greenplum/
             lib/
                 libmad_greenplum.so       # MADlib connector library
             python/
@@ -108,7 +108,7 @@ madlib/
                 ...
             config/
                 Methods.yml
-        pg90/
+        postgres/
         ...
 ```
 
