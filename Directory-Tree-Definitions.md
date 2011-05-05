@@ -64,6 +64,10 @@ madlib/
         man3/
             madpack.1
 
+    lib/
+        libmad.so           # MADlib core library
+        libarmadillo.so     # Umbrella library for LAPACK, BLAS, ATLAS (not installed on Mac)
+
     config/                 # default/global config files
         Ports.yml
         Version.yml
@@ -94,7 +98,8 @@ madlib/
             ...
     ports/                  # port dependent code and configuration
         gp40/
-            madlib.so
+            lib/
+                libmad_greenplum.so       # MADlib connector library
             python/
                 kmeans.py
                 ...
