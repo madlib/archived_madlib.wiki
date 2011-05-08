@@ -9,7 +9,13 @@ madlib/
 
     python/                 # python code
         ext/                    # 3rd party modules
-            pygresql.py
+            PyGreSQL-4.0            # PyGreSQL source code
+                pgmodule.c
+                doc/
+                tutorial/
+                pg.py
+                pgdb.py
+                setup.py
             sqlparse
             plpy.py
             ...
