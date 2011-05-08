@@ -42,12 +42,11 @@ madlib/
                 *.c
                 *.cpp
                 *.h
-                bayes.sql               # DB objects creation script, its name follows: <method>.sql
+                bayes.sql_in            # DB objects creation script, its name follows: <method>.sql
                 bayes.py                # Python module for this method, its follows: <method>.sql
                 /tests                  # test script dir (called by "madpack install-check")    
-                    bayes.sql               # main test script, its name follows: <method>.sql
-                    bayes.1.sql             # optional detail test scripts
-                    bayes.X.sql               
+                    bayes.sql_in            # main test script, its name follows: <method>.sql
+                    bayes.x.sql_in          # optional detail test scripts
         k-means/
                 ...
         decision-tree/
@@ -114,8 +113,11 @@ madlib/
                 kmeans.py
                 ...
             sql/
-                svm.sql
+                svm.sql_in
                 ...
+                tests/
+                    svm.sql_in
+                    ...
             config/
                 Methods.yml
         postgres/
