@@ -9,7 +9,7 @@ madlib/
 
     python/                 # python code
         ext/                    # 3rd party modules
-            PyGreSQL-4.0            # PyGreSQL source code
+            PyGreSQL-4.0/           # PyGreSQL source code
                 pgmodule.c
                 doc/
                 tutorial/
@@ -83,7 +83,11 @@ madlib/
         madpack/                # madpack python modules
             configyml.py
         ext/                # 3rd party modules
-            pygresql.py
+            pygresql/           # PygreSQL compiled version
+                _pg.so
+                pg.py
+                pgdb.py
+                ...
             sqlparse
             plpy.py
             ...
