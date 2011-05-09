@@ -2,9 +2,10 @@
 
 ## Contents:
 1. Overview 
-2. Updating MADlib Version
-3. Adding a Method to MADlib Package
-4. Adding a DB Port to MADlib Package
+2. Config files
+3. Updating MADlib Version
+4. Adding a Method to MADlib Package
+5. Adding a DB Port to MADlib Package
 
 ## 1. Overview
 
@@ -17,7 +18,7 @@ MADlib installer consists of the following scripts and config files:
     Version.yml            # MADlib version info
 ./python/              # General Python code dir   
     madpack/               # madpack support modules
-        configyml.py       # yaml files helper
+        configyml.py           # yaml files helper
     ...
 ./ports/               # Port specific files
     greenplum/             # General dir for port specific code and config
@@ -26,12 +27,46 @@ MADlib installer consists of the following scripts and config files:
         ...
 ```
 
-### 1.1. Config files:
+## 2. Config files
 
-* **Ports.yml** - list of DB ports that MADlib will be compiled for.
-* **Version.yml** - current MADlib version.
-* **ports/_DBPortID_.yml** - list of the MADlib methods supported by DBPortID (eg. pg90.yml).
-* **ports/_DBPortID_.mk** - Makefile template for a specific DB port (eg. pg90.mk).
+### 2.1 Ports.yml
+List of database ports supported by MADlib. Attributes:
+
+- name   : descriptive name of the new DB port
+- id     : ID of this port (used in the port specs file <id>.yml)
+- dbapi2 : Python API module for this port (DBAPI2 compliant: http://www.python.org/dev/peps/pep-0249/)
+
+Example:
+```yml
+ports:
+    - name:   PostgreSQL
+      id:     postgres
+      dbapi2: pygresql.pgdb
+    - name:   Greenplum DB
+      id:     greenplum
+      dbapi2: pygresql.pgdb
+```
+
+### 2.2 Version.yml
+Keeps current MADlib version.
+
+Example:
+```yml
+version: v0.1.1beta
+```
+
+### 2.3 Methods.yml
+List of all MADlib methods and their dependencies on each other. Used if no DB port specific Methods.yml exist.
+
+Example:
+```yml
+methods:
+    - name:    sketch
+    - name:    bayes
+    - name:    k-means
+      depends: ['svec']
+    - name:    svec
+```
 
 ## 2. Updating MADlib Version
 
