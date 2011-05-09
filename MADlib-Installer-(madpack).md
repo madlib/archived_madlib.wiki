@@ -56,7 +56,7 @@ version: v0.1.1beta
 ```
 
 ### 2.3 Methods.yml
-List of all MADlib methods and their dependencies on each other. Used if no DB port specific Methods.yml exist.
+List of all MADlib methods and their dependencies. There us a default version of this file located in `./config` dir and used if no DB port specific Methods.yml exist. The port specific version (if exists) can be found in `./ports/PORTID/config` directory.
 
 Example:
 ```yml
@@ -68,7 +68,10 @@ methods:
     - name:    svec
 ```
 
-## 2. Updating MADlib Version
+portid/config/Methods.yml
+List of MADlib methods and their dependencies for a specific database port.
+
+## 3. Updating MADlib Version
 
 To set a new release number for MADlib edit `Version.yml` file located in `./config` dir.
 
@@ -77,7 +80,7 @@ Example `Version.yml` file:
 version: 0.1.0beta
 ```
  
-## 3. Adding a Method to MADlib Package
+## 4. Adding a Method to MADlib Package
 
 To add a new method to MADlib installer edit `ports/[DBPortID].yml` file for each DB port that should receive the new method and add a new line. 
 
@@ -94,7 +97,7 @@ methods:
 ...
 ```
 
-## 4. Adding a DB Port to MADlib Package
+## 5. Adding a DB Port to MADlib Package
 
 Say, you'd like to add a new DB port to MADlib installer, for example `PostgreSQL 10.0`. Apart from creating a source code version compatibile with this DB version, you will need to:
 
