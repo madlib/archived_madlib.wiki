@@ -1,28 +1,27 @@
 * [[MADlib Installer Guide (v0.1alpha)]]
 
 ## Contents:
-1. Installer Overview 
+1. Overview 
 2. Updating MADlib Version
 3. Adding a Method to MADlib Package
 4. Adding a DB Port to MADlib Package
 
-## 1. Installer Overview
+## 1. Overview
 
-MADlib installer consists of the config files and scripts located in `./config` directory:
+MADlib installer consists of the following scripts and config files:
 ```bash
-./config/
-   Ports.yml
-   Version.yml
-   madpack/
-      build.py
-      configyml.py
-      ...
-   ports/
-      pg90.yml
-      pg90.mk
-      gp40.yml
-      gp40.mk
-      ...
+./bin/madpack          # Main madpack executable 
+./config/              # Default config dir   
+    Methods.yml            - list of all MADlib methods
+    Ports.yml              - list of supported database ports (example: postrgres, greenplum)
+    Version.yml            - MADlib version info
+./python/              # General Python code dir   
+    madpack/               # madpack support modules
+        configyml.py       - yaml files helper
+./ports/               # Port specific files
+    greenplum/             # Example directory: files specific for greenplum port
+        config/
+            Methods.yml    - list of all MADlib methods for this port (greenplum)
 ```
 
 ### 1.1. Config files:
