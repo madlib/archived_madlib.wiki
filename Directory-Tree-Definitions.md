@@ -38,7 +38,6 @@ madlib/
     methods/                # methods' source code
         bayes/                  # method directory, follows Method.yml naming
             pg_gp/                  # source port, example: pg_gp, ora, nz
-                Install.yml             # config file (dependency info) 
                 *.c
                 *.cpp
                 *.h
