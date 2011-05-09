@@ -16,7 +16,7 @@
 * [[HowTo : SQL API|SQL API Guide]]
 * [[HowTo : Documentation (NEEDS REVIEW)|Documentation Guide (Doxygen)]]
 * [[HowTo : MADlib Installer (v0.1alpha)|MADlib Installer Guide (v0.1alpha)]]
-* [[HowTo : MADlib Installer (Under Construction)|MADlib Installer Guide]]
+* [[HowTo : MADlib Installer (Under Construction)|MADlib Installer (madpack)]]
 * [[HowTo : Unit Testing (NEEDS REVIEW)|Unit Testing Guide]]
 * [[The MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
 * [[Directory Tree Definitions]]
