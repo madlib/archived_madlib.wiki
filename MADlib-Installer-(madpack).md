@@ -20,9 +20,9 @@ MADlib installer consists of the following scripts and config files:
         configyml.py       # yaml files helper
     ...
 ./ports/               # Port specific files
-    greenplum/             # Example directory: files specific for greenplum port
-        config/
-            Methods.yml    # list of all MADlib methods for this port (greenplum)
+    greenplum/             # General dir for port specific code and config
+        config/                # Config dir for greenplum port
+            Methods.yml            # list of all MADlib methods for this port (greenplum)
         ...
 ```
 
