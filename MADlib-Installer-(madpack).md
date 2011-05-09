@@ -3,9 +3,8 @@
 ## Contents:
 1. Overview 
 2. Config files
-3. Updating MADlib Version
-4. Adding a Method to MADlib Package
-5. Adding a DB Port to MADlib Package
+3. Adding a Method to MADlib Package
+4. Adding a DB Port to MADlib Package
 
 ## 1. Overview
 
@@ -51,7 +50,7 @@ ports:
 ```
 
 ### 2.2 Version.yml
-Keeps current MADlib version.
+The one and only source of MADlib version id. Should be manually updated with each release.
 
 Example:
 ```yml
@@ -71,43 +70,13 @@ methods:
     - name:    svec
 ```
 
-## 3. Updating MADlib Version
+## 3. Adding a Method to MADlib Package
 
-To set a new release number for MADlib edit `Version.yml` file located in `./config` dir.
+Once a new method has been developed, reviewed and is ready for including in MADlib all the relevant Methods.yml files must be edited:
 
-Example `Version.yml` file:
-```
-version: 0.1.0beta
-```
- 
-## 4. Adding a Method to MADlib Package
+- default: `./config/Methods.yml`
+- port specific: `./ports/.../config/Methods.yml`
 
-To add a new method to MADlib installer edit `ports/[DBPortID].yml` file for each DB port that should receive the new method and add a new line. 
+## 4. Adding a DB Port to MADlib Package
 
-Example `pg90.yml` file:
-```yml
-...
-# List of methods to compile:
-methods:
-    - name: sketch
-    - name: profile
-    - name: bayes
-    - name: k-means
-    - name: kernel-machines
-...
-```
-
-## 5. Adding a DB Port to MADlib Package
-
-Say, you'd like to add a new DB port to MADlib installer, for example `PostgreSQL 10.0`. Apart from creating a source code version compatibile with this DB version, you will need to:
-
-* 4.1. Edit `Ports.yml` and add new yml element:
-
-```yml
-    - name:   PostgreSQL 10.0
-      id:     pg100
-      src:    pg_gp
-      dbapi2: pygresql.pgdb
-```
-
-* 4.2. Create the `ports/DBport.yml` and `ports/DBport.mk` config files for the new DB port.
+Apart from adjusting the default code to work with a new DB platform or creating a separate code set for that platform, adding support of a new database platform involves editing the `./config/Ports.yml` file:
