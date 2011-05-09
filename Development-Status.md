@@ -1,4 +1,4 @@
-[v0.2.0beta]
+### v0.2.0beta
 
 <table border="2">
 <tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th></tr>
@@ -34,8 +34,9 @@
 <td><input type="checkbox" disabled  /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
+</table>
 
-[v0.1.0alpha]
+### v0.1.0alpha
 
 <table border="2">
 <tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th></tr>
