@@ -72,11 +72,11 @@ methods:
 
 ## 3. Adding a Method to MADlib Package
 
-Once a new method has been developed, reviewed and is ready for including in MADlib all the relevant Methods.yml files must be edited:
+Once a new method has been developed according to (...), reviewed and is ready for including in MADlib all the relevant Methods.yml files must be edited:
 
 - default: `./config/Methods.yml`
 - port specific: `./ports/.../config/Methods.yml`
 
 ## 4. Adding a DB Port to MADlib Package
 
-Apart from adjusting the default code to work with a new DB platform or creating a separate code set for that platform, adding support of a new database platform involves editing the `./config/Ports.yml` file:
+Apart from adjusting the MADlib code to work with a new DB platform or creating a separate code set for that platform, adding support for a new database platform involves registering it in the `./config/Ports.yml` file.
