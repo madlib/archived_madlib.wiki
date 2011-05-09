@@ -1,4 +1,41 @@
-[Started]
+[v0.2.0beta]
+
+<table border="2">
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th></tr>
+<tr align='center'><td>decision-tree</td><td>Decision Tree</td>
+<td>Eugene F.</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+<tr align='center'><td>conjugate-gradient</td><td>Conjugate Gradient</td>
+<td>Eugene F.</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+<tr align='center'><td>plda</td><td>Parallel LDA</td>
+<td>Kee Siong Ng</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+<tr align='center'><td>viterbi-crf</td><td>Info Extraction using ViterbCRF</td>
+<td>JMH</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled  /></td>
+<td><input type="checkbox" disabled  /></td>
+<td><input type="checkbox" disabled  /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+
+[v0.1.0alpha]
 
 <table border="2">
 <tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th></tr>
@@ -8,14 +45,6 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
-<tr align='center'><td>decision-tree</td><td>Decision Tree</td>
-<td>Eugene F.</td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>k-means</td><td>k-Means Clustering</td>
@@ -82,14 +111,5 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
-<tr align='center'><td>viterbi-crf</td><td>Info Extraction using ViterbCRF</td>
-<td>JMH</td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled  /></td>
-<td><input type="checkbox" disabled  /></td>
-<td><input type="checkbox" disabled  /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
 </table>
 
-[Done]
