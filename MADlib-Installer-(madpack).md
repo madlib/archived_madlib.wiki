@@ -12,14 +12,17 @@
 MADlib installer consists of the following scripts and config files:
 ```bash
 ./bin/madpack          # Main madpack executable 
+
 ./config/              # Default config dir   
     Methods.yml            # list of all MADlib methods
     Ports.yml              # list of supported database ports (example: postrgres, greenplum)
     Version.yml            # MADlib version info
+
 ./python/              # General Python code dir   
     madpack/               # madpack support modules
         configyml.py           # yaml files helper
     ...
+
 ./ports/               # Port specific files
     greenplum/             # General dir for port specific code and config
         config/                # Config dir for greenplum port
@@ -56,7 +59,7 @@ version: v0.1.1beta
 ```
 
 ### 2.3 Methods.yml
-List of all MADlib methods and their dependencies. There us a default version of this file located in `./config` dir and used if no DB port specific Methods.yml exist. The port specific version (if exists) can be found in `./ports/PORTID/config` directory.
+List of all MADlib methods and their dependencies. The default version of this file is located in `./config` dir and used if no DB port specific Methods.yml exist. The port specific version (if exists) can be found in `./ports/PORTID/config` directory.
 
 Example:
 ```yml
@@ -67,9 +70,6 @@ methods:
       depends: ['svec']
     - name:    svec
 ```
-
-portid/config/Methods.yml
-List of MADlib methods and their dependencies for a specific database port.
 
 ## 3. Updating MADlib Version
 
