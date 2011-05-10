@@ -79,26 +79,29 @@ madlib/
     
     modules/                # Platform/DBMS independent sources (i.e., standard SQL, generic Python modules)
         bayes/              # *.py and *.sql_in files form source
-            whatever.sql_in
+            bayes.sql_in
             test/
-                bayes.sql_in
-                test.sql_in
-                or_whatever_name.sql_in
+                test.1.sql_in
+                test.2.sql_in
+                test.3.sql_in
         k-means/            # *.py and *.sql_in files form source
-            whatever_file_for_kmeans.sql_in
+            kmeans.sql_in
             test/
-                kmeans.sql_in
+                test.sql_in
         prob/
-            install.sql_in  # calls student.sql_in, etc
             student.sql_in
         ...
-    
     madpack/
+        __init__.py
         madpack.py
-        ...
-        _pg.so              # PygreSQL compiled object
-        pg.py
-
+        configyml.py
+        argparse.py         # argparse
+        pygresql/           # PygreSQL (requires build phase)
+            __init__.py
+            _pg.so              
+            pg.py
+            pgdb.py
+            ...
     ports/                  # port dependent code and configuration
         greenplum/
             lib/
@@ -121,7 +124,7 @@ madlib/
 /usr/local
 
     bin/
-        madpack -> /usr/local/shared/bin/madpack   
+        madpack -> /usr/local/shared/madlib/bin/madpack   
         
     man/
         man3/
