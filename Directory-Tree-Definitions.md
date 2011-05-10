@@ -7,8 +7,12 @@ madlib/
 
     examples/               # sample code for users
 
-    python/                 # python code
-        ext/                    # 3rd party modules
+    src/                    # source code
+        madpack/                # 3rd party modules
+            madpack.py              # main executable
+            configyml.py            # YML config files helper
+            plpy.py                 
+            argparse.py
             PyGreSQL-4.0/           # PyGreSQL source code
                 pgmodule.c
                 doc/
@@ -16,13 +20,6 @@ madlib/
                 pg.py
                 pgdb.py
                 setup.py
-            sqlparse
-            plpy.py
-            ...
-        madpack/                # madpack modules
-            madpack             # main executable
-            build.py            # DistUtils build helper
-            configyml.py        # YML config files helper
             
     config/                 # configuration files
         Ports.yml               # list of all target ports
