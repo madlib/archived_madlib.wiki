@@ -48,14 +48,6 @@
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
-<tr align='center'><td>viterbi-crf</td><td>Info Extraction using ViterbCRF</td>
-<td>JMH</td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled  /></td>
-<td><input type="checkbox" disabled  /></td>
-<td><input type="checkbox" disabled  /></td>
-<td><input type="checkbox" disabled /></td>
-</tr>
 </table>
 
 ### v0.1.0alpha
