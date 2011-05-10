@@ -2,6 +2,14 @@
 
 <table border="2">
 <tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th></tr>
+<tr align='center'><td>array-ops</td><td>Array Operators</td>
+<td>Eugene F.</td>
+<td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
 <tr align='center'><td>decision-tree</td><td>Decision Tree</td>
 <td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
