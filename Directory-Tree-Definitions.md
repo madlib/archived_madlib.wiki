@@ -79,7 +79,11 @@ madlib/
     
     modules/                # Platform/DBMS independent sources (i.e., standard SQL, generic Python modules)
         bayes/              # *.py and *.sql_in files form source
+a           install.sql_in
+a       k-means/            # *.py and *.sql_in files form source
+a           install.sql_in
         prob/
+a           install.sql_in  # calls student.sql_in, etc
             student.sql_in
         ...
     
