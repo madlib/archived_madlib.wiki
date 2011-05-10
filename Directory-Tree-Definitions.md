@@ -76,6 +76,7 @@ madlib/
     
     modules/                # Platform/DBMS independent sources (i.e., standard SQL, generic Python modules)
         bayes/              # *.py and *.sql_in files form source
+            bayes.py
             bayes.sql_in
             test/
                 test.1.sql_in
