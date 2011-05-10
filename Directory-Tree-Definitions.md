@@ -58,7 +58,7 @@ madlib/
 /usr/local/share/madlib/
 
     bin/                    # binaries
-        madpack        
+        madpack -> ../madpack/madpack.py
 
     examples/               # sample code for users
 
@@ -69,54 +69,36 @@ madlib/
             madpack.1
 
     lib/
-        libmad.so           # MADlib core library
+        libmadlib.so        # MADlib core library
         libarmadillo.so     # Umbrella library for LAPACK, BLAS, ATLAS (not installed on Mac)
 
     config/                 # default/global config files
         Ports.yml
         Version.yml
         Methods.yml
-        
-    python/                 # default Python code (non-port dependent)
-        madpack/                # madpack python modules
-            configyml.py
-        ext/                # 3rd party modules
-            pygresql/           # PygreSQL compiled version
-                _pg.so
-                pg.py
-                pgdb.py
-                ...
-            sqlparse
-            plpy.py
-            ...
-        methods/            # default methods' modules
-            bayes.py
-            kmeans.py
-            regress.py
-            ...
-
-    sql/                    # default SQL code (non-port dependent)
-        byes.sql
-        kmeans.sql
-        svm.sql
-        regress.sql
+    
+    modules/                # Platform/DBMS independent sources (i.e., standard SQL, generic Python modules)
+        bayes/              # *.py and *.sql_in files form source
+        prob/
+            student.sql_in
         ...
-        test/
-            bayes.sql
-            ...
+    
+    madpack/
+        madpack.py
+        ...
+        _pg.so              # PygreSQL compiled object
+        pg.py
+
     ports/                  # port dependent code and configuration
         greenplum/
             lib/
                 libmad_greenplum.so       # MADlib connector library
-            python/
-                kmeans.py
+            modules/
+                regress/
+                    linear.sql_in
+                    logistic.py
+                    logistic.sql_in
                 ...
-            sql/
-                svm.sql_in
-                ...
-                test/
-                    svm.sql_in
-                    ...
             config/
                 Methods.yml
         postgres/
