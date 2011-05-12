@@ -34,4 +34,4 @@
 * [[Semantic Versioning|http://semver.org]]
 * [[VPS Configuration]]
 * [[MADlib Installer Specs]]
-* [[0.1beta Project Plan]]
+* [[0.2beta Project Plan]]
