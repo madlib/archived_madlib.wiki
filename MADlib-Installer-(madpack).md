@@ -8,22 +8,22 @@
 
 ## 1. Overview
 
-MADlib installer consists of the following scripts and config files:
+MADlib installer framework consists of the following scripts and config files:
 ```bash
-./bin/madpack          # Main madpack executable 
+./madpack
+    madpack.py         # Main madpack executable 
 
 ./config/              # Default config dir   
     Methods.yml            # list of all MADlib methods
     Ports.yml              # list of supported database ports (example: postrgres, greenplum)
     Version.yml            # MADlib version info
 
-./python/              # General Python code dir   
-    madpack/               # madpack support modules
-        configyml.py           # yaml files helper
+./madpack/              # General Python code directory   
+    configyml.py           # yaml files helper
     ...
 
 ./ports/               # Port specific files
-    greenplum/             # General dir for port specific code and config
+    <db_port>/             # General dir for db_port specific code and config
         config/                # Config dir for greenplum port
             Methods.yml            # list of all MADlib methods for this port (greenplum)
         ...
