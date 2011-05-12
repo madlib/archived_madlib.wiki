@@ -95,12 +95,6 @@ madlib/
         madpack.py
         configyml.py
         argparse.py         # argparse
-        pygresql/           # PygreSQL (requires build phase)
-            __init__.py
-            _pg.so              
-            pg.py
-            pgdb.py
-            ...
 
     ports/                  # port dependent code and configuration
         greenplum/
@@ -115,6 +109,14 @@ madlib/
             config/
                 Methods.yml
         postgres/
+            madpack/
+                pygresql/           # PygreSQL (requires build phase)
+                    __init__.py
+                    _pg.so              
+                    pg.py
+                    pgdb.py
+        ...
+
         ...
 ```
 
