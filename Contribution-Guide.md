@@ -26,12 +26,15 @@
   * Need some help with forking? Check [[here|http://help.github.com/fork-a-repo/]]
 
 ## Step 4: Develop away... 
-by using your own copy/fork of the MADlib repository. And remember about:
+by using your own copy/fork of the MADlib repository. 
+
+Make sure you have all the module components in place: [[MADlib Module Anatomy (Under Construction)|MADlib Module Anatomy]]
+
+And remember about:
 
 * Good coding practices: [[Coding Patterns & Best Practices Guide (COMING SOON)|Coding Patterns & Best Practices Guide]]
-* Proper API: [[SQL API Guide]]
-* Full documentation: [[Documentation Guide (NEEDS REVIEW)|Documentation Guide (Doxygen)]] 
-* Installer compliance: [[MADlib Installer Guide (NEEDS REVIEW)|MADlib Installer Guide]] 
+* Proper SQL API: [[SQL API Guide]]
+* Complete documentation: [[Documentation Guide (NEEDS REVIEW)|Documentation Guide (Doxygen)]] 
 * Comprehensive unit tests: [[Unit Testing Guide (NEEDS REVIEW)|Unit Testing Guide]] 
 
 ## Step 5: Send pull-request
