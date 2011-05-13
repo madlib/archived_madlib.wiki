@@ -28,7 +28,7 @@ This file is preprocessed with m4 during installation phase and currently uses t
 
 ### 3. Configuration:
 
-In order to include the new module in the generic (not database dependent) installation only the following config file must be edited: `./config/Modules.yml`:
+In order to include the new module in the generic (not database dependent) installation only the following config file must be edited: `./config/Modules.yml`. New `name` element must be added with an optional `depends` item:
 
 ```yaml
     - name:    newmod
@@ -36,3 +36,5 @@ In order to include the new module in the generic (not database dependent) insta
 ```
 
 ### 4. Adding support for other DB platforms:
+
+If you must adjust any of the code to a particular database platform the files which requires changes must be replicated under a dedicated `port/module` directory, see below:
