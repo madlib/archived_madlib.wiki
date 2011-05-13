@@ -12,7 +12,7 @@
 ### For Developers:
 
 * [[Contribution Guide]]
-* [[MADlib Module Anatomy|Module Anatomy]]
+* [[Module Anatomy|MADlib Module Anatomy]]
 * [[Coding Patterns & Best Practices (COMING SOON)|Coding Patterns & Best Practices Guide]]
 * [[SQL API Guide]]
 * [[Documentation (NEEDS REVIEW)|Documentation Guide (Doxygen)]]
