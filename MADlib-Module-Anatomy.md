@@ -1,8 +1,13 @@
 This page explains all the elements needed to sucesfully develop and plug-in a new MADlib module. 
 
+1. Module files overview (source tree perspective)
+2. Module files explained
+3. Configuration
+4. Adding support for other DB platforms
+
 Say you want to write a new MADlib module called **NewModule** (code name: **newmod**).
 
-### 1. Module files overview (source tree):
+### 1. Module files overview (source tree perspective):
 ```
 ./src/
     modules/
@@ -37,7 +42,8 @@ In order to include the new module in the generic (not database dependent) insta
 
 ### 4. Adding support for other DB platforms:
 
-If you must adjust any of the code to a particular database platform the files which requires changes must be replicated under a dedicated `./port/<portid>/module` directory, see below:
+If you must adjust any of the code to a particular database platform the files which requires changes must be replicated under a dedicated `./port/<portid>/module` directory, see below. The database `<portid>` you will be referring to must be already defined in `./config/Ports.yml` config file.
+
 ```
 ./ports/
     greenplum/                   # Example port id: greenplum
