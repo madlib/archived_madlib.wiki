@@ -2,7 +2,7 @@ This page explains all the elements needed to sucesfully develop and plug-in a n
 
 Say you want to write a new MADlib module called **NewModule** (code name: **newmod**).
 
-### Module elements (source tree view):
+### 1. Module elements (source tree view):
 ```
 ./src/
     modules/
@@ -15,8 +15,8 @@ Say you want to write a new MADlib module called **NewModule** (code name: **new
                 ...
 ```
 
-### Explained:
+### 2. Explained:
 
-### Configuration:
+### 3. Configuration:
 
-### Adding support for other DB platforms:
+### 4. Adding support for other DB platforms:
