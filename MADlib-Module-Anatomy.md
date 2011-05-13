@@ -1,3 +1,5 @@
+## Intro:
+
 This page explains all the elements needed to sucesfully develop and plug-in a new MADlib module. 
 
 1. Module files overview (source tree perspective)
@@ -5,7 +7,9 @@ This page explains all the elements needed to sucesfully develop and plug-in a n
 3. Configuration
 4. Adding support for other DB platforms
 
-Say you want to write a new MADlib module called **NewModule** (code name: **newmod**).
+## Details:
+
+Say you want to write a new MADlib module called **NewModule** (code name: **newmod**), use the following directory tree structure as a reference for your module or check out other existing modules.
 
 ### 1. Module files overview (source tree perspective):
 ```
