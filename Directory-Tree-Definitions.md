@@ -25,8 +25,6 @@ madlib/
 
         ports/
             postgres/
-                config/
-                    Methods.yml         # (Optional file). Overrides default method list for PostgreSQL
                 CMakeLists.txt      # Build script for PostgreSQL
                 dbconnector/            # C++ Database Connector files
                 madpack/
@@ -37,8 +35,6 @@ madlib/
                         linear.sql_in
                     ...
             greenplum/
-                config/
-                    Methods.yml         # (Optional file). Override default method list for Greenplum
                 CMakeLists.txt      # Build script for Greenplum (uses files form ../postgres)
                 ...
 
@@ -46,6 +42,13 @@ madlib/
         Ports.yml               # list of all target ports
         Version.yml             # MADlib version file        
         Methods.yml             # default/full list of MADlib methods
+        ports/
+            postgres/
+                config/
+                    Methods.yml         # (Optional file). Overrides default method list for PostgreSQL
+            greenplum/
+                config/
+                    Methods.yml         # (Optional file). Override default method list for Greenplum
 
     methods/                # Source code of methods not yet converted to new C++ layer and new directory structure
                             # The contents of this directory will be moved and converted to src/module eventually
