@@ -18,9 +18,14 @@ madlib/
             prob/                   # Probability distributions
                 student.sql_in          # Contains only UDFs -> platform independent
                 student.cpp             # C++ Code -> platform independent
+                test/
+                    student.sql_in      # Test script
             regress/
                 linear.cpp
                 logistic.cpp
+                test/
+                    linear.sql_in      
+                    logistic.sql_in      
             ...
 
         ports/
@@ -33,6 +38,9 @@ madlib/
                 modules/                # Platform-depedent parts
                     regress/                # User-defined aggregates are currently platform-dependent
                         linear.sql_in
+                        test/
+                            linear.sql_in      
+                            logistic.sql_in    
                     ...
             greenplum/
                 CMakeLists.txt      # Build script for Greenplum (uses files form ../postgres)
@@ -101,6 +109,9 @@ madlib/
                     linear.sql_in
                     logistic.py
                     logistic.sql_in
+                    test/
+                        linear.sql_in      
+                        logistic.sql_in 
                 ...
         postgres/
             config/
