@@ -28,7 +28,7 @@
 ## Step 4: Develop away... 
 by using your own copy/fork of the MADlib repository. 
 
-Make sure you have all the module components in place: [[MADlib Module Anatomy (Under Construction)|MADlib Module Anatomy]]
+Make sure you have all the module components in place: [[MADlib Module Anatomy]]
 
 And remember about:
 
