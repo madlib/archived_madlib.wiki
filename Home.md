@@ -15,7 +15,7 @@
 * [[HowTo : Coding Patterns & Best Practices (COMING SOON)|Coding Patterns & Best Practices Guide]]
 * [[HowTo : SQL API|SQL API Guide]]
 * [[HowTo : Documentation (NEEDS REVIEW)|Documentation Guide (Doxygen)]]
-* [[HowTo : MADlib Installer Notes (v0.1alpha)]]
+* [[HowTo : MADlib Installer Notes (v0.1alpha)|MADlib Installer Notes (v0.1alpha)]]
 * [[HowTo : MADlib Installer Notes (v0.2beta - Under Construction)|MADlib Installer Notes (v0.2beta)]]
 * [[HowTo : Unit Testing (NEEDS REVIEW)|Unit Testing Guide]]
 * [[The MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
