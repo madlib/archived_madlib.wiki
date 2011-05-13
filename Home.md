@@ -24,7 +24,7 @@
 ### Current Status:
 
 * [[Development Status|Development Status]]
-* [[Platform Matrix]]
+* [[Supported Platforms]]
 * [[3rd Party Code]]
 
 ### General Info:
