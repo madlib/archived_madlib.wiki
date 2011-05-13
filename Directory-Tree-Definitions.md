@@ -8,6 +8,11 @@ madlib/
     examples/               # sample code for users
 
     src/                    # source code
+        config/                 # configuration files
+            Ports.yml               # list of all target ports
+            Version.yml             # MADlib version file        
+            Modules.yml             # default/full list of MADlib modules
+
         madpack/                # MADPack source files
             madpack.py              # main executable
             configyml.py            # YML config files helper
@@ -30,6 +35,8 @@ madlib/
 
         ports/
             postgres/
+                config/
+                    Modules.yml         # (Optional file). Overrides default module list for PostgreSQL
                 CMakeLists.txt      # Build script for PostgreSQL
                 dbconnector/            # C++ Database Connector files
                 madpack/
@@ -44,20 +51,9 @@ madlib/
                     ...
             greenplum/
                 CMakeLists.txt      # Build script for Greenplum (uses files form ../postgres)
-                ...
-
-    config/                 # configuration files
-        Ports.yml               # list of all target ports
-        Version.yml             # MADlib version file        
-        Modules.yml             # default/full list of MADlib modules
-        ports/
-            postgres/
-                config/
-                    Modules.yml         # (Optional file). Overrides default module list for PostgreSQL
-            greenplum/
                 config/
                     Modules.yml         # (Optional file). Override default module list for Greenplum
-
+                ...
 ```
 
 ### MADlib Build/Target Directory: 
