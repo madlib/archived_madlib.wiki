@@ -75,7 +75,7 @@ methods:
 Once a new method has been developed according to (...), reviewed and is ready for including in MADlib all the relevant Methods.yml files must be edited:
 
 - default: `./config/Methods.yml`
-- port specific: `./ports/.../config/Methods.yml`
+- port specific (if exist): `./ports/.../config/Methods.yml`
 
 ## 4. Adding a DB Port to MADlib Package
 
