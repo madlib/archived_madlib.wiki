@@ -37,4 +37,16 @@ In order to include the new module in the generic (not database dependent) insta
 
 ### 4. Adding support for other DB platforms:
 
-If you must adjust any of the code to a particular database platform the files which requires changes must be replicated under a dedicated `port/module` directory, see below:
+If you must adjust any of the code to a particular database platform the files which requires changes must be replicated under a dedicated `./port/<portid>/module` directory, see below:
+```
+./ports/
+    greenplum/                   # Example port id: greenplum
+        modules/
+            newmod/              # (REQUIRED) new directory for the module code
+                newmod.sql_in    # (optional) SQL file to create DB objects
+                newmod.py_in     # (optional) Python code
+                newmod.c/cpp     # (optional) C/C++ code for this module
+                test/            # (optional) directory for SQL test scripts
+                    newmod.sql_in    
+                    ...
+```
