@@ -41,31 +41,15 @@ madlib/
     config/                 # configuration files
         Ports.yml               # list of all target ports
         Version.yml             # MADlib version file        
-        Methods.yml             # default/full list of MADlib methods
+        Modules.yml             # default/full list of MADlib modules
         ports/
             postgres/
                 config/
-                    Methods.yml         # (Optional file). Overrides default method list for PostgreSQL
+                    Modules.yml         # (Optional file). Overrides default module list for PostgreSQL
             greenplum/
                 config/
-                    Methods.yml         # (Optional file). Override default method list for Greenplum
+                    Modules.yml         # (Optional file). Override default module list for Greenplum
 
-    methods/                # Source code of methods not yet converted to new C++ layer and new directory structure
-                            # The contents of this directory will be moved and converted to src/module eventually
-        bayes/                  # method directory, follows Method.yml naming
-            pg_gp/                  # source port, example: pg_gp, ora, nz
-                *.c
-                *.cpp
-                *.h
-                bayes.sql_in            # DB objects creation script, its name follows: <method>.sql
-                bayes.py                # Python module for this method, its follows: <method>.sql
-                /test                   # test script dir (called by "madpack install-check")    
-                    bayes.sql_in            # main test script, its name follows: <method>.sql
-                    bayes.x.sql_in          # optional detail test scripts
-        k-means/
-                ...
-        decision-tree/
-                ...
 ```
 
 ### MADlib Build/Target Directory: 
@@ -91,7 +75,7 @@ madlib/
     config/                 # default/global config files
         Ports.yml
         Version.yml
-        Methods.yml
+        Modules.yml
     
     modules/                # Platform/DBMS independent sources (i.e., standard SQL, generic Python modules)
         prob/
@@ -109,7 +93,7 @@ madlib/
     ports/                  # port dependent code and configuration
         greenplum/
             config/
-                Methods.yml
+                Modules.yml
             lib/
                 libmad_greenplum.so       # MADlib connector library
             modules/            # Platform-dependent sources ("advanced"-SQL files, preprocessed Python files)
