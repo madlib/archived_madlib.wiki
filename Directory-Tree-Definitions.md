@@ -8,31 +8,47 @@ madlib/
     examples/               # sample code for users
 
     src/                    # source code
-        madpack/                # 3rd party modules
+        madpack/                # MADPack source files
             madpack.py              # main executable
             configyml.py            # YML config files helper
             plpy.py                 
             argparse.py
-            PyGreSQL-4.0/           # PyGreSQL source code
-                pgmodule.c
-                doc/
-                tutorial/
-                pg.py
-                pgdb.py
-                setup.py
-            
+
+        modules/                # Modules directory
+            prob/                   # Probability distributions
+                student.sql_in          # Contains only UDFs -> platform independent
+                student.cpp             # C++ Code -> platform independent
+            regress/
+                linear.cpp
+                logistic.cpp
+            ...
+
+        ports/
+            postgres/
+                config/
+                    Methods.yml         # (Optional file). Overrides default method list for PostgreSQL
+                CMakeLists.txt      # Build script for PostgreSQL
+                dbconnector/            # C++ Database Connector files
+                madpack/
+                    CMakeLists.txt          # Build script for madpack
+                    CMakeLists_PyGreSQL.txt # Build script for PyGreSQL (as separate project)
+                modules/                # Platform-depedent parts
+                    regress/                # User-defined aggregates are currently platform-dependent
+                        linear.sql_in
+                    ...
+            greenplum/
+                config/
+                    Methods.yml         # (Optional file). Override default method list for Greenplum
+                CMakeLists.txt      # Build script for Greenplum (uses files form ../postgres)
+                ...
+
     config/                 # configuration files
         Ports.yml               # list of all target ports
         Version.yml             # MADlib version file        
         Methods.yml             # default/full list of MADlib methods
-        ports/                  # port dependent method lists
-            postgres/
-                Methods.yml     # method list for pg90 (PostgreSQL 9.0)
-            greenplum/
-                Methods.yml     # method list for gp40 (Greenplum 4.0)
-            ...
 
-    methods/                # methods' source code
+    methods/                # Source code of methods not yet converted to new C++ layer and new directory structure
+                            # The contents of this directory will be moved and converted to src/module eventually
         bayes/                  # method directory, follows Method.yml naming
             pg_gp/                  # source port, example: pg_gp, ora, nz
                 *.c
@@ -75,19 +91,10 @@ madlib/
         Methods.yml
     
     modules/                # Platform/DBMS independent sources (i.e., standard SQL, generic Python modules)
-        bayes/              # *.py and *.sql_in files form source
-            bayes.py
-            bayes.sql_in
-            test/
-                test.1.sql_in
-                test.2.sql_in
-                test.3.sql_in
-        k-means/            # *.py and *.sql_in files form source
-            kmeans.sql_in
-            test/
-                test.sql_in
         prob/
             student.sql_in
+            test/
+                student.sql_in
         ...
 
     madpack/
@@ -98,25 +105,26 @@ madlib/
 
     ports/                  # port dependent code and configuration
         greenplum/
+            config/
+                Methods.yml
             lib/
                 libmad_greenplum.so       # MADlib connector library
-            modules/
+            modules/            # Platform-dependent sources ("advanced"-SQL files, preprocessed Python files)
                 regress/
                     linear.sql_in
                     logistic.py
                     logistic.sql_in
                 ...
-            config/
-                Methods.yml
         postgres/
+            config/
+            lib/
             madpack/
                 pygresql/           # PygreSQL (requires build phase)
                     __init__.py
                     _pg.so              
                     pg.py
                     pgdb.py
-        ...
-
+            modules/
         ...
 ```
 
