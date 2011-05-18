@@ -28,7 +28,8 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
    cd $MADLIB_SRC
    ./configure
    cd build/
-   # If you are using ROOT account next command can be omitted and MADlib will be installed in the default directory.
+   # If you are using ROOT account next command can be omitted 
+   and MADlib will be installed in the default directory.
    cmake -DCMAKE_INSTALL_PREFIX=$HOME/madlib ../src 
    # 
    make
