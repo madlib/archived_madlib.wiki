@@ -9,11 +9,11 @@ Software required before installing MADlib:
 
 These instructions assume your database is installed in `$GPHOME`, and you have sudo access to the database installation user account (default: `gpadmin`).
 
-## Installation from Binaries:
+## Installing from Binaries:
 
 ..coming soon!
 
-## Installation from Source:
+## Installing from Source:
 
 1. Login to the master node using `gpadmin` account and set Greenplum environment:
 ```
