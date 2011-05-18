@@ -23,7 +23,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 2. Download the latest MADlib source code from Beta or Master branch: https://github.com/madlib/madlib/zipball/master. Unzip it to any location. Let's call it `$MADLIB_SRC`.
 
 3. Build MADlib package. 
-   **Note!**: by default MADlib installs is `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
+<br>**NOTE!**: by default MADlib installs is `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
 ```bash
    cd $MADLIB_SRC
    ./configure
