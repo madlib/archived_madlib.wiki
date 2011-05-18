@@ -15,18 +15,15 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 
 ## Installation from Source:
 
-* Login to the master node using `gpadmin` account and set Greenplum environment:
+1. Login to the master node using `gpadmin` account and set Greenplum environment:
+```bash
+   . $GPHOME/greenplum_path.sh
+```
 
-  ```bash
-  . $GPHOME/greenplum_path.sh
-  ```
+2. Download the latest MADlib source code from Beta or Master branch: https://github.com/madlib/madlib/zipball/master. Unzip it to any location. Let's call it `$MADLIB_SRC`.
 
-* Download the latest MADlib source code from Beta or Master branch: https://github.com/madlib/madlib/zipball/master. Unzip it to any location. Let's call it `$MADLIB_SRC`.
-
-* Build MADlib package. 
-
-  **Note!**: by default MADlib installs is `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
-
+3. Build MADlib package. 
+   **Note!**: by default MADlib installs is `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
 ```bash
    cd $MADLIB_SRC
    ./configure
@@ -36,24 +33,12 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
    make install
 ```
 
-* To install MADlib objects into a database schema:
-
-Let's say you want to install MADlib objects into database DBTEST running on LOCALHOST port 5432 as user GPADMIN into the  default schema.
-
+4. To install MADlib objects into a database schema (example db connection: host=localhost:5432, db=testdb, user=gpadmin):
 ```bash
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
 ``` 
 
-* To uninstall MADlib objects from a database schema:
-
-  **Warning!**: This step will drop the designated schema and all other database objects dependent on it.
-
-```bash
-   $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb uninstall
-``` 
-
-* To check the version of your MADlib tools and database objects run:
-
+5. To check the version of your MADlib tools and database objects run:
 ```bash
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb version
 ``` 
