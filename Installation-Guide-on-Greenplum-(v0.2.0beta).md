@@ -23,13 +23,13 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 2. Download the latest MADlib source code from Beta or Master branch: https://github.com/madlib/madlib/zipball/master. Unzip it to any location. Let's call it `$MADLIB_SRC`.
 
 3. Build MADlib package. 
-<br>**NOTE!**: by default MADlib installs is `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
+<br>**NOTE!**: by default MADlib installs in `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
 ```bash
    cd $MADLIB_SRC
    ./configure
    cd build/
    # If you are using ROOT account next command can be omitted 
-   # and MADlib will be installed in the default directory.
+   # and MADlib will be installed in the default directory (/usr/local/madlib).
    cmake -DCMAKE_INSTALL_PREFIX=$HOME/madlib ../src 
    # 
    make
