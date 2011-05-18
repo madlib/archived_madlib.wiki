@@ -16,7 +16,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 ## Installation from Source:
 
 1. Login to the master node using `gpadmin` account and set Greenplum environment:
-```bash
+```
    . $GPHOME/greenplum_path.sh
 ```
 
@@ -24,7 +24,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 
 3. Build MADlib package. 
 <br>**NOTE!**: by default MADlib installs in `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
-```bash
+```
    cd $MADLIB_SRC
    ./configure
    cd build/
@@ -38,13 +38,13 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 
 4. To install MADlib objects into a database schema (example db connection: host=localhost:5432, db=testdb, user=gpadmin):
 <br>
-```bash
+```
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
 ``` 
 
 5. To check the version of your MADlib tools and database objects run:
 <br>
-```bash
+```
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb version
 ``` 
 
