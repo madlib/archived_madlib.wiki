@@ -28,17 +28,21 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
    cd $MADLIB_SRC
    ./configure
    cd build/
-   cmake -DCMAKE_INSTALL_PREFIX=$HOME/madlib ../src # If you use root account this step can be omitted.
+   # If you are using ROOT account next command can be omitted.
+   cmake -DCMAKE_INSTALL_PREFIX=$HOME/madlib ../src 
+   # 
    make
    make install
 ```
 
 4. To install MADlib objects into a database schema (example db connection: host=localhost:5432, db=testdb, user=gpadmin):
+<br>
 ```bash
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
 ``` 
 
 5. To check the version of your MADlib tools and database objects run:
+<br>
 ```bash
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb version
 ``` 
