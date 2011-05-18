@@ -25,7 +25,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 
 * Build MADlib package. 
 
-  Note!: by default MADlib installs is `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
+  **Note!**: by default MADlib installs is `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
 
 ```
    cd $MADLIB_SRC
@@ -45,7 +45,8 @@ Let's say you want to install MADlib objects into database DBTEST running on LOC
 ``` 
 
 * To uninstall MADlib objects from a database schema:
-!WARNING: This step will drop the designated schema and all other database objects dependent on it.
+
+  **!WARNING**: This step will drop the designated schema and all other database objects dependent on it.
 
 ```bash
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb uninstall
