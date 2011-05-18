@@ -46,7 +46,7 @@ Let's say you want to install MADlib objects into database DBTEST running on LOC
 
 * To uninstall MADlib objects from a database schema:
 
-  **WARNING!**: This step will drop the designated schema and all other database objects dependent on it.
+  **Warning!**: This step will drop the designated schema and all other database objects dependent on it.
 
 ```bash
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb uninstall
