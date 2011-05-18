@@ -17,7 +17,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 
 * Login to the master node using `gpadmin` account and set Greenplum environment:
 
-  ```
+  ```bash
   . $GPHOME/greenplum_path.sh
   ```
 
@@ -27,7 +27,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 
   **Note!**: by default MADlib installs is `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, say $HOME/madlib. 
 
-```
+```bash
    cd $MADLIB_SRC
    ./configure
    cd build/
@@ -38,7 +38,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
 
 * To install MADlib objects into a database schema:
 
-Let's say you want to install MADlib objects into database DBTEST running on LOCALHOST port 5432 as user GPADMIN into the  default schema (madlib).
+Let's say you want to install MADlib objects into database DBTEST running on LOCALHOST port 5432 as user GPADMIN into the  default schema.
 
 ```bash
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
@@ -46,7 +46,7 @@ Let's say you want to install MADlib objects into database DBTEST running on LOC
 
 * To uninstall MADlib objects from a database schema:
 
-  **!WARNING**: This step will drop the designated schema and all other database objects dependent on it.
+  **WARNING!**: This step will drop the designated schema and all other database objects dependent on it.
 
 ```bash
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb uninstall
