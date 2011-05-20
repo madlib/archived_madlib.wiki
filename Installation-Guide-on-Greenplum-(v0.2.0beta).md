@@ -34,7 +34,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
    make install
 ```
 
-4. Push MADlib package to the segment nodes using Greenplum parallel utilities:
+4. Push MADlib package to the segment nodes using Greenplum database utilities:
 ```
    cd $HOME
    tar -cvf ./madlib.tar ./madlib
