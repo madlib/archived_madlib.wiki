@@ -46,7 +46,7 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
    EOF
 ```
 
-5. To install MADlib objects into a database schema (example db connection: host=localhost:5432, db=testdb, user=gpadmin):
+5. To install MADlib objects into a database schema (for example: host=localhost:5432, db=testdb, user=gpadmin) run:
 <br>```
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
 ``` 
