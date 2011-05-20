@@ -73,7 +73,7 @@
 ### v0.1.0alpha:
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th><th>Works with the New Installer</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th><th>ew Installer: in progress / done<</th></tr>
 <tr align='center'><td>bayes</td><td>Naive-Bayes Classification</td>
 <td>Florian S.</td>
 <td><input type="checkbox" disabled checked /></td>
