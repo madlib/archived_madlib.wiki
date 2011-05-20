@@ -3,7 +3,6 @@
 ### For Users:
 
 * [[Installation Guide on Greenplum (v0.1.0alpha)|Installation Guide (Greenplum)]]
-* [[Installation Guide on Greenplum (master branch)|Installation Guide on Greenplum (v0.2.0beta)]]
 * [[Installation Guide on PostgreSQL (v0.1.0alpha)|Installation Guide (PostgreSQL)]]
 * [[User Documentation|http://doc.madlib.net]]
 * [[Best Practices (COMING SOON)|Best Practices]]
@@ -12,6 +11,7 @@
 
 ### For Developers:
 
+* [[Installation Guide on Greenplum (master branch)|Installation Guide on Greenplum (v0.2.0beta)]]
 * [[Contribution Guide]]
 * [[Module Anatomy|MADlib Module Anatomy]]
 * [[Coding Patterns & Best Practices (COMING SOON)|Coding Patterns & Best Practices Guide]]
