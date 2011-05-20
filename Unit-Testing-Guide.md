@@ -1,5 +1,9 @@
-## Testing C Code
-* Also test with `g++` which gives more prudent warnings than the C compiler invoked by `gcc`
-  * Use at least `-01` because optimization is needed to find certain types of issues such as uninitialized variables
-  * For a list of warning options, see [[http://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html]]
-  * `g++ -Wall -Wconversion`
+## Unit Test Scripts
+
+Unit test scripts are executed by `madpack ... install-check` command. They should perform a series of tests on some of the functions of a MADlib module. These scripts should be located in a specific directory and adhere to the following rules:
+
+* Location: `./modules/<module_name>/test/`
+* There can be any number of the test scripts, but their execution order will be random and can not be assumed.
+* File names are irrelevant, but the extension should be **sql_in**, e.g. `any_name.sql_in`.
+* On successful execution each script should output the following string: "<PASS>"
+* When the test script finds a problem it should output the following string: "<FAIL>"
