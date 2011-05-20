@@ -9,7 +9,7 @@ Unit test scripts are executed by `madpack ... install-check` command. They shou
   * If any ERROR condition is encountered the run will stop and the result will be considered as 'FAIL'
   * If no ERROR condition occurred and the logfile does exist the result will be 'PASS'
   * In any other cases the result will be 'ERROR'
-* When comparing some results to a known values there may be a need for a user defined error condition. This can be achieved by using `RAISE EXCEPTION` clause in a pl/pgsql block. Example:
+* When comparing some test results to known values there may be a need for a user defined error condition. This can be achieved by using `RAISE EXCEPTION` clause in a pl/pgsql block. Example:
 ```sql
 CREATE OR REPLACE FUNCTION test_madlib_module() RETURNS void AS
 $$
