@@ -39,9 +39,4 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
 ``` 
 
-5. To check the version of your MADlib tools and database objects run:
-<br>```
-   $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb version
-``` 
-
 * Done. Visit [MADlib User Documentation](http://doc.madlib.net) for more info about MADlib functions.
