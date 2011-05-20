@@ -5,5 +5,5 @@ Unit test scripts are executed by `madpack ... install-check` command. They shou
 * Location: `./modules/<module_name>/test/`
 * There can be any number of the test scripts, but their execution order will be random and can not be assumed.
 * File names are irrelevant, but the extension should be **sql_in**, e.g. `any_name.sql_in`.
-* On successful execution each script should output the following string: "<PASS>"
-* When the test script finds a problem it should output the following string: "<FAIL>"
+* On successful execution each script should output the following string: `<<PASS>>` including `<<` and `>>`
+* When the test script finds a problem it should output the following string: `<<FAIL>>` including `<<` and `>>`
