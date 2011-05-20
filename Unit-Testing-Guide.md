@@ -5,9 +5,11 @@ Unit test scripts are executed by `madpack ... install-check` command. They shou
 * Location: `./modules/<module_name>/test/`
 * There can be any number of the test scripts, but their execution order may be random and can not be assumed.
 * File names are irrelevant, but the extension should be **sql_in**, e.g. `any_name.sql_in`.
+* Use MADLIB_SCHEMA as the placeholder for the actual schema name (as with other SQL_INs).
+* When writing your script, do not create objects in public schema in order to avoid name clashes. Use MADLIB_SCHEMA.
 * The execution outcomes:
   * If any ERROR condition is encountered the run will stop and the result will be considered as 'FAIL'
-  * If no ERROR condition occurred and the logfile does exist the result will be 'PASS'
+  * If no ERROR condition occurres and the logfile does exist the result will be 'PASS'
   * In any other cases the result will be 'ERROR'
 * When comparing some test results to known values there may be a need for a user defined error condition. This can be achieved by using `RAISE EXCEPTION` clause in a pl/pgsql block. Example:
 ```sql
