@@ -3,7 +3,23 @@
 Unit test scripts are executed by `madpack ... install-check` command. They should perform a series of tests on some of the functions of a MADlib module. These scripts should be located in a specific directory and adhere to the following rules:
 
 * Location: `./modules/<module_name>/test/`
-* There can be any number of the test scripts, but their execution order will be random and can not be assumed.
+* There can be any number of the test scripts, but their execution order may be random and can not be assumed.
 * File names are irrelevant, but the extension should be **sql_in**, e.g. `any_name.sql_in`.
-* On successful execution each script should output the following string: `<<PASS>>` including `<<` and `>>`
-* When the test script finds a problem it should output the following string: `<<FAIL>>` including `<<` and `>>`
+* The execution outcomes:
+  * If any ERROR condition is encountered the run will stop and the result will be considered as 'FAIL'
+  * If no ERROR condition occurred and the logfile does exist the result will be 'PASS'
+  * In any other cases the result will be 'ERROR'
+* When comparing some results to a known values there may be a need for a user defined error condition. This can be achieved by using `RAISE EXCEPTION` clause in a pl/pgsql block. Example:
+```sql
+CREATE OR REPLACE FUNCTION test_madlib_module() RETURNS void AS
+$$
+DECLARE
+    c INT;
+BEGIN
+    SELECT INTO c count(*) FROM pg_class;
+    IF c > 0 THEN
+        RAISE EXCEPTION 'Invalid record count (%)', c; 
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+```
