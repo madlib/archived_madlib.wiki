@@ -34,7 +34,19 @@ These instructions assume your database is installed in `$GPHOME`, and you have 
    make install
 ```
 
-4. To install MADlib objects into a database schema (example db connection: host=localhost:5432, db=testdb, user=gpadmin):
+4. Push MADlib package to the segment nodes using Greenplum parallel utilities:
+```
+   cd $HOME
+   tar -cvf ./madlib.tar ./madlib
+   gpscp -f seg_host_file ./madlib.tar =:$HOME
+   gpssh -f seg_host_file << EOF
+cd $HOME
+tar -xvf ./madlib.tar
+rm -f ./madlib.tar
+EOF
+```
+
+5. To install MADlib objects into a database schema (example db connection: host=localhost:5432, db=testdb, user=gpadmin):
 <br>```
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
 ``` 
