@@ -31,10 +31,11 @@
 ### v0.2.0beta:
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th><th>Works with the New Installer</th></tr>
 <tr align='center'><td>array-ops</td><td>Array Operators</td>
 <td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
@@ -47,10 +48,12 @@
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>conjugate-gradient</td><td>Conjugate Gradient</td>
 <td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
@@ -63,18 +66,20 @@
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 </table>
 
 ### v0.1.0alpha:
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th><th>Works with the New Installer</th></tr>
 <tr align='center'><td>bayes</td><td>Naive-Bayes Classification</td>
 <td>Florian S.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
@@ -85,12 +90,14 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>kernel-machines</td><td>Support Vector Machines</td>
 <td>KeeSiong N.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
@@ -101,12 +108,14 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>quantile</td><td>Quantile</td>
 <td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
@@ -117,12 +126,14 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>sketch</td><td>Sketch-based Estimators</td>
 <td>Joe H.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
@@ -133,12 +144,14 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>svec</td><td>Sparse Vectors</td>
 <td>KeeSiong N.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled checked /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
