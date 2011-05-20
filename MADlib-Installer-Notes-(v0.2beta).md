@@ -1,4 +1,4 @@
-* [[MADlib Installer Guide (v0.1alpha)]]
+* [[MADlib Installer Notes (v0.1alpha)]]
 
 ## Contents:
 1. Overview 
