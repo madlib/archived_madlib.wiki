@@ -90,7 +90,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /> / <input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>kernel-machines</td><td>Support Vector Machines</td>
 <td>KeeSiong N.</td>
