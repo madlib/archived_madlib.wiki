@@ -6,6 +6,7 @@ Software required before installing MADlib:
   * Mac OSX : lapack comes preinstalled (as part of the Accelerate framework)
   * RedHat/CentOS : lapack comes with with the lapack-devel package 
   * Solaris : lapack comes with the Oracle Performance Studio
+* cmake 2.6.3 or higher
 
 These instructions assume your database is installed in `$GPHOME`, and you have sudo access to the database installation user account (default: `gpadmin`).
 
