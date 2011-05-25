@@ -26,6 +26,15 @@
 <td><input type="checkbox" disabled  /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
+<tr align='center'><td>prob</td><td>Probability Distribution Functions</td>
+<td>Florian S.</td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
+
 </table>
 
 ### v0.2.0beta:
@@ -126,7 +135,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled checked/></td>
 </tr>
 <tr align='center'><td>sketch</td><td>Sketch-based Estimators</td>
 <td>Joe H.</td>
