@@ -48,7 +48,7 @@
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /> / <input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>decision-tree</td><td>Decision Tree</td>
 <td>Eugene F.</td>
