@@ -41,7 +41,7 @@
 
 <table border="2">
 <tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th><th>New Installer: in progress / install-check </th></tr>
-<tr align='center'><td>array-ops</td><td>Array Operators</td>
+<tr align='center'><td>array_ops</td><td>Array Operators</td>
 <td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
