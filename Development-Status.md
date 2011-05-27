@@ -59,14 +59,14 @@
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /> / <input type="checkbox" disabled /></td>
 </tr>
-<tr align='center'><td>conjugate-gradient</td><td>Conjugate Gradient</td>
+<tr align='center'><td>conjugate_gradient</td><td>Conjugate Gradient</td>
 <td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /> / <input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked/> / <input type="checkbox" disabled checked/></td>
 </tr>
 <tr align='center'><td>plda</td><td>Parallel LDA</td>
 <td>Kee Siong Ng</td>
