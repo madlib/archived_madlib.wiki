@@ -3,8 +3,8 @@
 ### For Users:
 
 * [[Installation Guide on Greenplum (v0.1.0alpha)|Installation Guide (Greenplum)]]
-* [[Installation Guide (master branch)|Installation Guide (v0.2beta)]]
 * [[Installation Guide on PostgreSQL (v0.1.0alpha)|Installation Guide (PostgreSQL)]]
+* [[Installation Guide (master branch)|Installation Guide (v0.2beta)]]
 * [[User Documentation|http://doc.madlib.net]]
 * [[Platform Tips]]
 * [[Bug Reporting]]
