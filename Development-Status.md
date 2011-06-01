@@ -108,7 +108,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled checked /></td>
 </tr>
 <tr align='center'><td>profile</td><td>Sketch-based Profile</td>
 <td>Joe H.</td>
@@ -126,7 +126,7 @@
 <td><input type="checkbox" disabled checked /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled /> / <input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>regress</td><td>Linear & Logistic Regression</td>
 <td>Florian S.</td>
