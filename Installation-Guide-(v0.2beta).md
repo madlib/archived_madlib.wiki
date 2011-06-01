@@ -1,7 +1,7 @@
 ## Prerequisites:
 Software required before installing MADlib:
 
-* Greenplum Database 3.3 or later OR PostgreSQL 8.4 or later
+* Greenplum Database 3.3 (or later) OR PostgreSQL 8.4 (or later)
 * LAPACK library and header files (http://www.netlib.org/lapack/):
   * Mac OSX : lapack comes preinstalled (as part of the Accelerate framework)
   * RedHat/CentOS : lapack comes with with the lapack-devel package 
@@ -32,7 +32,7 @@ Software required before installing MADlib:
    cd $MADLIB_SOURCE
    # ./configure is a wrapper around cmake. As such, you can supply CMake arguments, e.g.:
    # a custom location for your database:
-   # ./configure -DCMAKE_PREFIX_PATH=/Library/PostgreSQL/9.0/include
+   # ./configure -DCMAKE_PREFIX_PATH=/Library/PostgreSQL/9.0/
    # a custom installation directory:
    # ./configure -DCMAKE_INSTALL_PREFIX=$HOME/madlib
    ./configure
