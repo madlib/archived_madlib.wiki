@@ -75,7 +75,7 @@
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked /> / <input type="checkbox" disabled checked /></td>
 </tr>
 </table>
 
