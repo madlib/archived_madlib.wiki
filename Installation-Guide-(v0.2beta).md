@@ -63,7 +63,7 @@ Software required before installing MADlib:
 ```
 
 6. To confirm your installation was correct you can run the install check command, e.g. for Greenplum:
-```
+<br><br>```
    $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install-check
 ```
 
