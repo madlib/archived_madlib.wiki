@@ -12,13 +12,12 @@
 ### For Developers:
 
 * [[Contribution Guide]]
-* [[Module Anatomy|MADlib Module Anatomy]]
-* [[Coding Patterns & Best Practices (COMING SOON)|Coding Patterns & Best Practices Guide]]
+* [[Anatomy of a MADlib Module|MADlib Module Anatomy]]
 * [[SQL API Guide]]
-* [[Documentation (NEEDS REVIEW)|Documentation Guide (Doxygen)]]
+* [[Documentation Guide (NEEDS REVIEW)|Documentation Guide (Doxygen)]]
 * [[Unit Tests Guide|Unit Testing Guide]]
+* [[MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
 * [[MADlib Installer Notes (v0.2beta)]]
-* [[The MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
 * [[Directory Tree Definitions]]
 
 ### Current Status:
