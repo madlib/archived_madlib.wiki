@@ -16,7 +16,7 @@
 * [[Coding Patterns & Best Practices (COMING SOON)|Coding Patterns & Best Practices Guide]]
 * [[SQL API Guide]]
 * [[Documentation (NEEDS REVIEW)|Documentation Guide (Doxygen)]]
-* [[Unit Tests|Unit Testing Guide]]
+* [[Unit Tests Guide|Unit Testing Guide]]
 * [[MADlib Installer Notes (v0.2beta)]]
 * [[The MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
 * [[Directory Tree Definitions]]
