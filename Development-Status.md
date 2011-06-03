@@ -74,7 +74,7 @@
 ### v0.1.0alpha:
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Func Test</th><th>Perf Test</th><th>New Installer: in progress / install-check </th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Func Testing</th><th>Perf Testing</th><th>New Installer: in progress / install-check </th></tr>
 <tr align='center'><td>bayes</td><td>Naive-Bayes Classification</td>
 <td>Florian S.</td>
 <td><input type="checkbox" disabled checked /></td>
