@@ -38,3 +38,4 @@ $$ LANGUAGE plpgsql;
   * If any ERROR condition is encountered the run will stop and the result will be considered as 'FAIL'
   * If no ERROR condition occurres and the logfile does exist the result will be 'PASS'
   * In any other cases the result will be 'ERROR'
+* Make sure your test scripts are comprehensive and try each and every UDF/UDA in your module.
