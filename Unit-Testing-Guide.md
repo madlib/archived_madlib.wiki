@@ -20,10 +20,6 @@ set search_path=madlib_installcheck,MADLIB_SCHEMA,public;
 -- Cleanup
 DROP SCHEMA IF EXISTS madlib_installcheck CASCADE;
 ```
-* Test execution results:
-  * If any ERROR condition is encountered the run will stop and the result will be considered as 'FAIL'
-  * If no ERROR condition occurres and the logfile does exist the result will be 'PASS'
-  * In any other cases the result will be 'ERROR'
 * When comparing some test results to known values there may be a need for a user defined error condition. This can be achieved by using `RAISE EXCEPTION` clause in a pl/pgsql block. Example:
 ```sql
 CREATE OR REPLACE FUNCTION test_madlib_module() RETURNS void AS
@@ -38,3 +34,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
+* Test execution results:
+  * If any ERROR condition is encountered the run will stop and the result will be considered as 'FAIL'
+  * If no ERROR condition occurres and the logfile does exist the result will be 'PASS'
+  * In any other cases the result will be 'ERROR'
