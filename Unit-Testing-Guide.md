@@ -5,8 +5,21 @@ Unit test scripts are executed by `madpack ... install-check` command. They shou
 * Location: `./modules/<module_name>/test/`
 * There can be any number of the test scripts, but their execution order may be random and can not be assumed.
 * File names are irrelevant, but the extension should be **sql_in**, e.g. `any_name.sql_in`.
-* Use MADLIB_SCHEMA as the placeholder for the actual schema name (as with other SQL_INs).
-* When writing your script, do not create objects in public or any other schemas in order to avoid name clashes. Use MADLIB_SCHEMA.
+* Use MADLIB_SCHEMA as the placeholder for the actual schema name (as in other SQL_IN files).
+* When writing your script, do not create objects in public or any other schemas in order to avoid name clashes. Use the following patter:
+```sql
+-- Setup
+SET client_min_messages=warning;
+DROP SCHEMA IF EXISTS madlib_installcheck CASCADE;
+CREATE SCHEMA madlib_installcheck;
+set search_path=madlib_installcheck,MADLIB_SCHEMA,public;
+
+-- Test
+-- <your test code>
+
+-- Cleanup
+DROP SCHEMA IF EXISTS madlib_installcheck CASCADE;
+```
 * The execution outcomes:
   * If any ERROR condition is encountered the run will stop and the result will be considered as 'FAIL'
   * If no ERROR condition occurres and the logfile does exist the result will be 'PASS'
