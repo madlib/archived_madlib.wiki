@@ -5,7 +5,7 @@ Unit test scripts are executed by `madpack ... install-check` command. They shou
 * Location: `./modules/<module_name>/test/`
 * There can be any number of the test scripts, but their execution order may be random and can not be assumed.
 * File names are irrelevant, but the extension should be **sql_in**, e.g. `any_name.sql_in`.
-* Use MADLIB_SCHEMA as the placeholder for the actual schema name (as in other SQL_IN files).
+* Use MADLIB_SCHEMA as the placeholder for the schema name of MADlib objetcs (as in other SQL_IN files).
 * When writing your script, do not create objects in public or any other schemas in order to avoid name clashes. Use the following pattern:
 ```sql
 -- Setup
