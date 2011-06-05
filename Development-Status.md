@@ -1,12 +1,10 @@
 ### Future release:
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Code Review</th><th>Doc</th><th>Unit Test</th><th>Perf Test</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Func Testing</th><th>Perf Testing</th></tr>
 <tr align='center'><td>assoc-rules</td><td>Association Rules</td>
 <td>Noelle S.</td>
 <td><input type="checkbox" disabled /></td>
-<td><input type="checkbox" disabled  /></td>
-<td><input type="checkbox" disabled  /></td>
 <td><input type="checkbox" disabled  /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
