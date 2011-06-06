@@ -27,14 +27,14 @@ Software required before installing MADlib:
 2. Download the latest MADlib source code from Beta or Master branch: https://github.com/madlib/madlib/zipball/master. Unzip it to any location (let's call it `$MADLIB_SOURCE`).
 
 3. Build MADlib package. 
-<br><br>**NOTE**: by default MADlib installs in `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory, let's say $HOME/madlib: 
+<br><br>**NOTE**: by default MADlib installs in `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory (let's call it `$MADLIB_TARGET`): 
 ```
    cd $MADLIB_SOURCE
    # ./configure is a wrapper around cmake. As such, you can supply CMake arguments, e.g.:
    # a custom location for your database:
    # ./configure -DCMAKE_PREFIX_PATH=/Library/PostgreSQL/9.0/
    # a custom installation directory:
-   # ./configure -DCMAKE_INSTALL_PREFIX=$HOME/madlib
+   # ./configure -DCMAKE_INSTALL_PREFIX=$MADLIB_TARGET
    ./configure
    cd build/
    make install
@@ -55,11 +55,11 @@ Software required before installing MADlib:
 5. To install MADlib objects into a database schema (for example: host=localhost:5432, db=testdb, user=gpadmin) run:
 <br><br>   * **Greenplum**: 
 ```
-   $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
+   $MADLIB_TARGET/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
 ```
 <br>   * **PostgreSQL**: 
 ```
-   $HOME/madlib/bin/madpack -p postgres -c postgres@localhost:5432/testdb install
+   $MADLIB_TARGET/madlib/bin/madpack -p postgres -c postgres@localhost:5432/testdb install
 ```
 
 6. To confirm your installation was correct you can run the install check command, e.g. for Greenplum:
