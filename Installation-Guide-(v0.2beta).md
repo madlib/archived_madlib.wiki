@@ -12,7 +12,7 @@
 
 ## Installing from Source:
 
-* Prerequisites: cmake 2.6.3 or higher
+**Required before installing from source:** cmake 2.6.3 or higher
 
 1. Source your database environment:
 <br><br>   * **Greenplum**: Login to the master node using `gpadmin` account and set Greenplum environment:
