@@ -64,7 +64,7 @@
 
 6. To confirm your installation was correct you can run the install check command, e.g. for Greenplum:
 <br><br>```
-   $HOME/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install-check
+   $MADLIB_TARGET/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install-check
 ```
 
 * Done. Visit [MADlib User Documentation](http://doc.madlib.net) for more info about MADlib functions.
