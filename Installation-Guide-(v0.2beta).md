@@ -1,18 +1,18 @@
-## Prerequisites:
-Software required before installing MADlib:
+## Prerequisites for MADlib:
 
 * Greenplum Database 3.3 (or later) OR PostgreSQL 8.4 (or later)
 * LAPACK library and header files (http://www.netlib.org/lapack/):
   * Mac OSX : lapack comes preinstalled (as part of the Accelerate framework)
   * RedHat/CentOS : lapack comes with with the lapack-devel package 
   * Solaris : lapack comes with the Oracle Performance Studio
-* cmake 2.6.3 or higher
 
 ## Installing from Binaries:
 
 ..coming soon!
 
 ## Installing from Source:
+
+* Prerequisites: recmake 2.6.3 or higher
 
 1. Source your database environment:
 <br><br>   * **Greenplum**: Login to the master node using `gpadmin` account and set Greenplum environment:
