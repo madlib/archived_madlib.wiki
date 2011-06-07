@@ -144,12 +144,12 @@ select mregr_coef(price, array[1, bedroom, bath, size]) from houses;
  {27923.4,-35524.8,2269.34,130.794}
 ```
 
-* Returning results ([[Count-Min Sketch|http://doc.madlib.net/group__grp__countmin.html]]):
+* Returning results ([[FM Sketch|http://doc.madlib.net/group__grp__fmsketch.html]]):
 ```sql
-SELECT madlib.cmsketch_count(pronargs, 3) FROM pg_proc;  
- cmsketch_count 
-----------------
-            290
+SELECT madlib.fmsketch_dcount(pronargs) FROM pg_proc;  
+ fmsketch_dcount 
+-----------------
+              10
 ```
 
 **Note**: If it turns out that a large user population would prefer to have the model output saved in a table, you can add optional parameters as described in the following section.
