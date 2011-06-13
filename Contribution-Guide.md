@@ -39,6 +39,7 @@ And remember about:
 
 ## Step 5: Send pull-request
 * Done with coding? Follow this:
+  * Test build/install/execution on your side.
   * Create a pull-request from your forked repository. Get some help on pull-requests [[here|http://help.github.com/pull-requests/]].
   * Create a JIRA Task (subject: "pull request") and explain the details: [[http://jira.madlib.net/]]   
   * Put the github pull request link into the JIRA. If you know who would be the best reviewer assigne the JIRA to that person. Otherwise don't worry.
