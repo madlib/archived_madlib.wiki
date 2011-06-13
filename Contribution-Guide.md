@@ -38,7 +38,7 @@ And remember about:
 * Comprehensive unit tests: [[Unit Testing Guide (NEEDS REVIEW)|Unit Testing Guide]] 
 
 ## Step 5: Send pull-request
-Done with coding? Follow this:
+Done with coding? Follow this to get your code checked-in:
 
 * Test build/install/execution on your side. 
 * Create a pull-request from your forked repository. 
