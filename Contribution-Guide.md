@@ -38,7 +38,8 @@ And remember about:
 * Comprehensive unit tests: [[Unit Testing Guide (NEEDS REVIEW)|Unit Testing Guide]] 
 
 ## Step 5: Send pull-request
-* Done with coding? 
-  * Make a pull-request from your forked repository. Get some help on pull-requests [[here|http://help.github.com/pull-requests/]].
-* This will generate an email to project committers. 
-* Someone will review your changes and merge them into MADlib master repository.
+* Done with coding? Follow this:
+  * Create a pull-request from your forked repository. Get some help on pull-requests [[here|http://help.github.com/pull-requests/]].
+  * Create a JIRA Task (subject: "pull request") and explain the details. Also: put the github pull request link into the JIRA. If you know who would be the best reviewer assigne the JIRA to that person. Otherwise don't worry.
+  * Code comments are easy to add on Github. JIRA better serves as a high level log tracker.
+  * Once the code is merged - Github pull request closes automagically, JIRA must be closed manually.
