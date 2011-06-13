@@ -40,7 +40,7 @@
    make install
 ```
 
-4. **Greenplum Only**: Push MADlib package to the segment nodes using Greenplum database utilities:
+4. **Greenplum multi-node cluster only**: Push MADlib package to the segment nodes using Greenplum database utilities:
 ```
    cd $HOME
    tar -cvf ./madlib.tar ./madlib
