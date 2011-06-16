@@ -11,7 +11,7 @@
 
 ### Main Branch (v0.2beta):
 * [[Installation Guide | Installation Guide (v0.2beta)]]
-* [[User Documentation | http://doc.madlib.net]]
+* [[User Documentation | http://doc-main.madlib.net]]
 * [[Bug Reporting]]
 
 ## For Developers:
