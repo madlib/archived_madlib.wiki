@@ -1,23 +1,21 @@
+
 ## Welcome to MADlib Wiki!
 
-### For Users:
+## Users:
 
-**v0.1alpha:**
-
+### v0.1alpha:
 * [[Installation Guide on Greenplum | Installation Guide on Greenplum (v0.1.0alpha)]]
 * [[Installation Guide on PostgreSQL | Installation Guide on PostgreSQL (v0.1.0alpha)]]
 * [[User Documentation|http://doc.madlib.net]]
 * [[Platform Tips |Platform-Tips--(v0.1.0alpha)]]
 * [[Bug Reporting]]
 
-**Main Branch (v0.2beta):**
-
+### Main Branch (v0.2beta):
 * [[Installation Guide | Installation Guide (v0.2beta)]]
 * [[User Documentation | http://doc.madlib.net]]
 * [[Bug Reporting]]
 
-### For Developers:
-
+## Developers:
 * [[Contribution Guide]]
 * [[Anatomy of a MADlib Module|MADlib Module Anatomy]]
 * [[SQL API Guide]]
@@ -27,14 +25,12 @@
 * [[MADlib Installer Notes (v0.2beta)]]
 * [[Directory Tree Definitions]]
 
-### Current Status:
-
+## Current Status:
 * [[Development Status|Development Status]]
 * [[Supported Platforms]]
 * [[3rd Party Code]]
 
-### General Info:
-
+## General Info:
 * [[Proposed Methods|Proposed Methods]] 
 * [[Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
