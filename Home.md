@@ -1,7 +1,6 @@
-
 ## Welcome to MADlib Wiki!
 
-## Users:
+## For Users:
 
 ### v0.1alpha:
 * [[Installation Guide on Greenplum | Installation Guide on Greenplum (v0.1.0alpha)]]
@@ -15,7 +14,7 @@
 * [[User Documentation | http://doc.madlib.net]]
 * [[Bug Reporting]]
 
-## Developers:
+## For Developers:
 * [[Contribution Guide]]
 * [[Anatomy of a MADlib Module|MADlib Module Anatomy]]
 * [[SQL API Guide]]
