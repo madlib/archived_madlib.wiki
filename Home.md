@@ -15,6 +15,8 @@
 * [[Bug Reporting]]
 
 ## For Developers:
+
+### Guides:
 * [[Contribution Guide]]
 * [[Anatomy of a MADlib Module|MADlib Module Anatomy]]
 * [[SQL API Guide]]
@@ -24,12 +26,12 @@
 * [[MADlib Installer Notes (v0.2beta)]]
 * [[Directory Tree Definitions]]
 
-## Current Status:
+### Current Status:
 * [[Development Status|Development Status]]
 * [[Supported Platforms]]
 * [[3rd Party Code]]
 
-## General Info:
+### General Info:
 * [[Proposed Methods|Proposed Methods]] 
 * [[Automated Regression Tests]]
 * [[Semantic Versioning|http://semver.org]]
