@@ -2,11 +2,18 @@
 
 ### For Users:
 
-* [[Installation Guide on Greenplum (v0.1.0alpha)]]
-* [[Installation Guide on PostgreSQL (v0.1.0alpha)]]
-* [[Installation Guide (master branch)|Installation Guide (v0.2beta)]]
+**v0.1alpha:**
+
+* [[Installation Guide on Greenplum | Installation Guide on Greenplum (v0.1.0alpha)]]
+* [[Installation Guide on PostgreSQL | Installation Guide on PostgreSQL (v0.1.0alpha)]]
 * [[User Documentation|http://doc.madlib.net]]
-* [[Platform Tips]]
+* [[Platform Tips |Platform Tips (v0.1.0alpha)]]
+* [[Bug Reporting]]
+
+**Main Branch (v0.2beta):**
+
+* [[Installation Guide | Installation Guide (v0.2beta)]]
+* [[User Documentation | http://doc.madlib.net]]
 * [[Bug Reporting]]
 
 ### For Developers:
