@@ -5,6 +5,8 @@ The following note is not MADlib-specific, but nonetheless important to know.
  * For building against PostgreSQL, several "-devel" packages are needed:
     * openssl-devel
 
+ * For generating the RPM package, install the EPEL package python2.6-devel
+
 ## Solaris 5.10
 
 Requirements:
