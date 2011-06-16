@@ -1,3 +1,10 @@
+## RedHat/CentOS
+
+The following note is not MADlib-specific, but nonetheless important to know.
+
+ * For building against PostgreSQL, several "-devel" packages are needed:
+    * openssl-devel
+
 ## Solaris 5.10
 
 Requirements:
