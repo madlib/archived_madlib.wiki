@@ -1,9 +1,9 @@
 ## Prerequisites for MADlib:
 
-* Greenplum Database 3.3 (or later) OR PostgreSQL 8.4 (or later)
-* Python 2.6 or later:
-  * PostgreSQL: manual installation required 
-  * Greenplum: included with the DB 
+* Greenplum Database >= 3.3 or PostgreSQL >= 8.4 
+* Python >= 2.6 and PyGreSQL module:
+  * Greenplum: both come with the DB package
+  * PostgreSQL: must be installed manually
 * LAPACK library and header files (http://www.netlib.org/lapack/):
   * Mac OSX : lapack comes preinstalled (as part of the Accelerate framework)
   * RedHat/CentOS : lapack comes with with the lapack-devel package 
