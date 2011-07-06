@@ -50,11 +50,11 @@ madlib.nb_create_view(...)
 See the current function catalog for more examples.
 
 **General purpose routines** should be named without a reference to any module 
-and should be created inside the MADlib base module `madbase`. For example: 
+and should be created inside a general purpose MADlib modules (e.g. Array Operations). For example: 
 
  * Function returning the key of the row for which value is maximal: 
 ```sql
-madlib.__argmax (integer key, float8 value)
+madlib.argmax (integer key, float8 value)
 ```
 
 # 3. Functions and Languages    
@@ -236,7 +236,7 @@ INFO: Calculating goodness of fit...
 Parameter validation should be performed in each function to avoid any preventable errors.
 
 For **simple arguments (scalar, array)** sanity checks should be done by the author. 
-Some common parameters with known value domains should be validated using SQL domains, which should be defined in the `madbase` module for common use, for example:
+Some common parameters with known value domains should be validated using SQL domains, for general use, for example:
 
 * Percent
 ```sql
