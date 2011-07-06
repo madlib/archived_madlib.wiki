@@ -17,6 +17,7 @@
 ## For Developers:
 
 ### Guides:
+* [[Building MADlib from Source|Building-MADlib-from-Source]]
 * [[Contribution Guide]]
 * [[Anatomy of a MADlib Module|MADlib Module Anatomy]]
 * [[SQL API Guide]]
