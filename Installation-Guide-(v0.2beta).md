@@ -71,3 +71,17 @@
 ```
 
 * Done. Visit [MADlib User Documentation](http://doc.madlib.net) for more info about MADlib functions.
+
+## Running Multiple Versions:
+
+To install another MADlib package (of any version) on a system with an existing MADlib installation, follow these hints:
+
+1. When building from source: adjust `CMAKE_INSTALL_PREFIX` variable to a desired new location, e.g.:
+<br><br>`./configure -DCMAKE_INSTALL_PREFIX=$NEW_MADLIB_TARGET`
+
+2. When installing from binaries, e.g. from RPM: add `--relocate` parameter: 
+<br><br>`rpm -i MADlib-ver_XYZ.rpm --relocate /usr/local=/new/madlib/target`
+
+3. When installing database objects from any MADlib package:
+   * Source the proper database environment. 
+   * Call `madpack` installer from the $NEW_MADLIB_TARGET and point the connection string to the desired database/schema.
