@@ -1,4 +1,4 @@
-Data as of July 8th, 2011:
+As of July 8th, 2011:
 
 ### Future release:
 
@@ -44,7 +44,7 @@ Data as of July 8th, 2011:
 <tr align='center'><td>decision-tree</td><td>Decision Tree</td>
 <td>Eugene F.</td>
 <td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled checked/></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>conjugate_gradient</td><td>Conjugate Gradient</td>
