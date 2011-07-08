@@ -18,7 +18,7 @@ Single Node, Greenplum >= 4.0 or PostgreSQL >= 8.4
     -   Mac OS X: Double click on the installer package
     -   RedHat /CentOS Linux: Run the following as root:
 
-            yum install madlib-gpXX-pgXX-0.2.0beta-Linux.rpm --nogpgcheck
+            yum install $MADLIB_PACKAGE --nogpgcheck
    
 3.  Make sure the MADpack in-database registration utility (madack) will be able
     to locate your database installation:
@@ -44,7 +44,7 @@ Like single-node installation, except step 2: Run the following steps 2.1 and
 
 1.  Copy the installation package to the segment nodes:
    
-        gpscp -f seg_host_file $MADLIB_PACKAGE =:$(pwd)
+        gpscp -f seg_host_file $MADLIB_PACKAGE "=:$(pwd)"
    
 2.  Run the following as root to perform the installation on all nodes:
     
