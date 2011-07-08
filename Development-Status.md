@@ -3,17 +3,17 @@ As of July 8th, 2011:
 ### Future release:
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Func Testing</th><th>Perf Testing</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Developed</th><th>Func Tested</th><th>Perf Tested</th></tr>
 <tr align='center'><td>time-series</td><td>Time Series Analysis</td>
 <td>Brian D.</td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled  /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>viterbi-crf</td><td>Info Extraction using ViterbCRF</td>
 <td>JMH</td>
-<td><input type="checkbox" disabled checked /></td>
-<td><input type="checkbox" disabled  /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
 <tr align='center'><td>prob</td><td>Probability Distribution Functions</td>
@@ -28,7 +28,7 @@ As of July 8th, 2011:
 ### v0.2.0beta:
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Func Testing</th><th>Perf Testing</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Developed</th><th>Func Tested</th><th>Perf Tested</th></tr>
 <tr align='center'><td>assoc-rules</td><td>Association Rules</td>
 <td>Noelle S.</td>
 <td><input type="checkbox" disabled checked/></td>
@@ -64,7 +64,7 @@ As of July 8th, 2011:
 ### v0.1.0alpha:
 
 <table border="2">
-<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Development</th><th>Func Testing</th><th>Perf Testing</th></tr>
+<tr align='center'><th>Module</th><th>Description</th><th>Owner</th><th>Developed</th><th>Func Tested</th><th>Perf Tested</th></tr>
 <tr align='center'><td>bayes</td><td>Naive-Bayes Classification</td>
 <td>Florian S.</td>
 <td><input type="checkbox" disabled checked /></td>
