@@ -1,7 +1,7 @@
 Installing MADlib
 =================
 
-Single Node, Greenplum >= 4.0 or PostgreSQL >= 8.4
+Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
 --------------------------------------------------
 
 1.  Download the MADlib binary installation package that is appropriate for your
@@ -36,8 +36,8 @@ Single Node, Greenplum >= 4.0 or PostgreSQL >= 8.4
     For PostgreSQL, use $DBMS=postgres instead.
 
 
-Multi-node cluster, Greenplum >= 4.0, RedHat / CentOS Linux
------------------------------------------------------------
+Multi-Node Cluster: Greenplum >= 4.0 on RedHat / CentOS Linux
+-------------------------------------------------------------
 
 Like single-node installation, except step 2: Run the following steps 2.1 and
 2.2 instead:
