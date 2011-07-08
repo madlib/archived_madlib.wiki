@@ -4,36 +4,36 @@ Installing MADlib
 Single Node, Greenplum >= 4.0 or PostgreSQL >= 8.4
 --------------------------------------------------
 
-1. Download the MADlib binary installation package that is appropriate for your
-   version of Greenplum:
-   * [Mac OS X, Greenplum 4.0 or PostgreSQL 8.4](http://www.madlib.net/files/madlib-gp41-pg90-0.2.0beta-Darwin.dmg)
-   * [Mac OS X, Greenplum 4.1 or PostgreSQL 9.0](http://www.madlib.net/files/madlib-gp40-pg84-0.2.0beta-Darwin.dmg)
-   * [RedHat / CentOS Linux, Greenplum 4.0 or PostgreSQL 8.4](http://www.madlib.net/files/madlib-gp40-pg84-0.2.0beta-Linux.rpm)
-   * [RedHat / CentOS Linux, Greenplum 4.1 or PostgreSQL 9.0](http://www.madlib.net/files/madlib-gp41-pg90-0.2.0beta-Linux.rpm)
+1.  Download the MADlib binary installation package that is appropriate for your
+    version of Greenplum:
+    * [Mac OS X, Greenplum 4.0 or PostgreSQL 8.4](http://www.madlib.net/files/madlib-gp41-pg90-0.2.0beta-Darwin.dmg)
+    * [Mac OS X, Greenplum 4.1 or PostgreSQL 9.0](http://www.madlib.net/files/madlib-gp40-pg84-0.2.0beta-Darwin.dmg)
+    * [RedHat / CentOS Linux, Greenplum 4.0 or PostgreSQL 8.4](http://www.madlib.net/files/madlib-gp40-pg84-0.2.0beta-Linux.rpm)
+    * [RedHat / CentOS Linux, Greenplum 4.1 or PostgreSQL 9.0](http://www.madlib.net/files/madlib-gp41-pg90-0.2.0beta-Linux.rpm)
+    
+    In the following, we will use `$MADLIB_PACKAGE` as a placeholder for the downloaded
+    file.
+    
+2.  Start the MADlib installation:
+    -   Mac OS X: Double click on the installer package
+    -   RedHat /CentOS Linux: Run the following as root:
+
+            yum install madlib-gpXX-pgXX-0.2.0beta-Linux.rpm --nogpgcheck
    
-   In the following, we will use $MADLIB_PACKAGE as a placeholder for the downloaded 
-   file.
-2. Start the MADlib installation:
+3.  Make sure the MADpack in-database registration utility (madack) will be able
+    to locate your database installation:
+    
+    -   For Greenplum, run `source /path/to/greenplum/greenplum.sh`
+    -   For PostgreSQL, make sure that `psql` is in PATH and that your
+        Python >= 2.6 installation has the PyGreSQL module installed. (If needed,
+        you can install it by running `easy_install pygresql`.)
    
-   - Mac OS X: Double click on the installer package
-   - RedHat /CentOS Linux: Run the following as root:
-     
-           yum install madlib-gpXX-pgXX-0.2.0beta-Linux.rpm --nogpgcheck
+4.  Register MADlib in your database (for example: $DBMS=greenplum,
+    $HOST=localhost:5432, $DATABASE=testdb, $USER=gpadmin):
    
-3. Make sure the MADpack in-database registration utility (madack) will be able
-   to locate your database installation:
+        /usr/local/madlib/bin/madpack -p $DBMS -c $USER@$HOST/$DATABASE install`
    
-   - For Greenplum, run `source /path/to/greenplum/greenplum.sh`
-   - For PostgreSQL, make sure that `psql` is in PATH and that your
-     Python >= 2.6 installation has the PyGreSQL module installed. (If needed,
-     you can install it by running `easy_install pygresql`.)
-   
-4. Register MADlib in your database (for example: $DBMS=greenplum,
-   $HOST=localhost:5432, $DATABASE=testdb, $USER=gpadmin):
-   
-       /usr/local/madlib/bin/madpack -p $DBMS -c $USER@$HOST/$DATABASE install`
-   
-   For PostgreSQL, use $DBMS=postgres instead.
+    For PostgreSQL, use $DBMS=postgres instead.
 
 
 Multi-node cluster, Greenplum >= 4.0, RedHat / CentOS Linux
@@ -42,17 +42,16 @@ Multi-node cluster, Greenplum >= 4.0, RedHat / CentOS Linux
 Like single-node installation, except step 2: Run the following steps 2.1 and
 2.2 instead:
 
-1. Copy the installation package to the segment nodes:
+1.  Copy the installation package to the segment nodes:
    
-       gpscp -f seg_host_file $MADLIB_PACKAGE =:$(pwd)
+        gpscp -f seg_host_file $MADLIB_PACKAGE =:$(pwd)
    
-2. Run the following as root to perform the installation on all nodes:
-   ```
-   gpssh -f seg_host_file << EOF
-      cd "$(pwd)"
-      yum install madlib-gpXX-pgXX-0.2.0beta-Linux.rpm --nogpgcheck
-   EOF
-   ```
+2.  Run the following as root to perform the installation on all nodes:
+    
+        gpssh -f seg_host_file << EOF
+            cd "$(pwd)"
+            yum install madlib-gpXX-pgXX-0.2.0beta-Linux.rpm --nogpgcheck
+        EOF
 
 Other operating systems
 -----------------------
