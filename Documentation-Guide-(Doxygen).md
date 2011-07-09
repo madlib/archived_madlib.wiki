@@ -1,8 +1,13 @@
 ### MADlib Doxygen Sites:
-* User Doc (latest release) [[http://doc.madlib.net/]]
-* Developer Doc (latest release) [[http://devdoc.madlib.net/]]
-* User Doc (main/master branch) [[http://doc-main.madlib.net/]]
-* Developer Doc (main/master branch) [[http://devdoc-main.madlib.net/]]
+* Latest release:
+  * User Doc [[http://doc.madlib.net/]]
+  * Developer Doc [[http://devdoc.madlib.net/]]
+* Previous release (e.g: v0.1alpha):
+  * User Doc [[http://doc.madlib.net/v0.1alpha]]
+  * Developer Doc [[http://devdoc.madlib.net/v0.1alpha]]
+* Main/Master branch:
+  * User Doc [[http://doc-main.madlib.net/]]
+  * Developer Doc [[http://devdoc-main.madlib.net/]]
 
 ### Documenting SQL:
 
