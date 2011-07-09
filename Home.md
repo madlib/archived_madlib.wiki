@@ -1,7 +1,6 @@
 ## Welcome to MADlib Wiki!
 
 ## For Users:
-
 * [[Bug Reporting]]
 * [[User Forum|http://groups.google.com/group/madlib-user-forum ]]
 
@@ -20,14 +19,17 @@
 * [[User Documentation | http://doc-main.madlib.net]]
 
 ## For Developers:
+* [[Developers' Forum | https://groups.google.com/forum/#!forum/madlib-dev-forum]]
 
 ### Guides:
-* [[Building MADlib from Source|Building-MADlib-from-Source]]
 * [[Contribution Guide]]
 * [[Anatomy of a MADlib Module|MADlib Module Anatomy]]
+
+* [[Building MADlib from Source|Building-MADlib-from-Source]]
 * [[SQL API Guide]]
 * [[Documentation Guide|Documentation Guide (Doxygen)]]
 * [[Unit Tests Guide|Unit Testing Guide]]
+
 * [[MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
 * [[MADlib Installer Notes (v0.2beta)]]
 * [[Directory Tree Definitions]]
