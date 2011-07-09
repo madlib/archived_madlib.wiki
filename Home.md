@@ -34,7 +34,7 @@
 
 ### Current Status:
 * [[Module Development Status|Development Status]]
-* [[Supported Platforms]]
+* [[Download Matrix]]
 * [[3rd Party Code]]
 * [[Proposed Methods (Will be moved to JIRA)|Proposed Methods]] 
 * [[Project Milestones]]
