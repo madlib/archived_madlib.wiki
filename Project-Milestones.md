@@ -1,4 +1,4 @@
-### Milestones:
+### v0.2beta:
 * <input type="checkbox" disabled checked /> Mar 29 : Decision on C++ Layer --> Florian will continue to work on this for another 2 weeks.
 * <input type="checkbox" disabled checked /> Apr 12 : Florian to present the C++ layer (the final Go/NoGo decision)
 * <input type="checkbox" disabled checked /> Apr 30 : New installer / C++ Layer
@@ -9,7 +9,7 @@
 * <input type="checkbox" disabled checked/> Jul 8 : Documenation cleanup and review
 * <input type="checkbox" disabled checked/> Jul 8 : Beta Release
 
-### After Beta:
+### Future:
 * <input type="checkbox" disabled /> SQL API 
 * <input type="checkbox" disabled /> Performance testing 
 * <input type="checkbox" disabled /> Refactoring of current methods to the C++ layer: array_ops, svec, dec-tree, kernel-machines, plda, sketch
