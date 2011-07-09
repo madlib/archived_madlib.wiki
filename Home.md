@@ -36,8 +36,8 @@
 * [[Module Development Status|Development Status]]
 * [[Supported Platforms]]
 * [[3rd Party Code]]
-* [[Proposed Methods|Proposed Methods]] 
-* [[0.2beta Project Plan]]
+* [[Proposed Methods (Will be moved to JIRA)|Proposed Methods]] 
+* [[Project Milestones]]
 
 ### Design Specs:
 * [[Semantic Versioning|http://semver.org]]
