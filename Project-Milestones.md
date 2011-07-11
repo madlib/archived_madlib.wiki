@@ -16,4 +16,4 @@
 * <input type="checkbox" disabled /> Code style guide / pretty print 
 * <input type="checkbox" disabled /> MADlib OS process separation 
 * <input type="checkbox" disabled /> More algorithms
-* <input type="checkbox" disabled /> MADlib database code management helpers (code copying, user objects updates, etc.)
+* <input type="checkbox" disabled /> MADlib database code management helpers (argument validation, user objects updates, etc.)
