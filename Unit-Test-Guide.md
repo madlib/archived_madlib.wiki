@@ -1,4 +1,4 @@
-## Unit Test Scripts
+## How to write your unit test scripts
 
 Unit test scripts are executed by `madpack ... install-check` command. They should perform a series of tests on some of the functions of a MADlib module. These scripts should be located in a specific directory and adhere to the following rules:
 
