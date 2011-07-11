@@ -27,7 +27,7 @@
 * [[Building MADlib from Source|Building-MADlib-from-Source]]
 * [[SQL API Guide]]
 * [[Documentation Guide|Documentation Guide (Doxygen)]]
-* [[Unit Tests Guide|Unit Testing Guide]]
+* [[Unit Test Guide]]
 * [[MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
 * [[MADlib Installer Notes (v0.2beta)]]
 * [[Directory Tree Definitions]]
