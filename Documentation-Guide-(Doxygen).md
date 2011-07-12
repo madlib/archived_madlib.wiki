@@ -6,8 +6,8 @@
   * User Doc [[http://doc.madlib.net/v0.1alpha]]
   * Developer Doc [[http://devdoc.madlib.net/v0.1alpha]]
 * Main/Master branch:
-  * User Doc [[http://doc-main.madlib.net/]]
-  * Developer Doc [[http://devdoc-main.madlib.net/]]
+  * User Doc [[http://doc.madlib.net/master]]
+  * Developer Doc [[http://devdoc.madlib.net/master]]
 
 ### Documenting SQL:
 
