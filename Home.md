@@ -16,7 +16,7 @@
 
 ### Master branch:
 * [[Installation Guide | Installation Guide (v0.2beta)]]
-* [[User Documentation | http://doc-main.madlib.net]]
+* [[User Documentation | http://doc.madlib.net/master]]
 
 ## For Developers:
 * [[Developers' Forum | https://groups.google.com/forum/#!forum/madlib-dev-forum]]
