@@ -3,7 +3,7 @@
 * You should be familiar with the project contents. If you are not, look at below links:
   * Existing modules: [[http://doc.madlib.net/master/modules.html]]
   * [[Module Development Status]]
-  * Proposed modules: [[/Proposed-Methods]]
+  * Proposed modules: [[Proposed Methods]]
 * You should have some knowledge on relational databases, SQL, Python, C/C++, and analytical methods that you want to implement.
 
 ## Step 1: Make friends with GitHub
