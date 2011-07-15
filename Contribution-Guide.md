@@ -32,10 +32,10 @@ Make sure you have all the module components in place: [[MADlib Module Anatomy]]
 
 And remember about:
 
-* Good coding practices: [[Coding Patterns & Best Practices Guide (COMING SOON)|Coding Patterns & Best Practices Guide]]
 * Proper SQL API: [[SQL API Guide]]
-* Complete documentation: [[Documentation Guide (NEEDS REVIEW)|Documentation Guide (Doxygen)]] 
-* Comprehensive unit tests: [[Unit Test Guide]] 
+* C++ coding practices: [[The C++ Abstraction Layer]]
+* Comprehensive documentation: [[Documentation Guide (Doxygen)]] 
+* Complete unit tests: [[Unit Test Guide]] 
 
 ## Step 5: Send pull-request
 Done with coding? Follow this to get your code checked-in:
