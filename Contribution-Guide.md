@@ -35,7 +35,7 @@ And remember about:
 * Good coding practices: [[Coding Patterns & Best Practices Guide (COMING SOON)|Coding Patterns & Best Practices Guide]]
 * Proper SQL API: [[SQL API Guide]]
 * Complete documentation: [[Documentation Guide (NEEDS REVIEW)|Documentation Guide (Doxygen)]] 
-* Comprehensive unit tests: [[Unit Testing Guide (NEEDS REVIEW)|Unit Testing Guide]] 
+* Comprehensive unit tests: [[Unit Test Guide]] 
 
 ## Step 5: Send pull-request
 Done with coding? Follow this to get your code checked-in:
