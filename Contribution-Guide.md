@@ -9,15 +9,15 @@
 ## Step 1: Make friends with GitHub
 * Create an account on [[GitHub.com|http://github.com]].
 * Get a **git** client from [[git-scm.com|http://git-scm.com/]].
-* If you are not familiar with this version control software follow Bootcamp guides on [[help.github.com|http://help.github.com/]] to gain some confidence.
+* If you are not familiar with this version control software follow bootcamp guides on [[help.github.com|http://help.github.com/]] to gain some confidence.
 
 ## Step 2: Pick your task
 * Create an account on [[MADlib JIRA|http://jira.madlib.net]] and review the Open issues.
 * Found one that you like? 
   * Write a Comment and ask for assignment.
 * Know what you want to work and we don't have it on JIRA. 
-  * Open a JIRA ticket (bug, task, or new feature) and let us know (in a Comment) you are working on it.
-* Don't know what to work on or have any other question? 
+  * Open a JIRA ticket (bug, task, or new feature) and let us know that you'd like to work on it.
+* Need more guidance? 
   * Post a message to [[MADlib Dev Forum|https://groups.google.com/forum/#!forum/madlib-dev-forum]]
 
 ## Step 3: Fork MADlib project
