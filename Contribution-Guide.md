@@ -1,9 +1,9 @@
 ## Before You Start:
 * You should have some idea about the project and its purpose. If you don't, start here: [[http://madlib.net]]
 * You should be familiar with the project contents. If you are not, look at below links:
-  * Existing methods: [[http://devdoc.madlib.net]]
-  * [[Development Status]]
-  * Future methods: [[Contrib Status|https://github.com/madlib/contrib/wiki/Contrib-Status]]
+  * Existing modules: [[http://doc.madlib.net/master/modules.html]]
+  * [[Module Development Status]]
+  * Proposed modules: [[/Proposed-Methods]]
 * You should have some knowledge on relational databases, SQL, Python, C/C++, and analytical methods that you want to implement.
 
 ## Step 1: Make friends with GitHub
