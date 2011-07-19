@@ -35,6 +35,9 @@ Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
    
     For PostgreSQL, use $DBMS=postgres instead.
 
+5.  To test your installation you can run the install check procedure:
+   
+        /usr/local/madlib/bin/madpack -p $DBMS -c $USER@$HOST/$DATABASE install-check
 
 Multi-Node Cluster: Greenplum >= 4.0 on RedHat / CentOS Linux
 -------------------------------------------------------------
