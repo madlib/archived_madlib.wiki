@@ -44,11 +44,11 @@ Multi-Node Cluster: Greenplum >= 4.0 on RedHat / CentOS Linux
 
 Follow the single-node installation, except in step 2 run the following steps (2.1 and 2.2) instead:
 
-2.1.  Copy the installation package to the segment nodes:
+2.1. Copy the installation package to the segment nodes:
+
+     gpscp -f seg_host_file $MADLIB_PACKAGE "=:$(pwd)"
    
-        gpscp -f seg_host_file $MADLIB_PACKAGE "=:$(pwd)"
-   
-2.2.  Run the following as root to perform the installation on all nodes:
+2.2. Run the following as root to perform the installation on all nodes:
     
         gpssh -f seg_host_file << EOF
             cd "$(pwd)"
