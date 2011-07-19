@@ -31,7 +31,7 @@ Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
 4.  Register MADlib in your database (for example: $DBMS=greenplum,
     $HOST=localhost:5432, $DATABASE=testdb, $USER=gpadmin):
    
-        /usr/local/madlib/bin/madpack -p $DBMS -c $USER@$HOST/$DATABASE install`
+        /usr/local/madlib/bin/madpack -p $DBMS -c $USER@$HOST/$DATABASE install
    
     For PostgreSQL, use $DBMS=postgres instead.
 
@@ -42,11 +42,11 @@ Multi-Node Cluster: Greenplum >= 4.0 on RedHat / CentOS Linux
 Like single-node installation, except step 2: Run the following steps 2.1 and
 2.2 instead:
 
-1.  Copy the installation package to the segment nodes:
+2.1.  Copy the installation package to the segment nodes:
    
         gpscp -f seg_host_file $MADLIB_PACKAGE "=:$(pwd)"
    
-2.  Run the following as root to perform the installation on all nodes:
+2.2.  Run the following as root to perform the installation on all nodes:
     
         gpssh -f seg_host_file << EOF
             cd "$(pwd)"
