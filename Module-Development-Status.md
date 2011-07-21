@@ -22,13 +22,13 @@ As of July 8th, 2011:
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
-<tr align='center'><td>prob</td><td>Descriptive Statisctics</td>
+<tr align='center'><td>exact_desc_stat</td><td>Descriptive Statisctics</td>
 <td>Hulya E.-F.</td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
-<tr align='center'><td>prob</td><td>Multi-collinearity Test</td>
+<tr align='center'><td>mcoll_test</td><td>Multi-collinearity Test</td>
 <td>Kelvin S.</td>
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
