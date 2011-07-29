@@ -32,12 +32,12 @@ the following characteristics:
   
 - Scalability
 
-    It should easy to define to scale-up the data size for a predefined tests.
+    It should easy to scale the data size for a predefined tests.
   
 - Repetitiveness
 
-    It should be possible to rerun the performance test in an identical form. This 
-  applies to both the data generation as well as the execution phase.
+    It should be possible to rerun the performance test with identical starting conditions. 
+  This applies to both the data generation as well as the execution phase.
 
 - Modularity
 
