@@ -1,14 +1,14 @@
 ## Intro
 
 In order to well understand and be able to improve the performance of MADlib 
-modules we need a proper benchmark framework. The purpose of document is to lay out 
-requirements for such solution.
+modules we need a proper benchmark framework. The purpose of this document is to lay out 
+requirements for such a solution.
 
-The main goals for MADlib benchmark are:
+The main goals for MADlib benchmarks are:
 
 - Competitive comparison
   
-    Our initial comparison targets should be R, and Mahout.
+    Our initial comparison targets should be R and Mahout.
 
 - Regression tests
 
@@ -17,13 +17,13 @@ The main goals for MADlib benchmark are:
 
 - Profiling & optimization
 
-    MADlib benchmark could potentially be very useful during ad-hoc profiling and 
+    MADlib benchmarks could potentially be very useful during ad-hoc profiling and 
   optimization. Although it does not need to reinvent the performance metrics 
   collection, as there are already tools for that.
 
 ## General Requirements
 
-In order to fulfill the above goals MADlib benchmark tool should posses 
+In order to fulfill the above goals the MADlib benchmark tool should possess 
 the following characteristics:
 
 - Portability 
@@ -32,7 +32,7 @@ the following characteristics:
   
 - Scalability
 
-    It should easy to scale the data size for a predefined tests.
+    It should be easy to scale the data size for a predefined test.
   
 - Repetitiveness
 
