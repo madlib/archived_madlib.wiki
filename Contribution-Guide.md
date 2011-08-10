@@ -11,8 +11,8 @@
 * Get a **git** client from [[git-scm.com|http://git-scm.com/]].
 * If you are not familiar with this version control software follow bootcamp guides on [[help.github.com|http://help.github.com/]] to gain some confidence.
 
-## Step 2: Find your task (new module, feature request or bug fix)
-* Create an account on [[MADlib JIRA|http://jira.madlib.net]] and review the open issues.
+## Step 2: Find your task 
+* Create an account on [[MADlib JIRA|http://jira.madlib.net]] and review the open issues (new module, feature request or bug fix).
 * Check again the [[Module Development Status]] page.
 * Get in touch with us on [[MADlib Dev Forum|https://groups.google.com/forum/#!forum/madlib-dev-forum]]
   * Tell us what you'd like to work on OR,
