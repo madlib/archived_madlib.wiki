@@ -291,11 +291,33 @@ This module consists of a set of functions to support common data validation and
 
 Current functions:
 
-  * table/view existence check (including schema)
-```python
-def Boolean __check_rel_exist( relation_name) 
-```
-  * expected structure check
-```python
-def Boolean __check_rel_column( relation_name, column_name, data_type)
-```
+  * table/view existence check
+
+    ```python
+    def __check_rel_exist( relation):
+        if relation ~ schema.table:
+           check if exists
+        if relation ~ table:
+           find the first schema using SEARCH_PATH order
+        returns:
+           - (schema,table)
+           - None (if not found)
+    ```
+
+  * relation column existence check (assuming relation exists)
+
+    ```python
+    def __check_rel_column( relation, column):
+        returns:
+           - (schema,table,column)
+           - None (if not found)
+    ```
+
+  * relation column data type check (assuming table & column exist)
+
+    ```python
+    def Boolean __check_rel_column( relation, column, data_type):
+        returns:
+           - (schema,table,column,type)
+           - None (if not found)
+    ```
