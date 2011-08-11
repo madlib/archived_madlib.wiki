@@ -316,7 +316,7 @@ Current functions:
   * relation column data type check (assuming table & column exist)
 
     ```python
-    def Boolean __check_rel_column( relation, column, data_type):
+    def __check_rel_column( relation, column, data_type):
         returns:
            - (schema,table,column,type)
            - None (if not found)
