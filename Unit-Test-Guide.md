@@ -12,18 +12,18 @@ Unit test scripts are executed by `madpack ... install-check` command. They shou
 
 * When comparing some test results to known values there may be a need for a user defined error condition. This can be achieved by using `RAISE EXCEPTION` clause in a pl/pgsql block. Example:
 
-```sql
-CREATE OR REPLACE FUNCTION test_madlib_module() RETURNS void AS$$
-DECLARE
-    c INT;
-BEGIN
-    SELECT INTO c count(*) FROM pg_class;
-    IF c > 0 THEN
-        RAISE EXCEPTION 'Invalid record count (%)', c; 
-    END IF;
-END;
-$$ LANGUAGE plpgsql;
-```
+    ```sql
+    CREATE OR REPLACE FUNCTION test_madlib_module() RETURNS void AS$$
+    DECLARE
+        c INT;
+    BEGIN
+        SELECT INTO c count(*) FROM pg_class;
+        IF c > 0 THEN
+            RAISE EXCEPTION 'Invalid record count (%)', c; 
+        END IF;
+    END;
+    $$ LANGUAGE plpgsql;
+    ```
 * Test execution results:
   * If any ERROR condition is encountered the run will stop and the result will be considered as 'FAIL'
   * If no ERROR condition occurres and the logfile does exist the result will be 'PASS'
