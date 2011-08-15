@@ -7,8 +7,10 @@ requirements for such a solution.
 The main goals for MADlib benchmarks are:
 
 - Competitive comparison
-  
+
     Our initial comparison targets should be R and Mahout.
+    - Naive-Bayes Classification: [[R|http://finzi.psych.upenn.edu/R/library/e1071/html/naiveBayes.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/bayesian.html]]
+    - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
 
 - Regression tests
 
