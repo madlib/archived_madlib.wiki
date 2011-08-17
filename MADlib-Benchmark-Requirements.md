@@ -8,7 +8,23 @@ The main goals for MADlib benchmarks are:
 
 - Competitive comparison
 
-    Our initial comparison targets should be R and Mahout. The following algorithms should be tested:
+    Our initial comparison targets should be R and Mahout, as it should be easy to setup corresponding tests on the same HW configuration. Initial testing could be performed on a single host.
+
+- Regression tests
+
+    We should keep a log book of current run-times and rerun the appropriate tests 
+after any substantial modifications to existing modules. The summary of it should be 
+available on the wiki.
+
+- Profiling & optimization
+
+    MADlib benchmarks could potentially be very useful during ad-hoc profiling and 
+  optimization. Although it does not need to reinvent the performance metrics 
+  collection, as there are already tools for that.
+
+## Competitive Comparison
+
+The following algorithms should be tested:
     - Naive-Bayes Classification: [[R|http://finzi.psych.upenn.edu/R/library/e1071/html/naiveBayes.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/bayesian.html]]
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
     - Logistic Regression: [[R|http://finzi.psych.upenn.edu/R/library/rms/html/lrm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/logistic-regression.html]]
@@ -18,17 +34,6 @@ The main goals for MADlib benchmarks are:
     - k-means Clustering: [[R|http://finzi.psych.upenn.edu/R/library/stats/html/kmeans.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/k-means-clustering.html]]
     - SVD Matrix Factorisation: [[R|http://finzi.psych.upenn.edu/R/library/corpcor/html/fast.svd.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/dimensional-reduction.html]]
     - Latent Dirichlet Allocation: [[R|http://finzi.psych.upenn.edu/R/library/topicmodels/html/lda.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/latent-dirichlet-allocation.html]]
-
-- Regression tests
-
-    We should keep a log book of current run-times and rerun the appropriate tests 
-  after any substantial modifications to existing modules.
-
-- Profiling & optimization
-
-    MADlib benchmarks could potentially be very useful during ad-hoc profiling and 
-  optimization. Although it does not need to reinvent the performance metrics 
-  collection, as there are already tools for that.
 
 ## General Requirements
 
