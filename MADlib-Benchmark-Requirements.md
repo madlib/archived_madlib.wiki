@@ -47,7 +47,8 @@ the following characteristics:
   
 - Scalability
 
-    It should be easy to scale the data size for a predefined test.
+    It should be easy to scale the data size for a predefined test. This should
+  apply to both the number of variables (table width) and the number of rows (table length).
   
 - Repetitiveness
 
