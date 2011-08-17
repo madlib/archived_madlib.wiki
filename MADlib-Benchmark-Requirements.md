@@ -24,7 +24,7 @@ available on the wiki.
 
 ## Competitive Comparison
 
-The following algorithms should be tested. References to R and Mahout libraries are also listed:
+The following algorithms should be tested. Reference links to R and Mahout libraries are given below:
 
     - Naive-Bayes Classification: [[R|http://finzi.psych.upenn.edu/R/library/e1071/html/naiveBayes.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/bayesian.html]]
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
@@ -62,6 +62,47 @@ the following characteristics:
 
     Execution of the benchmark (full or per module) should be easy to automate. 
   Ideally this utility should be controlled from by single executable.
+
+## Data Generation
+
+```yaml
+#
+# Table definition
+#
+- table: 
+      name   : my_table     # table name
+      distby : col_1        # column name for distributed by clause
+    #  
+    # Column definition
+    #
+    - colname   : col1
+      datatype  : text|integer|float|boolean
+      values    : 
+            type : pk|list|random|fk
+            #
+            # Types explained:
+            #
+            #   pk     - primary key, unique sequence of integers generated
+            #            using a sequence. No additional config needed.
+            #   list   - list of values with frequency weights assigned
+            #            each value will be drawn with probability of:
+            #            weight/sum(all_weights)
+            #   random - random number from a selected prob. distribution
+            #            with specified seed and distribution parameters
+            #   fk     - randomly selected values from another table.column
+            #            
+            list : 
+                - value : val_1  
+                  weight: 1
+                - value : val_2  
+                  weight: 3
+                  ...
+            random  : normal, chi-square, poisson, etc.
+                seed        : random|constant
+                parameters  : x,y,z,...
+            fk      : some_other_table.some_column     
+    ...  
+```
 
 ## API Requirements
 
