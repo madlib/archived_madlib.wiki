@@ -62,9 +62,11 @@ the following characteristics:
 - Automation
 
     Execution of the benchmark (full or per module) should be easy to automate. 
-  Ideally this utility should be controlled from by single executable.
+  Ideally this utility should be controlled from a single executable.
 
 ## Data Generation
+
+Because of the repetitive 
 
 ```yaml
 #
@@ -79,29 +81,34 @@ the following characteristics:
     - colname   : col1
       datatype  : text|integer|float|boolean
       values    : 
-            type : pk|list|random|fk
+            type : primary_key|random_list|random_number|foreign_key
             #
             # Types explained:
             #
-            #   pk     - primary key, unique sequence of integers generated
-            #            using a sequence. No additional config needed.
-            #   list   - list of values with frequency weights assigned
-            #            each value will be drawn with probability of:
-            #            weight/sum(all_weights)
-            #   random - random number from a selected prob. distribution
-            #            with specified seed and distribution parameters
-            #   fk     - randomly selected values from another table.column
+            #   primary_key   - primary key, unique set of integers generated
+            #                   using a sequence. No additional config needed.
+            #   random_list   - list of values with frequency weights assigned.
+            #                   Each value is drawn with probability of:
+            #                   P(value_x) = weight_x / sum(all_weights)
+            #   random_number - random number from a selected prob. distribution
+            #                   with specified seed and distribution parameters.
+            #   foreign_key   - randomly selected values from another table.column
+            #
+            # For random_list, random_number and foreign_key use seed = constant to make your
+            # data set repeatable.
             #            
             list : 
-                - value : val_1  
-                  weight: 1
-                - value : val_2  
-                  weight: 3
+                seed        : random|constant
+                - value     : val_1  
+                  weight    : 1
+                - value     : val_2  
+                  weight    : 3
                   ...
             random  : normal, chi-square, poisson, etc.
-                seed        : random|constant
                 parameters  : x,y,z,...
+                seed        : random|constant
             fk      : some_other_table.some_column     
+                seed        : random|constant
     ...  
 ```
 
