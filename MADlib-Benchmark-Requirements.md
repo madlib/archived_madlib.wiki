@@ -43,12 +43,15 @@ the following characteristics:
 
 - Portability 
 
-    It must run on all OS and DB platforms supported by MADlib.
+    It must run on all OS and DB platforms supported by MADlib. We can ensure this requirement
+  by following the architecture of the MADlib installer (madpack), that is using db command-line
+  utility to generate data sets as well as execute performance test calls.
   
 - Scalability
 
     It should be easy to scale the data size for a predefined test. This should
   apply to both the number of variables (table width) and the number of rows (table length).
+  Again, by using SQL to generate the data we can achieve a better scalability.
   
 - Repetitiveness
 
