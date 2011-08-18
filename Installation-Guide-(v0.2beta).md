@@ -45,15 +45,15 @@ Multi-Node Cluster: Greenplum >= 4.0 on RedHat / CentOS Linux
 Follow the single-node installation, except in step 2 run the following steps (2.1 and 2.2) instead:
 
 2.1. Copy the installation package to the segment nodes:
-
-     gpscp -f seg_host_file $MADLIB_PACKAGE "=:$(pwd)"
+     
+      gpscp -f seg_host_file $MADLIB_PACKAGE "=:$(pwd)"
    
 2.2. Run the following as root to perform the installation on all nodes:
     
-        gpssh -f seg_host_file << EOF
-            cd "$(pwd)"
-            yum install madlib-gpXX-pgXX-0.2.0beta-Linux.rpm --nogpgcheck
-        EOF
+      gpssh -f seg_host_file << EOF
+         cd "$(pwd)"
+         yum install madlib-gpXX-pgXX-0.2.0beta-Linux.rpm --nogpgcheck
+      EOF
 
 Other operating systems
 -----------------------
@@ -69,12 +69,16 @@ To install another MADlib package (of any version) on a system with an existing
 MADlib installation, follow these hints:
 
 - For full control, install from source and adjust the `CMAKE_INSTALL_PREFIX`
-  build setting, e.g. `./configure -DCMAKE_INSTALL_PREFIX=$NEW_MADLIB_TARGET`.
-  See [Building MADlib from Source](Building-MADlib-from-Source) for details.
+  build setting, e.g. 
+
+    `./configure -DCMAKE_INSTALL_PREFIX=$NEW_MADLIB_TARGET`
+  
+    See [Building MADlib from Source](Building-MADlib-from-Source) for details.
 
 - You can install the MADlib RPM into a custom directory using the `--relocate`
   parameter. E.g.,
-  `rpm -i MADlib-ver_XYZ.rpm --relocate /usr/local=/other/directory`
+
+    `rpm -i MADlib-ver_XYZ.rpm --relocate /usr/local=/other/directory`
 
 - When registering a MADlib version in your database (step 4 above), call
   `/other/directory/madpack/bin/madpack` instead.
