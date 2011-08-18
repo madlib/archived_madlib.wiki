@@ -67,13 +67,18 @@ the following characteristics:
     Execution of the benchmark (full or per module) should be easy to automate. 
   Ideally this utility should be controlled from a single executable.
 
-## Data Generation
+## Data Generation and Test Execution
 
-Because of the repetitive 
+In order to achieve scalable high performance data generation we should utilize 
+(whenever possible) the parallel nature of the target database. This would suggest
+using SQL to prepare the test data according to desired specifications. 
+
+Definition of test data and test execution could be stored in a single configuration file,
+e.g. under `/madlib/src/perftest/<module>.yml`
 
 ```yaml
-#
-# Table definition
+# 
+# MADlib Performance Test syntax definition (data generation + execution)
 #
 - table: 
       name   : my_table     # table name
@@ -113,6 +118,17 @@ Because of the repetitive
             fk      : some_other_table.some_column     
                 seed        : random|constant
     ...  
+
+- test: 1
+     # Standard SQL syntax
+     sql: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+     # Greenplum syntax
+     greenplum: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+     # Postgres syntax
+     postgres: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+
+- test: 2
+     sql: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
 ```
 
 ## API Requirements
