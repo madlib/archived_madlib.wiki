@@ -78,57 +78,63 @@ e.g. under `/madlib/src/perftest/<module>.yml`
 
 ```yaml
 # 
-# MADlib Performance Test syntax definition (data generation + execution)
+# MADlib Performance test configuration file structure 
 #
-- table: 
-      name   : my_table     # table name
-      distby : col_1        # column name for distributed by clause
+
+#
+# Test data definition:
+#
+DATA:
+  - TABLE:          my_table     
+    DISTRIBUTED_BY: column_name
     #  
-    # Column definition
+    # Column definitions
     #
-    - colname   : col1
-      datatype  : text|integer|float|boolean
-      values    : 
-            type : primary_key|random_list|random_number|foreign_key
-            #
-            # Types explained:
-            #
-            #   primary_key   - primary key, unique set of integers generated
-            #                   using a sequence. No additional config needed.
-            #   random_list   - list of values with frequency weights assigned.
-            #                   Each value is drawn with probability of:
-            #                   P(value_x) = weight_x / sum(all_weights)
-            #   random_number - random number from a selected prob. distribution
-            #                   with specified seed and distribution parameters.
-            #   foreign_key   - randomly selected values from another table.column
-            #
-            # For random_list, random_number and foreign_key use seed = constant to make your
-            # data set repeatable.
-            #            
-            list : 
-                seed        : random|constant
-                - value     : val_1  
-                  weight    : 1
-                - value     : val_2  
-                  weight    : 3
-                  ...
-            random  : normal, chi-square, poisson, etc.
-                parameters  : x,y,z,...
-                seed        : random|constant
-            fk      : some_other_table.some_column     
-                seed        : random|constant
-    ...  
+    COLUMNS:      
+      - COLUMN:     column_name
+        DATA_TYPE:  text | integer | float | boolean 
+        VALUES:         primary_key | weighted_list | random_dist | foreign_key
+        #
+        # Type definition
+        #
+        #   primary_key   - primary key, unique set of integers generated
+        #                   using a sequence. No additional config needed.
+        #   weighted_list - list of values with frequency weights assigned.
+        #                   Each value is drawn with probability of:
+        #                   P(value_x) = weight_x / sum(all_weights)
+        #   random_dist   - random number from a selected prob. distribution
+        #                   with specified seed and distribution parameters.
+        #   foreign_key   - randomly selected values from another table.column
+        #
+        # For random_list, random_number and foreign_key use SEED = constant 
+        # to make your data set repeatable.
+        #            
+        WEIGHTED_LIST: 
+           - VALUE:     val_1  
+             WEIGHT:    1
+           - VALUE:     val_2  
+             WEIGHT:    3
+        RANDOM_DIST:    
+            FUNCTION:   normal | chi-square | poisson | etc.
+            PARAMETERS: x,y,z,...
+        FOREIGN_KEY:    some_other_table.some_column     
+        SEED:           random | constant
 
-- test: 1
-     # Standard SQL syntax
-     sql: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
-     # Greenplum syntax
-     greenplum: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
-     # Postgres syntax
-     postgres: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+# 
+# Test run definition:
+#
+RUN:
 
-- test: 2
-     sql: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+  - TEST: 1
+    # Standard SQL syntax
+    SQL: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+    # Greenplum syntax
+    GREENPLUM: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+    # Postgres syntax
+    POSTGRES: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+
+  - TEST: 2
+    SQL: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
 ```
 
 ## API Requirements
