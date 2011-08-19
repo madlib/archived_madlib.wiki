@@ -93,7 +93,7 @@ DATA:
     COLUMNS:      
       - COLUMN:     column_name
         DATA_TYPE:  text | integer | float | boolean 
-        VALUES:         primary_key | weighted_list | random_dist | foreign_key
+        VALUES:     primary_key | weighted_list | random_dist | foreign_key
         #
         # Type definition
         #
@@ -119,6 +119,9 @@ DATA:
             PARAMETERS: x,y,z,...
         FOREIGN_KEY:    some_other_table.some_column     
         SEED:           random | constant
+        LIKE:           other_column    # of the same table
+
+#  - TABLE:          ... 
 
 # 
 # Test run definition:
@@ -133,8 +136,7 @@ RUN:
     # Postgres syntax
     POSTGRES: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
 
-  - TEST: 2
-    SQL: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
+#  - TEST: ...
 ```
 
 ## Data Generation and Test Execution
@@ -143,12 +145,13 @@ RUN:
 extensions pre-installed it makes sense to use the MADlib installer - madpack
 as the benchmark execution tool. This will 
 
-    # madpack -p postgres -c <connection_string> benchmark <benchmark arguments>
+    # madpack -p postgres -c _connection_string_ benchmark _benchmark_arguments_
 
-where <benchmark arguments> are:
+where _benchmark_arguments_ are:
 
-    -m module   - name of a module to run tests for (optional)
-    -r rowsize  - number of rows to generate for this test
+    -r rowsize              number of rows to generate for each test 
+    -c module_prefix        prefix for configuration files from `/madlib/perftest/*.yml` 
+                            to include in this benchmark (optional)
 
 
 ## API Requirements
