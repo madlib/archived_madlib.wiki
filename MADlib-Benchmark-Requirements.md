@@ -145,7 +145,7 @@ RUN:
 extensions pre-installed it makes sense to use the MADlib installer (madpack)
 as the benchmark execution tool. This will 
 
-    # madpack -p postgres -c _connection_string_ benchmark _benchmark_arguments_
+    # madpack -p postgres -c <connection_string> benchmark <benchmark_arguments>
 
 where _benchmark_arguments_ are:
 
@@ -153,7 +153,7 @@ where _benchmark_arguments_ are:
     -c module_prefix        prefix for configuration files from '/madlib/perftest/*.yml' 
                             to include in this benchmark (optional)
 
-## Benchmark R
+## Benchmark Log
 
 Each performance benchmark execution should be recorded for future reference.
 
@@ -169,5 +169,3 @@ should be saved in a database table located in MADlib schema, e.g.:
         run_names   TEXT[]      -- names/ids of all test runs 
         run_times   FLOAT[]     -- run lenght (in sec) for each test run
     )        
-
-    
