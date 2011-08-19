@@ -67,13 +67,13 @@ the following characteristics:
     Execution of the benchmark (full or per module) should be easy to automate. 
   Ideally this utility should be controlled from a single executable.
 
-## Data Generation and Test Execution
+## Benchmark Configuration
 
 In order to achieve scalable high performance data generation we should utilize 
 (whenever possible) the parallel nature of the target database. This would suggest
 using SQL to prepare the test data according to desired specifications. 
 
-Definition of test data and test execution could be stored in a single configuration file,
+Definitions of test data and test runs should be stored in configuration file(s),
 e.g. under `/madlib/src/perftest/<module>.yml`
 
 ```yaml
@@ -82,7 +82,7 @@ e.g. under `/madlib/src/perftest/<module>.yml`
 #
 
 #
-# Test data definition:
+# Data definition:
 #
 DATA:
   - TABLE:          my_table     
@@ -137,6 +137,20 @@ RUN:
     SQL: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
 ```
 
+## Data Generation and Test Execution
+
+   Since performance benchmark requires connection to a database with MADlib 
+extensions pre-installed it makes sense to use the MADlib installer - madpack
+as the benchmark execution tool. This will 
+
+    # madpack -p postgres -c <connection_string> benchmark <benchmark arguments>
+
+where <benchmark arguments> are:
+
+    -m module   - name of a module to run tests for (optional)
+    -r rowsize  - number of rows to generate for this test
+
+
 ## API Requirements
 
 For each MADlib module performance test one should be able to define 
@@ -158,11 +172,4 @@ should be saved in a database table located in MADlib schema, e.g.:
         exec_end        TIMESTAMP 
     )        
 
-## Comments:
-
-1) Because the benchmark tool requires connection to a database with MADlib 
-extensions installed it is possible to think of it as an extension to madpack -
-the MADlib installer.
-
-    # madpack <default connection args> benchmark <benchmark arguments>
     
