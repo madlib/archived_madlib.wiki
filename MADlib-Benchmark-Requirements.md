@@ -142,7 +142,7 @@ RUN:
 ## Data Generation and Test Execution
 
    Since performance benchmark requires connection to a database with MADlib 
-extensions pre-installed it makes sense to use the MADlib installer - madpack
+extensions pre-installed it makes sense to use the MADlib installer (madpack)
 as the benchmark execution tool. This will 
 
     # madpack -p postgres -c _connection_string_ benchmark _benchmark_arguments_
@@ -150,29 +150,24 @@ as the benchmark execution tool. This will
 where _benchmark_arguments_ are:
 
     -r rowsize              number of rows to generate for each test 
-    -c module_prefix        prefix for configuration files from `/madlib/perftest/*.yml` 
+    -c module_prefix        prefix for configuration files from '/madlib/perftest/*.yml' 
                             to include in this benchmark (optional)
 
+## Benchmark R
 
-## API Requirements
-
-For each MADlib module performance test one should be able to define 
-(possibly in a common config file):
-
-- Input Definition
-- Run-time call arguments
+Each performance benchmark execution should be recorded for future reference.
 
 Both data generation and test execution should be timed and all information 
 should be saved in a database table located in MADlib schema, e.g.:
     
     TABLE madlib.benchmark (
-        module          TEXT
-        (runtime_args)
-        (input_defintion) 
-        dgen_start      TIMESTAMP
-        dgen_end        TIMESTAMP
-        exec_start      TIMESTAMP
-        exec_end        TIMESTAMP 
+        name        TEXT
+        config      TEXT
+        rowsize     BIGINT
+        dgen_start  TIMESTAMP
+        dgen_end    TIMESTAMP
+        run_names   TEXT[]      -- names/ids of all test runs 
+        run_times   FLOAT[]     -- run lenght (in sec) for each test run
     )        
 
     
