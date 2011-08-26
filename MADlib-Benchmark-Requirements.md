@@ -24,7 +24,7 @@ available on the wiki.
 
 ## Competitive Comparison
 
-The following algorithms should be tested. Reference links to R and Mahout libraries are given below:
+The following algorithms should be tested and compared with e.g.: R, Revolution, Mahout. Reference links to R and Mahout libraries are given below:
 
     - Naive-Bayes Classification: [[R|http://finzi.psych.upenn.edu/R/library/e1071/html/naiveBayes.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/bayesian.html]]
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
