@@ -53,9 +53,16 @@ The initial comparison tests can be performed on a single machine using the foll
         Data sets: 
            # of variables: 10, 100, 1.000, 10.000, ... 
            # of rows: 1000, 10.000, 100.000, 1.000.000, 1.000.000.000, ...
-        Test: run the logistic regression function.
+        Test: run the linear regression function.
         ```
     - Logistic Regression: [[R|http://finzi.psych.upenn.edu/R/library/rms/html/lrm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/logistic-regression.html]]
+
+        ```
+        Data sets: 
+           # of variables: 10, 100, 1.000, ... 
+           # of rows: 1000, 10.000, 100.000, 1.000.000, ...
+        Test: run the logistic regression function.
+        ```
     - Decision Trees: [[R|http://finzi.psych.upenn.edu/R/library/RWeka/html/Weka_classifier_trees.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/random-forests.html]]
     - Support Vector Machines: [[R|http://finzi.psych.upenn.edu/R/library/kernlab/html/ksvm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/support-vector-machines.html]]
     - Association Rules: [[R|http://finzi.psych.upenn.edu/R/library/arules/html/00Index.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/parallel-frequent-pattern-mining.html]]
