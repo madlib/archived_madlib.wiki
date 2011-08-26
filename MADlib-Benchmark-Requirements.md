@@ -36,7 +36,25 @@ The initial comparison tests can be performed on a single machine using the foll
     - Hadoop/Mahout
 - **Algorithms**:
     - Naive-Bayes Classification: [[R|http://finzi.psych.upenn.edu/R/library/e1071/html/naiveBayes.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/bayesian.html]]
+
+        ```
+        Training data sets: 
+           # of classes: 10, 100, ... 
+           # of attributes: 10, 100, 1000, ... 
+           # of rows: 1000, 10.000, 100.000, 1.000.000, 1.000.000.000
+        Data to classify:   
+           # of rows: 1000, 10.000, 100.000, 1.000.000, 1.000.000.000   
+        Test 1: precompute class priors and feature probabilities, score the data.
+        Test 2: score the data w/o pre-computation of class priors and feature probabilities.
+        ```
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
+
+        ```
+        Data sets: 
+           # of variables: 10, 100, 1.000, 10.000, ... 
+           # of rows: 1000, 10.000, 100.000, 1.000.000, 1.000.000.000, ...
+        Test: run the logistic regression function.
+        ```
     - Logistic Regression: [[R|http://finzi.psych.upenn.edu/R/library/rms/html/lrm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/logistic-regression.html]]
     - Decision Trees: [[R|http://finzi.psych.upenn.edu/R/library/RWeka/html/Weka_classifier_trees.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/random-forests.html]]
     - Support Vector Machines: [[R|http://finzi.psych.upenn.edu/R/library/kernlab/html/ksvm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/support-vector-machines.html]]
