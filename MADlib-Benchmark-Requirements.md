@@ -24,8 +24,17 @@ available on the wiki.
 
 ## Competitive Comparison
 
-The following algorithms should be tested and compared with e.g.: R, Revolution, Mahout. Reference links to R and Mahout libraries are given below:
+The initial comparison tests can be performed on a single machine using the following plan:
 
+- **HW/OS platform**: 64 bit Red Hat Enterprise Linux Server 5.5 with 16 CPU cores, 64GB RAM. 
+- **Test environments**: 
+    - MADlib on Greenplum 4.1
+    - MADlib on PostgreSQL 9.0
+    - Alpine Miner on Greenplum 4.1
+    - R
+    - Revolution
+    - Hadoop/Mahout
+- **Algorithms**:
     - Naive-Bayes Classification: [[R|http://finzi.psych.upenn.edu/R/library/e1071/html/naiveBayes.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/bayesian.html]]
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
     - Logistic Regression: [[R|http://finzi.psych.upenn.edu/R/library/rms/html/lrm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/logistic-regression.html]]
