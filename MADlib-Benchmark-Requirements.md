@@ -36,35 +36,50 @@ The initial comparison tests can be performed on a single machine using the foll
     - Hadoop/Mahout
 - **Algorithms**:
     - Naive-Bayes Classification: [[R|http://finzi.psych.upenn.edu/R/library/e1071/html/naiveBayes.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/bayesian.html]]
+      <br>Scaling factor: number of classes, attributes, rows.
 
         ```
-        Training data sets: 
-           # of classes: 10, 100, ... 
-           # of attributes: 10, 100, 1000, ... 
-           # of rows: 1000, 10.000, 100.000, 1.000.000, 1.000.000.000
-        Data to classify:   
-           # of rows: 1000, 10.000, 100.000, 1.000.000, 1.000.000.000   
+        Training set scale factors: 
+           # of classes: >= 10 
+           # of attributes: >= 10 
+           # of rows: >= 1000 
         Test 1: precompute class priors and feature probabilities, score the data.
         Test 2: score the data w/o pre-computation of class priors and feature probabilities.
         ```
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
 
         ```
-        Data sets: 
-           # of independent variables: 10, 100, 1.000, 10.000, ... 
-           # of rows: 1000, 10.000, 100.000, 1.000.000, 1.000.000.000, ...
+        Data set scale factors: 
+           # of independent variables: >= 10
+           # of rows: >= 1000
         Test: run the linear regression function.
         ```
     - Logistic Regression: [[R|http://finzi.psych.upenn.edu/R/library/rms/html/lrm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/logistic-regression.html]]
 
         ```
-        Data sets: 
-           # of variables: 10, 100, 1.000, ... 
-           # of rows: 1000, 10.000, 100.000, 1.000.000, ...
+        Data set scale factor: 
+           # of variables: >= 10
+           # of rows: >= 1000
         Test: run the logistic regression function.
         ```
     - Decision Trees: [[R|http://finzi.psych.upenn.edu/R/library/RWeka/html/Weka_classifier_trees.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/random-forests.html]]
+
+        ```
+        Data set scale factors: 
+           # of clases: >= 10
+           # of features: >= 100
+           # of rows: > 1000
+        Test: run the logistic regression function.
+        ```
     - Support Vector Machines: [[R|http://finzi.psych.upenn.edu/R/library/kernlab/html/ksvm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/support-vector-machines.html]]
+
+        ```
+        Data set scale factors: 
+           # of clases: >= 10
+           # of features: >= 100
+           # of rows: > 1000
+        Test: run the logistic regression function.
+        ```
     - Association Rules: [[R|http://finzi.psych.upenn.edu/R/library/arules/html/00Index.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/parallel-frequent-pattern-mining.html]]
     - k-means Clustering: [[R|http://finzi.psych.upenn.edu/R/library/stats/html/kmeans.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/k-means-clustering.html]]
     - SVD Matrix Factorisation: [[R|http://finzi.psych.upenn.edu/R/library/corpcor/html/fast.svd.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/dimensional-reduction.html]]
