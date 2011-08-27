@@ -43,7 +43,7 @@ The initial comparison tests can be performed on a single machine using the foll
            # of classes: >= 10 
            # of attributes: >= 10 
            # of rows: >= 1000 
-        Test 1: precompute class priors and feature probabilities, score the data.
+        Test 1: precompute class priors and feature probabilities, then score the data.
         Test 2: score the data w/o pre-computation of class priors and feature probabilities.
         ```
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
@@ -65,21 +65,13 @@ The initial comparison tests can be performed on a single machine using the foll
     - Decision Trees: [[R|http://finzi.psych.upenn.edu/R/library/RWeka/html/Weka_classifier_trees.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/random-forests.html]]
 
         ```
-        Data set scale factors: 
+        Training data set scale factors: 
            # of clases: >= 10
            # of features: >= 100
            # of rows: > 1000
-        Test: run the logistic regression function.
+        Test: run the decision tree training and score the data.
         ```
     - Support Vector Machines: [[R|http://finzi.psych.upenn.edu/R/library/kernlab/html/ksvm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/support-vector-machines.html]]
-
-        ```
-        Data set scale factors: 
-           # of clases: >= 10
-           # of features: >= 100
-           # of rows: > 1000
-        Test: run the logistic regression function.
-        ```
     - Association Rules: [[R|http://finzi.psych.upenn.edu/R/library/arules/html/00Index.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/parallel-frequent-pattern-mining.html]]
     - k-means Clustering: [[R|http://finzi.psych.upenn.edu/R/library/stats/html/kmeans.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/k-means-clustering.html]]
     - SVD Matrix Factorisation: [[R|http://finzi.psych.upenn.edu/R/library/corpcor/html/fast.svd.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/dimensional-reduction.html]]
