@@ -39,51 +39,83 @@ The initial comparison tests can be performed on a single machine using the foll
       <br>Scaling factor: number of classes, attributes, rows.
 
         ```
-        Training set variables: 
-           # of classes: >= 10 
-           # of attributes: >= 10 
-           # of rows: >= 1000 
+        Training set size factors: 
+           nr of classes
+           nr of attributes
+           nr of rows
         Test 1: precompute class priors and feature probabilities, then score the data.
         Test 2: score the data w/o pre-computation of class priors and feature probabilities.
         ```
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
 
         ```
-        Data set variables: 
-           # of independent variables: >= 10
-           # of rows: >= 1000
+        Data set size factors: 
+           nr of independent variables
+           nr of rows
         Test: run the linear regression function.
         ```
     - Logistic Regression: [[R|http://finzi.psych.upenn.edu/R/library/rms/html/lrm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/logistic-regression.html]]
 
         ```
-        Data set variables: 
-           # of variables: >= 10
-           # of rows: >= 1000
+        Data set size factors: 
+           nr of variables
+           nr of rows
         Test: run the logistic regression function.
         ```
     - Decision Trees: [[R|http://finzi.psych.upenn.edu/R/library/RWeka/html/Weka_classifier_trees.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/random-forests.html]]
 
         ```
-        Training set variables: 
-           # of clases: >= 10
-           # of features: >= 100
-           # of rows: > 1000
+        Training set size factors: 
+           nr of clases
+           nr of features
+           nr of rows
         Test: run the decision tree training and score the new data.
         ```
     - Support Vector Machines: [[R|http://finzi.psych.upenn.edu/R/library/kernlab/html/ksvm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/support-vector-machines.html]]
 
         ```
-        Training set variables: 
-           # of classes/labels: >= 10
-           # of features/dimensions: >= 100
-           # of rows/points: > 1000
-        Test: run the SVM training functions (regression, classification, novelty detection) and score the new data.
+        Training set size factors: 
+           nr of classes/labels
+           nr of features/dimensions
+           nr of rows/points
+        Test: run the SVM training and data scoring for each of the following kernel functions:
+           (1) regression, (2) classification, (3) novelty detection
         ```
     - Association Rules: [[R|http://finzi.psych.upenn.edu/R/library/arules/html/00Index.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/parallel-frequent-pattern-mining.html]]
+
+        ```
+        Data set size factors: 
+           nr of unique items
+           nr of transactions
+           max number of items per transaction
+        Test: run the association rules function.
+        ```
     - k-means Clustering: [[R|http://finzi.psych.upenn.edu/R/library/stats/html/kmeans.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/k-means-clustering.html]]
+
+        ```
+        Data set size factors: 
+           nr of points/rows
+           nr of dimensions
+           density/sparsity of data
+        Test: run the k-means clustering function.
+        ```
     - SVD Matrix Factorisation: [[R|http://finzi.psych.upenn.edu/R/library/corpcor/html/fast.svd.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/dimensional-reduction.html]]
+
+        ```
+        Data set size factors: 
+           matrix dimensions (rows, columns)
+           density/sparsity of data
+        Test: run the matrix factorisation function.
+        ```
     - Latent Dirichlet Allocation: [[R|http://finzi.psych.upenn.edu/R/library/topicmodels/html/lda.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/latent-dirichlet-allocation.html]]
+
+        ```
+        Data set size factors: 
+           nr of documents
+           nr of words per document
+           size of the dictionary (nr of unique words)
+        Test: run the LDA function.
+        ```
 
 ## General Requirements
 
