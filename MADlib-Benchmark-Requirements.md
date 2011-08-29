@@ -39,7 +39,7 @@ The initial comparison tests can be performed on a single machine using the foll
       <br>Scaling factor: number of classes, attributes, rows.
 
         ```
-        Training set scale factors: 
+        Training set variables: 
            # of classes: >= 10 
            # of attributes: >= 10 
            # of rows: >= 1000 
@@ -49,7 +49,7 @@ The initial comparison tests can be performed on a single machine using the foll
     - Linear Regression: [[R|http://finzi.psych.upenn.edu/R/library/fRegression/html/regFit.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/locally-weighted-linear-regression.html]]
 
         ```
-        Data set scale factors: 
+        Data set variables: 
            # of independent variables: >= 10
            # of rows: >= 1000
         Test: run the linear regression function.
@@ -57,7 +57,7 @@ The initial comparison tests can be performed on a single machine using the foll
     - Logistic Regression: [[R|http://finzi.psych.upenn.edu/R/library/rms/html/lrm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/logistic-regression.html]]
 
         ```
-        Data set scale factor: 
+        Data set variables: 
            # of variables: >= 10
            # of rows: >= 1000
         Test: run the logistic regression function.
@@ -65,13 +65,21 @@ The initial comparison tests can be performed on a single machine using the foll
     - Decision Trees: [[R|http://finzi.psych.upenn.edu/R/library/RWeka/html/Weka_classifier_trees.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/random-forests.html]]
 
         ```
-        Training data set scale factors: 
+        Training set variables: 
            # of clases: >= 10
            # of features: >= 100
            # of rows: > 1000
-        Test: run the decision tree training and score the data.
+        Test: run the decision tree training and score the new data.
         ```
     - Support Vector Machines: [[R|http://finzi.psych.upenn.edu/R/library/kernlab/html/ksvm.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/support-vector-machines.html]]
+
+        ```
+        Training set variables: 
+           # of classes/labels: >= 10
+           # of features/dimensions: >= 100
+           # of rows/points: > 1000
+        Test: run the SVM training functions (regression, classification, novelty detection) and score the new data.
+        ```
     - Association Rules: [[R|http://finzi.psych.upenn.edu/R/library/arules/html/00Index.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/parallel-frequent-pattern-mining.html]]
     - k-means Clustering: [[R|http://finzi.psych.upenn.edu/R/library/stats/html/kmeans.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/k-means-clustering.html]]
     - SVD Matrix Factorisation: [[R|http://finzi.psych.upenn.edu/R/library/corpcor/html/fast.svd.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/dimensional-reduction.html]]
