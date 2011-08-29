@@ -6,17 +6,17 @@ requirements for such a solution.
 
 The main goals for MADlib benchmarks are:
 
-- Competitive comparison
+- Competitive comparison (Priority 1)
 
     Our initial comparison targets should be R and Mahout, as it should be easy to setup corresponding tests on the same HW configuration. Initial testing could be performed on a single host.
 
-- Regression tests
+- Regression tests (Priority 2)
 
     We should keep a log book of current run-times and rerun the appropriate tests 
 after any substantial modifications to existing modules. The summary of it should be 
 available on the wiki.
 
-- Profiling & optimization
+- Profiling & optimization (Priority 3)
 
     MADlib benchmarks could potentially be very useful during ad-hoc profiling and 
   optimization. Although it does not need to reinvent the performance metrics 
