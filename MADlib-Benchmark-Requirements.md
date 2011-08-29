@@ -22,6 +22,37 @@ available on the wiki.
   optimization. Although it does not need to reinvent the performance metrics 
   collection, as there are already tools for that.
 
+## General Requirements
+
+In order to fulfill the above goals the MADlib benchmark tool should possess 
+the following characteristics:
+
+- Portability 
+
+    It must run on all OS and DB platforms supported by MADlib. We can ensure this requirement
+  by following the architecture of the MADlib installer (madpack), that is using db command-line
+  utility to generate data sets as well as execute performance test calls.
+  
+- Scalability
+
+    It should be easy to scale the data size for a predefined test. This should
+  apply to both the number of variables (table width) and the number of rows (table length).
+  Again, by using SQL to generate the data we can achieve a better scalability.
+  
+- Repetitiveness
+
+    It should be possible to rerun the performance test with identical starting conditions. 
+  This applies to both the data generation as well as the execution phase.
+
+- Modularity
+
+    It should be easy to add new performance tests for new or existing modules.
+    
+- Automation
+
+    Execution of the benchmark (full or per module) should be easy to automate. 
+  Ideally this utility should be controlled from a single executable.
+
 ## Competitive Comparison
 
 The initial comparison tests can be performed on a single machine using the following plan:
@@ -116,37 +147,6 @@ The initial comparison tests can be performed on a single machine using the foll
            size of the dictionary (nr of unique words)
         Test: run the LDA function.
         ```
-
-## General Requirements
-
-In order to fulfill the above goals the MADlib benchmark tool should possess 
-the following characteristics:
-
-- Portability 
-
-    It must run on all OS and DB platforms supported by MADlib. We can ensure this requirement
-  by following the architecture of the MADlib installer (madpack), that is using db command-line
-  utility to generate data sets as well as execute performance test calls.
-  
-- Scalability
-
-    It should be easy to scale the data size for a predefined test. This should
-  apply to both the number of variables (table width) and the number of rows (table length).
-  Again, by using SQL to generate the data we can achieve a better scalability.
-  
-- Repetitiveness
-
-    It should be possible to rerun the performance test with identical starting conditions. 
-  This applies to both the data generation as well as the execution phase.
-
-- Modularity
-
-    It should be easy to add new performance tests for new or existing modules.
-    
-- Automation
-
-    Execution of the benchmark (full or per module) should be easy to automate. 
-  Ideally this utility should be controlled from a single executable.
 
 ## Benchmark Configuration
 
