@@ -22,7 +22,7 @@ available on the wiki.
   optimization. Although it does not need to reinvent the performance metrics 
   collection, as there are already tools for that.
 
-## General Requirements
+## Non-Functional Requirements
 
 In order to fulfill the above goals the MADlib benchmark tool should possess 
 the following characteristics:
@@ -39,7 +39,7 @@ the following characteristics:
   apply to both the number of variables (table width) and the number of rows (table length).
   Again, by using SQL to generate the data we can achieve a better scalability.
   
-- Repetitiveness
+- Reproducibility
 
     It should be possible to rerun the performance test with identical starting conditions. 
   This applies to both the data generation as well as the execution phase.
@@ -147,6 +147,34 @@ The initial comparison tests can be performed on a single machine using the foll
            size of the dictionary (nr of unique words)
         Test: run the LDA function.
         ```
+
+## Functional Requirements
+
+The benchmark tool shall:
+
+- Whenever possible, generate relations in parallel. 
+
+## High-level Design
+
+The following class diagram shows the high-level design. Classes with a shaded background need to be implemented for each analytics tool and/or module. Classes with a plain background either lie outside the scope of the test framework and will not have to be implemented, or they are generic for all analytics tools and modules.
+
+For each analytics tool:
+
+- A *test controller* is implemented that drives data generation, data preprocessing/loading, and running the tests.
+
+For each module:
+
+- An arbitrary number of data generators exist, each of which is implemented as one or more relation ("table") generators.
+- One or more *loggers* are implemented to process run-time statistics (usually, this means writing to persistant storage).
+
+For each pair of analytics tool and module:
+
+- A *data loader* is implemented that takes the output of each relation generator and converts it into the native format of the analytics tool. In PostgreSQL/Greenplum this would be loading into a table, whereas for other statistics software this would be writing out the data in the appropriate input file format (which might be a binary format).
+- A *test runner* is implemented that drives the test. It collects run-time statistics and sends them to the logger.
+
+![Class Diagram](MADlib-Benchmark-Requirements-img/classes.png)
+
+* * *
 
 ## Benchmark Configuration
 
