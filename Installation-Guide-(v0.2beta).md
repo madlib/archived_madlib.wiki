@@ -14,7 +14,8 @@ Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
     In the following, we will use `$MADLIB_PACKAGE` as a placeholder for the downloaded
     file.
     
-2.  Start the MADlib installation:
+2.  Start the MADlib installation.<br><br> 
+    _NOTE: If you already have MADlib installed on this machine this step will overwrite your previous MADlib binaries. If you would like to install it to a different location read the "Installing Multiple Versions of MADlib" section below._
     -   Mac OS X: Double click on the installer package
     -   RedHat /CentOS Linux: Run the following as root:
 
