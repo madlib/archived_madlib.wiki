@@ -5,14 +5,14 @@ background information.
 Building and Installing from Source
 ===================================
 
-Run-time Requirements:
-----------------------
+** Run-time Requirements (required read):
+-----------------------------------------
 
 - LAPACK and BLAS libraries
 
 
-Build-time Requirements:
-------------------------
+** Build-time Requirements (required read):
+-------------------------------------------
 
 - LAPACK and BLAS libraries as above plus their header files.
   
@@ -45,8 +45,6 @@ Optional:
   + PostgreSQL 9.x
   + Greenplum 4.x
   + All requirements for generating user-level documentation (see above)
-  + Platform-specific requirements:
-      * RedHat/CentOS: python26 package from the EPEL repository
 
 
 ** Build instructions (required read):
