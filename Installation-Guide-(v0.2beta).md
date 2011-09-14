@@ -25,9 +25,7 @@ Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
     to locate your database installation:
     
     -   For Greenplum, run `source /path/to/greenplum/greenplum.sh`
-    -   For PostgreSQL, make sure that `psql` is in PATH and that your
-        Python >= 2.6 installation has the PyGreSQL module installed. (If needed,
-        you can install it by running `easy_install pygresql`.)
+    -   For PostgreSQL, make sure that `psql` is in PATH.
    
 4.  Register MADlib in your database (for example: $DBMS=greenplum,
     $HOST=localhost:5432, $DATABASE=testdb, $USER=gpadmin):
@@ -72,7 +70,7 @@ MADlib installation, follow these hints:
 - For full control, install from source and adjust the `CMAKE_INSTALL_PREFIX`
   build setting, e.g. 
 
-    `./configure -DCMAKE_INSTALL_PREFIX=$NEW_MADLIB_TARGET`
+    `./configure -DCMAKE_INSTALL_PREFIX=/other/directory`
   
     See [Building MADlib from Source](Building-MADlib-from-Source) for details.
 
