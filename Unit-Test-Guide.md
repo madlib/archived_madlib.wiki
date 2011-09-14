@@ -4,11 +4,11 @@ Unit test scripts are executed by `madpack ... install-check` command. They shou
 
 * Default location: `./modules/<module_name>/test/`
 * Number of test scripts is not limited, but don't go crazy...
-* Execution order (of multiple test scripts of a single module) can not be assumed or enforced.
+* For each module there is a temp schema created and drop at the end.
+* All test file are executed in alphabetical order in the module-specific temp schema.
 * File names are irrelevant, but the extension should be **sql_in**, e.g. `any_name.sql_in`.
-* Use MADLIB_SCHEMA as the placeholder for the schema name of MADlib objetcs (as in other SQL_IN files).
+* Use MADLIB_SCHEMA as the placeholder for the schema name of MADlib objects (as in other SQL_IN files).
 * Any DB objects should be created w/o schema prefix, since this file is executed in a separate schema context.
-* There should be no DROP statements in test scripts, since all objects created in the default schema will be cleaned-up by the test script executor.
 
 * When comparing some test results to known values there may be a need for a user defined error condition. This can be achieved by using `RAISE EXCEPTION` clause in a pl/pgsql block. Example:
 
