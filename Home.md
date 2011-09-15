@@ -3,8 +3,8 @@
 ## For Users:
 * [[Bug Reporting]]
 * [[User Forum|http://groups.google.com/group/madlib-user-forum ]]
-* [[Installation Guide (latest: v0.2beta)|Installation Guide (v0.2beta)]]
-* [[User Documentation (latest: v0.2beta)|http://doc.madlib.net]]
+* [[Installation Guide|Installation Guide (v0.2beta)]]
+* [[User Documentation (latest: v0.2.1beta)|http://doc.madlib.net]]
 
 ## For Developers:
 * [[Developers' Forum | https://groups.google.com/forum/#!forum/madlib-dev-forum]]
