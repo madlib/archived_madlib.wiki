@@ -34,6 +34,12 @@ As of July 8th, 2011:
 <td><input type="checkbox" disabled /></td>
 <td><input type="checkbox" disabled /></td>
 </tr>
+<tr align='center'><td>sampling</td><td>Sampling Methods</td>
+<td>Brian,Eugene,Aleks</td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+<td><input type="checkbox" disabled /></td>
+</tr>
 </table>
 
 ### v0.2.0beta:
