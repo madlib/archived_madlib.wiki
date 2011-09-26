@@ -29,6 +29,5 @@
 
 ### Design Specs:
 * [[Semantic Versioning|http://semver.org]]
-* [[VPS Configuration]]
 * [[MADlib Installer Specs]]
 * [[MADlib Benchmark Requirements]]
