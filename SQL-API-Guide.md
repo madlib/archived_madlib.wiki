@@ -12,8 +12,8 @@
    - 5.4. Parameter Validation
    - 5.5. Multi-User and Multi-Session Execution
 6. Support Modules
-   - 6.1. plpy.py
-   - 6.2. helper.py
+   - 6.1. DB connectivity: plpy.py
+   - 6.2. Python abstraction layer.
 
 # 1. Introduction
 The purpose of this document is to define the SQL Interface for MADlib algorithms. 
@@ -265,16 +265,15 @@ in multi-session or multi-user environment. Hence the following requirements sho
  
 * Any user output table given as an argument must not overwrite an existing database relation. In such case an error should be returned. 
 
-* Any execution specific tables should be locked in EXCLUSIVE MODE after creation. This functionality will be implemented inside the `helper.py` module routines, which should be used by MADlib developers whenever possible. 
-There is no need to release LOCKS as they will persist anyway until the end of the main UDF.
+* Any execution specific tables should be locked in EXCLUSIVE MODE after creation. This functionality will be implemented inside the Python abstraction layer. There is no need to release LOCKS as they will persist anyway until the end of the main UDF.
 
 # 6. Support Modules
 
-A set of Python functions to make coding easier.
+A set of Python modules to make MADlib development easier.
    
 ## 6.1. Module: plpy.py
 
-This module serves as the database access abstraction layer. Even though currently not used this module will provide easy portability between various MADlib platforms and interfaces. To clarify: PostrgreSQL PL/Python language currently uses an internal plpy.py module to implement seamless DB access (using "classic" PyGreSQL interface - see [[http://www.pygresql.org/pg.html]]). By adding a MADlib version of plpy.py we'll be able to more easily port code written for MADlib.  
+This module serves as the database access layer. Even though currently not used this module will provide easy portability between various MADlib platforms and interfaces. To clarify: PostrgreSQL PL/Python language currently uses an internal plpy.py module to implement seamless DB access (using "classic" PyGreSQL interface - see [[http://www.pygresql.org/pg.html]]). By adding a MADlib version of plpy.py we'll be able to more easily port code written for MADlib.  
 
 Currently implemented functionality:
 ```python
@@ -285,11 +284,11 @@ def info( msg)
 def error( msg)
 ```
 
-## 6.2. Module: helper.py (TO DO)
+## 6.2. Python abstraction layer (TO DO)
 
 This module consists of a set of functions to support common data validation and database object management tasks. 
 
-Current functions:
+Example functions:
 
   * table/view existence check
 
