@@ -12,7 +12,7 @@
    - 5.4. Parameter Validation
    - 5.5. Multi-User and Multi-Session Execution
 6. Support Modules
-   - 6.1. DB connectivity: plpy.py
+   - 6.1. DB connectivity module: plpy.py
    - 6.2. Python abstraction layer.
 
 # 1. Introduction
@@ -271,7 +271,7 @@ in multi-session or multi-user environment. Hence the following requirements sho
 
 A set of Python modules to make MADlib development easier.
    
-## 6.1. Module: plpy.py
+## 6.1. DB connectivity module: plpy.py
 
 This module serves as the database access layer. Even though currently not used this module will provide easy portability between various MADlib platforms and interfaces. To clarify: PostrgreSQL PL/Python language currently uses an internal plpy.py module to implement seamless DB access (using "classic" PyGreSQL interface - see [[http://www.pygresql.org/pg.html]]). By adding a MADlib version of plpy.py we'll be able to more easily port code written for MADlib.  
 
