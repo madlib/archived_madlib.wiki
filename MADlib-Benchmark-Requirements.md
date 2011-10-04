@@ -6,15 +6,19 @@ requirements for such a solution.
 
 The main goals for MADlib benchmarks are:
 
-- Competitive comparison (Priority 1)
+- Competitive comparison
 
     Our initial comparison targets should be R and Mahout, as it should be easy to setup corresponding tests on the same HW configuration. Initial testing could be performed on a single host.
 
-- Regression tests and other purposes (Priority 2)
+- Regression tests and other purposes
 
     We should keep a log book of current run-times and rerun the appropriate tests 
 after any substantial modifications to existing modules. The summary of it should be 
 available on the wiki.
+
+- Performance Improvements
+
+    The benchmark results should eventually be used to detect bottlenecks and to fix them.
 
 ## Non-Functional Requirements
 
@@ -23,20 +27,17 @@ the following characteristics:
 
 - Portability 
 
-    It must run on all OS and DB platforms supported by MADlib. We can ensure this requirement
-  by following the architecture of the MADlib installer (madpack), that is using db command-line
-  utility to generate data sets as well as execute performance test calls.
+    It must run on all OS and DB platforms supported by MADlib. Moreover, it needs to be possible to test other analytics utilities using the same command-line interface.
   
 - Scalability
 
     It should be easy to scale the data size for a predefined test. This should
-  apply to both the number of variables (table width) and the number of rows (table length).
-  Again, by using SQL to generate the data we can achieve a better scalability.
+  apply to both tables dimensions as well as the run-time environment.
   
 - Reproducibility
 
     It should be possible to rerun the performance test with identical starting conditions. 
-  This applies to both the data generation as well as the execution phase.
+  This applies to both the data generation as well as the execution phase. All test parameters need to be recorded.
 
 - Modularity
 
@@ -44,8 +45,7 @@ the following characteristics:
     
 - Automation
 
-    Execution of the benchmark (full or per module) should be easy to automate. 
-  Ideally this utility should be controlled from a single executable.
+    Execution of the benchmark (full or per module) should be easy to automate.
 
 ## Competitive Comparison
 
@@ -144,13 +144,32 @@ The initial comparison tests can be performed on a single machine using the foll
 
 ## Functional Requirements
 
-The benchmark tool shall:
+### Data generation:
 
-- Whenever possible, generate relations in parallel. 
+- It should be possible to generate data in parallel. For instance, on a Greenplum system, the external-table loading should be supported.
+- Whenever pseudo-random data is generated, the seed needs to be a parameter so that all tests are deterministic and reproducible.
+- For optimal performance, it is desirable that data generators can be implementable easily in compiled languages like C or C++.
+
+### Usage:
+
+- Usage of the performance benchmark tool should be similar to using madpack.
+    
+        madtest <madtest options> -p <platform> <platform options> -b <benchmark> <benchmark options>
+    
+    For instance, for benchmarking linear regression on Greenplum, one would write
+        
+        madtest -p greenplum -c localhost:5432/testdb -b LinearRegressionRandom --ivariables 10 --rows 20 --target_base_name bla
+
+- Options should be modular. E.g., it should be possible to add options to a particular benchmark without haveing to make any modifications to madtest.
+
+### Logging
+
+- Performance benchmark executions should be recorded for future reference, including as many parameters as possible that make each test reproducible.
+
 
 ## High-level Design
 
-The following class diagram shows the high-level design. Classes with a shaded background need to be implemented for each analytics tool and/or module. Classes with a plain background either lie outside the scope of the test framework and will not have to be implemented, or they are generic for all analytics tools and modules.
+The following class diagram shows the high-level design. A shaded background indicates interfaces that need to be implemented for the various combinations of analytics tools and modules. Classes with a plain background either lie outside the scope of the test framework and will not have to be implemented, or they are generic for all analytics tools and modules.
 
 For each analytics tool:
 
@@ -158,117 +177,13 @@ For each analytics tool:
 
 For each module:
 
-- An arbitrary number of data generators exist, each of which is implemented as one or more relation ("table") generators.
 - One or more *loggers* are implemented to process run-time statistics (usually, this means writing to persistant storage).
 
 For each pair of analytics tool and module:
 
-- A *data loader* is implemented that takes the output of each relation generator and converts it into the native format of the analytics tool. In PostgreSQL/Greenplum this would be loading into a table, whereas for other statistics software this would be writing out the data in the appropriate input file format (which might be a binary format).
-- A *test runner* is implemented that drives the test. It collects run-time statistics and sends them to the logger.
-
-![Class Diagram](MADlib-Benchmark-Requirements-img/classes.png)
-
-* * *
-
-## Benchmark Configuration
-
-In order to achieve scalable high performance data generation we should utilize 
-(whenever possible) the parallel nature of the target database. This would suggest
-using SQL to prepare the test data according to desired specifications. 
-
-Definitions of test data and test runs should be stored in configuration file(s),
-e.g. under `/madlib/src/perftest/<module>.yml`
-
-```yaml
-# 
-# MADlib Performance test configuration file structure 
-#
-
-#
-# Data definition:
-#
-DATA:
-  - TABLE:          my_table     
-    DISTRIBUTED_BY: column_name
-    #  
-    # Column definitions
-    #
-    COLUMNS:      
-      - COLUMN:     column_name
-        DATA_TYPE:  text | integer | float | boolean 
-        VALUES:     primary_key | weighted_list | random_dist | foreign_key
-        #
-        # Type definition
-        #
-        #   primary_key   - primary key, unique set of integers generated
-        #                   using a sequence. No additional config needed.
-        #   weighted_list - list of values with frequency weights assigned.
-        #                   Each value is drawn with probability of:
-        #                   P(value_x) = weight_x / sum(all_weights)
-        #   random_dist   - random number from a selected prob. distribution
-        #                   with specified seed and distribution parameters.
-        #   foreign_key   - randomly selected values from another table.column
-        #
-        # For random_list, random_number and foreign_key use SEED = constant 
-        # to make your data set repeatable.
-        #            
-        WEIGHTED_LIST: 
-           - VALUE:     val_1  
-             WEIGHT:    1
-           - VALUE:     val_2  
-             WEIGHT:    3
-        RANDOM_DIST:    
-            FUNCTION:   normal | chi-square | poisson | etc.
-            PARAMETERS: x,y,z,...
-        FOREIGN_KEY:    some_other_table.some_column     
-        SEED:           random | constant
-        LIKE:           other_column    # of the same table
-
-#  - TABLE:          ... 
-
-# 
-# Test run definition:
-#
-RUN:
-
-  - TEST: 1
-    # Standard SQL syntax
-    SQL: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
-    # Greenplum syntax
-    GREENPLUM: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
-    # Postgres syntax
-    POSTGRES: "SELECT * FROM MADLIB_SCHEMA.lin_reg();"
-
-#  - TEST: ...
-```
-
-## Data Generation and Test Execution
-
-   Since performance benchmark requires connection to a database with MADlib 
-extensions pre-installed it makes sense to use the MADlib installer (madpack)
-as the benchmark execution tool. This will 
-
-    # madpack -p postgres -c <connection_string> benchmark <benchmark_arguments>
-
-where _benchmark_arguments_ are:
-
-    -r rowsize              number of rows to generate for each test 
-    -c module_prefix        prefix for configuration files from '/madlib/perftest/*.yml' 
-                            to include in this benchmark (optional)
-
-## Benchmark Log
-
-Each performance benchmark execution should be recorded for future reference.
-
-Both data generation and test execution should be timed and all information 
-should be saved in a database table located in MADlib schema, e.g.:
+- A *relation generator* is implemented that outputs the benchmark relations in a format usable by the respective analytics tool. The code for the data generation should not be analytics-tool specific, but instead be shared among all analaytics tools.
+- A *test executor* is implemented that feeds the output of the relation generator into the analytics tool. For instance, for Greenplum, this includes setting up external tables whose source is the stdout stream of the relation generator. Then normal table would be created with the same data, and further preparation steps would take place (like running `ANALYZE` and flushing cashes). For other statistics software, the loading step is typically writing out the data in the appropriate input file format (which might be a binary format).
     
-    TABLE madlib.benchmark (
-        name        TEXT
-        config      TEXT
-        rowsize     BIGINT
-        dgen_start  TIMESTAMP
-        dgen_end    TIMESTAMP
-        run_names   TEXT[]      -- names/ids of all test runs 
-        run_times   FLOAT[]     -- run lenght (in sec) for each test run
-    )        
+    After the loading, the benchmark test is executed, but calling the machine-learning algorithm with the newly-loaded data. The results and run-time statistics are then passed to the logger.
+
+![Class Diagram](MADlib-Benchmark-Requirements-img/classes.png) 
