@@ -169,7 +169,7 @@ The initial comparison tests can be performed on a single machine using the foll
 
 ## High-level Design
 
-The following class diagram shows the high-level design. A shaded background indicates interfaces that need to be implemented for the various combinations of analytics tools and modules. Classes with a plain background either lie outside the scope of the test framework and will not have to be implemented, or they are generic for all analytics tools and modules.
+The following class diagram shows the high-level design. A shaded background indicates interfaces that need to be implemented for the various combinations of analytics tools and modules.
 
 For each analytics tool:
 
