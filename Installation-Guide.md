@@ -24,7 +24,7 @@ Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
 3.  Make sure the MADlib in-database registration utility (madack) will be able
     to locate your database installation:
     
-    -   For Greenplum, run `source /path/to/greenplum/greenplum.sh`
+    -   For Greenplum, run `source /path/to/greenplum/greenplum_path.sh`
     -   For PostgreSQL, make sure that `psql` is in PATH.
    
 4.  Register MADlib in your database (for example: $DBMS=greenplum,
