@@ -4,7 +4,7 @@
 * [[Bug Reporting]]
 * [[User Forum|http://groups.google.com/group/madlib-user-forum ]]
 * [[Installation Guide|Installation Guide]]
-* [[User Documentation (latest: v0.2.1beta)|http://doc.madlib.net]]
+* [[User Documentation|http://doc.madlib.net]]
 
 ## For Developers:
 * [[Developers' Forum | https://groups.google.com/forum/#!forum/madlib-dev-forum]]
