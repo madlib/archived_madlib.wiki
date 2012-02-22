@@ -78,4 +78,4 @@ MADlib installation, follow these hints:
     `rpm -i MADlib-ver_XYZ.rpm --relocate /usr/local=/other/directory`
 
 - When registering a MADlib version in your database (step 4 above), call
-  `/other/directory/madpack/bin/madpack` instead.
+  `/other/directory/madlib/bin/madpack` instead.
