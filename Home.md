@@ -5,6 +5,7 @@
 * [[User Forum|http://groups.google.com/group/madlib-user-forum ]]
 * [[Installation Guide|Installation Guide]]
 * [[User Documentation|http://doc.madlib.net]]
+* [[Platform Support Matrix]]
 
 ## For Developers:
 * [[Developers' Forum | https://groups.google.com/forum/#!forum/madlib-dev-forum]]
@@ -20,12 +21,10 @@
 * [[MADlib Installer Notes (v0.2beta)]]
 * [[Directory Tree Definitions]]
 
-### Current Status:
-* [[Module Development Status]]
-* [[Download Matrix]]
-* [[3rd Party Code]]
-* [[Proposed Methods (Will be moved to JIRA)|Proposed Methods]] 
-* [[Project Milestones]]
+### Status:
+* [[Module Development Status (out of date)|Module Development Status]]
+* [[3rd Party Code (out of date)|3rd Party Code]]
+* [[Proposed Methods (out of date)|Proposed Methods]] 
 
 ### Design Specs:
 * [[Semantic Versioning|http://semver.org]]
