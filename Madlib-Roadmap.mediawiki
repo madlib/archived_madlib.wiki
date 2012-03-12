@@ -1,5 +1,6 @@
-# Madlib Development timeline
-Madlib is currently on a quarterly release cadence with monthly 
+Madlib Development timeline
+----
+Madlib is currently on a quarterly release cadence with monthly development sprints.
 * March 1st: Call for features
 **  Random Forest - Studies indicate significant accuracy improvement over the existing C4.5 decision tree implementation.
 **  Variable Selection - Some research still needed to finalize precise methods
