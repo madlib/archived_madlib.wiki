@@ -28,3 +28,6 @@ MADlib v0.5
 * Aug 9th: Code Complete
 * Aug 30th: Testing certification complete
 * Sep 6th: Ship date MADlib v0.5
+----
+MADlib v1.0
+* Dec 6th: Ship date MADlib v1.0
