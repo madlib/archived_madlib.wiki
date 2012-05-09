@@ -20,11 +20,12 @@
 * [[MADlib C++ Abstraction Layer|The C++ Abstraction Layer]]
 * [[MADlib Installer Notes (v0.2beta)]]
 * [[Directory Tree Definitions]]
+* [[People and Roles]]
 
 ### Status:
 * [[MADlib Roadmap 2012|Madlib-Roadmap]]
+* [[3rd Party Code|3rd Party Code]]
 * [[Module Development Status (out of date)|Module Development Status]]
-* [[3rd Party Code (out of date)|3rd Party Code]]
 * [[Proposed Methods (out of date)|Proposed Methods]] 
 
 ### Design Specs:
