@@ -24,7 +24,7 @@
 
 ### Status:
 * [[MADlib Roadmap 2012|Madlib-Roadmap]]
-* [[3rd Party Code|3rd Party Code]]
+* [[MADlib License and 3rd Party Code|MADlib-License]]
 * [[Module Development Status (out of date)|Module Development Status]]
 * [[Proposed Methods (out of date)|Proposed Methods]] 
 
