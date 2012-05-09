@@ -57,7 +57,6 @@ The initial comparison tests can be performed on a single machine using the foll
     - MADlib on PostgreSQL 9.0
     - Alpine Miner on Greenplum 4.1
     - R
-    - Revolution
     - Hadoop/Mahout
 - **Algorithms**:
     - Naive-Bayes Classification: [[R|http://finzi.psych.upenn.edu/R/library/e1071/html/naiveBayes.html]], [[Mahout|https://cwiki.apache.org/MAHOUT/bayesian.html]]
