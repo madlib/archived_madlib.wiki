@@ -22,6 +22,10 @@ MADlib v0.4
 MADlib v0.5
 * May 31st: Call for features
 ** Any features that did not make the cut for MADlib v0.4
+** Variable Selection - Some research still needed to finalize precise methods.
+** CRF methods to support text extraction work
+** Multivariate Logistic Regression
+** Marginal effects for ols, logistic, and multivariate logistic
 ** TBD
 * June 21st: Design Specifications finalized for new content
 * July 19th: Status Checkpoint
