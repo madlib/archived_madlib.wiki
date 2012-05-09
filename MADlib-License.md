@@ -1,3 +1,20 @@
+MADlib is released with a BSD style license:
+
+> Portions of this software Copyright (c) 2010-2012 by EMC Corporation. All rights reserved.
+>
+> Portions of this software Copyright (c) 2010-2012 by Regents of the University of California. All rights reserved.
+> 
+> Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+> 
+> - Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+> 
+> - Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+***
+
+Additionally MADlib makes use of additional third party software, licensed as follows:
+
+# Third Party Licenses
 <table border="2">
 <tr align='center'><th>Library / Software</th><th>Licence</th><th>Link</th><th>Used in:</th><th>MADlib Version</th></tr>
 <tr><td>Armadillo, C++ linear algebra library</td><td>[[LGPLv3|http://www.gnu.org/licenses/lgpl-3.0.txt]]</td><td>[[http://arma.sourceforge.net/]]</td><td>C++ Abstraction Layer, other C++ code</td><td>v0.2, removed in v0.3</td></tr>
