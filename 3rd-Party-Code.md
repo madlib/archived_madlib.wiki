@@ -1,8 +1,8 @@
 <table border="2">
 <tr align='center'><th>Library / Software</th><th>Licence</th><th>Link</th><th>Used in:</th><th>MADlib Version</th></tr>
 <tr><td>Armadillo, C++ linear algebra library</td><td>[[LGPLv3|http://www.gnu.org/licenses/lgpl-3.0.txt]]</td><td>[[http://arma.sourceforge.net/]]</td><td>C++ Abstraction Layer, other C++ code</td><td>v0.2, removed in v0.3</td></tr>
-<tr><td>Boost</td><td>[[Boost Software License v1|http://www.boost.org/LICENSE_1_0.txt]]</td><td>[[http://www.boost.org/]]</td><td>C++ Abstraction Layer, other C++ code</td><td>v0.2beta and higher</td></tr>
-<tr><td>Doxypy.py</td><td>[[GPLv2|http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt]]<td>[[http://code.foosel.org/doxypy]]</td><td>doxypy.py (Doxygen filter for python files)</td><td>v0.2beta and higher</td></tr>
+<tr><td>Boost</td><td>[[Boost Software License v1|http://www.boost.org/LICENSE_1_0.txt]]</td><td>[[http://www.boost.org/]]</td><td>C++ Abstraction Layer, other C++ code</td><td>v0.2 and higher</td></tr>
+<tr><td>Doxypy.py</td><td>[[GPLv2|http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt]]<td>[[http://code.foosel.org/doxypy]]</td><td>doxypy.py (Doxygen filter for python files)</td><td>v0.2 and higher</td></tr>
 <tr><td>Eigen</td><td>[[GPLv2|http://eigen.tuxfamily.org/index.php?title=Licensing_FAQ]]</td><td>[[http://eigen.tuxfamily.org/index.php]]</td><td>C++ Abstraction Layer, other C++ code</td><td>v0.3 and higher</td></tr>
 <tr><td>CERN ROOT</td><td>[[LGPL|http://root.cern.ch/drupal/content/license]]</td><td>[[http://root.cern.ch/drupal/]]</td><td>Evaluating the Kolmogorov cumulative distribution function</td><td>v0.4 and higher</td></tr>
 <tr><td>LAPACK</td><td>[[Modified BSD|http://www.netlib.org/lapack/LICENSE.txt]]</td><td>[[http://www.netlib.org/lapack/]]</td><td>Implicitly (Armadillo)</td><td>v0.2, removed in v0.3</td></tr>
