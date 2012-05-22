@@ -43,11 +43,15 @@ Done with coding? Follow this to get your code checked-in:
 * Create a pull-request from your forked repository. 
   * Use different topic branches to separate your commits into few pull-requests.
   * If this sounds like Greek: read more about pull-requests here: [[http://help.github.com/send-pull-requests/]].
-* Create a JIRA Task: [[http://jira.madlib.net/]]   
-  * Use subject "pull-request" and explain the details.
-  * Put the github pull-request link into your JIRA. 
+  * Use an informative commit message, example:
+     \[Line 1\] Module Name: Main purpose in short
+     \[Line 2\] \(blank\)
+     \[Line 3+\] Description
+* Update the corresponding [[MADlib JIRA ticket|http://jira.madlib.net]]
+  * Mark the issue "For Review"
+  * Add a comment pointing to your pull request.
   * If you know who would be the best reviewer assigne the JIRA to that person. Otherwise don't worry.
 * Code comments are easy to add on Github. JIRA better serves as a high level log tracker.
 * Once the code is merged: 
   * Github pull request closes automagically
-  * JIRA must be closed manually 
+  * JIRA must be closed manually, this will be done by the Committer who merges the pull request.
