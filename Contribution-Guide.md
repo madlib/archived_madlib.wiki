@@ -44,9 +44,10 @@ Done with coding? Follow this to get your code checked-in:
   * Use different topic branches to separate your commits into few pull-requests.
   * If this sounds like Greek: read more about pull-requests here: [[http://help.github.com/send-pull-requests/]].
   * Use an informative commit message, example:
-     * ``[Line 1] Module Name: Main purpose in short``
-     * ``[Line 2] (blank)``
-     * ``[Line 3+] Description``
+      * ``[Line 1] Module Name: Main purpose in short``
+      * ``[Line 2] (blank)``
+      * ``[Line 3] Jira: MADLIB-12345``
+      * ``[Line 4+] Description``
 * Update the corresponding [[MADlib JIRA ticket|http://jira.madlib.net]]
   * Mark the issue "For Review"
   * Add a comment pointing to your pull request.
