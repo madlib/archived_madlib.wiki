@@ -6,24 +6,23 @@ Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
 
 1.  Download the MADlib binary installation package that is appropriate for your
     version of Greenplum or PostgreSQL:
-    * [Mac OS X 10.6 or higher (Greenplum 32-bit, PostgreSQL 64-bit)](http://www.madlib.net/files/madlib-0.3-Darwin.dmg)
-    * [CentOS / Red Hat 5 or higher (64-bit)](http://www.madlib.net/files/madlib-0.3-Linux.rpm)
+    * [Mac OS X 10.6 or higher (Greenplum 32-bit, PostgreSQL 64-bit)](http://www.madlib.net/files/madlib-0.4-Darwin.dmg)
+    * [CentOS / Red Hat 5 or higher (64-bit)](http://www.madlib.net/files/madlib-0.4-Linux.rpm)
     
     In the following, we will use `$MADLIB_PACKAGE` as a placeholder for the downloaded
     file.
     
 2.  Start the MADlib installation.<br><br> 
     _NOTE: If you already have MADlib installed on this machine this step will overwrite your previous MADlib binaries. If you would like to install it to a different location read the "Installing Multiple Versions of MADlib" section below._
-    -   Mac OS X: Double click on the installer package
-    -   RedHat /CentOS Linux: Run the following as root:
+    * Mac OS X: Double click on the installer package
+    * RedHat /CentOS Linux: Run the following as root:
 
             yum install $MADLIB_PACKAGE --nogpgcheck
    
 3.  Make sure the MADlib in-database registration utility (madack) will be able
     to locate your database installation:
-    
-    -   For Greenplum, run `source /path/to/greenplum/greenplum_path.sh`
-    -   For PostgreSQL, make sure that `psql` is in PATH.
+    * For Greenplum, run `source /path/to/greenplum/greenplum_path.sh`
+    * For PostgreSQL, make sure that `psql` is in PATH.
    
 4.  Register MADlib in your database (for example: $DBMS=greenplum,
     $HOST=localhost:5432, $DATABASE=testdb, $USER=gpadmin):
