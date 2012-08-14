@@ -18,8 +18,6 @@ MADlib v0.5
 *** Association Rules ([http://jira.madlib.net/browse/MADLIB-580 MADLIB-580])
 ** Miscellaneous Usability features
 *** Improved reporting of output for Association Rules ([http://jira.madlib.net/browse/MADLIB-411 MADLIB-411])
-*** More consistent user API across modules  ([http://jira.madlib.net/browse/MADLIB-587 MADLIB-587])
-*** TBD
 ** Improvements to testing framework
 * July 26th: Design Specifications finalized for new content
 * Aug 2nd: Status Checkpoint, push content that does not look on track for dev complete to next release.
@@ -31,4 +29,7 @@ MADlib v1.0
 * Sep 11th: Call for features
 ** Items deferred from v0.5
 *** Kalman Filters ([http://jira.madlib.net/browse/MADLIB-423 MADLIB-423])
+** Usability and consistency of interface
+*** More consistent user API across modules  ([http://jira.madlib.net/browse/MADLIB-587 MADLIB-587])
+** Improvements to testing framework
 * Oct 11th: Rough timeline for the release established
