@@ -10,8 +10,8 @@ MADlib v0.5
 ** Development of general convex optimization architecture, including support for:
 *** Neural Networks ([http://jira.madlib.net/browse/MADLIB-424 MADLIB-424])
 *** LASSO & Ridge Regression ([http://jira.madlib.net/browse/MADLIB-418 MADLIB-418])
-*** Performance and scalability for SVM ([http://jira.madlib.net/browse/MADLIB-xxx MADLIB-xxx])
-*** Conditional Random Fields ([http://jira.madlib.net/browse/MADLIB-xxx MADLIB-xxx])
+*** Performance and scalability for SVM ([http://jira.madlib.net/browse/MADLIB-627 MADLIB-627])
+*** Conditional Random Fields ([http://jira.madlib.net/browse/MADLIB-628 MADLIB-628])
 *** Kalman Filters ([http://jira.madlib.net/browse/MADLIB-423 MADLIB-423])
 ** Performance and scalability improvements
 *** K-means ([http://jira.madlib.net/browse/MADLIB-522 MADLIB-522],[http://jira.madlib.net/browse/MADLIB-454 MADLIB-454])
