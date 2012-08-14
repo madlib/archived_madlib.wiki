@@ -12,7 +12,6 @@ MADlib v0.5
 *** LASSO & Ridge Regression ([http://jira.madlib.net/browse/MADLIB-418 MADLIB-418])
 *** Performance and scalability for SVM ([http://jira.madlib.net/browse/MADLIB-627 MADLIB-627])
 *** Conditional Random Fields ([http://jira.madlib.net/browse/MADLIB-628 MADLIB-628])
-*** Kalman Filters ([http://jira.madlib.net/browse/MADLIB-423 MADLIB-423])
 ** Performance and scalability improvements
 *** K-means ([http://jira.madlib.net/browse/MADLIB-522 MADLIB-522],[http://jira.madlib.net/browse/MADLIB-454 MADLIB-454])
 *** Decision Trees and Random Forest ([http://jira.madlib.net/browse/MADLIB-445 MADLIB-445],[http://jira.madlib.net/browse/MADLIB-483 MADLIB-483],[http://jira.madlib.net/browse/MADLIB-496 MADLIB-496])
@@ -29,4 +28,7 @@ MADlib v0.5
 * Oct 4th: Estimated Ship date MADlib v0.5
 ----
 MADlib v1.0
-* TBD
+* Sep 11th: Call for features
+** Items deferred from v0.5
+*** Kalman Filters ([http://jira.madlib.net/browse/MADLIB-423 MADLIB-423])
+* Oct 11th: Rough timeline for the release established
