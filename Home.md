@@ -2,13 +2,13 @@
 
 ## For Users:
 * [[Bug Reporting]]
-* [[User Forum|http://dir.gmane.org/gmane.comp.statistics.madlib.user ]]  [[subscribe|http://madlib.net/mailman/listinfo/user]]
+* [[User Forum|http://dir.gmane.org/gmane.comp.statistics.madlib.user ]]  ([[subscribe|http://madlib.net/mailman/listinfo/user]])
 * [[Installation Guide|Installation Guide]]
 * [[User Documentation|http://doc.madlib.net]]
 * [[Platform Support Matrix]]
 
 ## For Developers:
-* [[Developers' Forum |http://dir.gmane.org/gmane.comp.statistics.madlib.devel]]  [[subscribe|http://madlib.net/mailman/listinfo/devel]]
+* [[Developers' Forum |http://dir.gmane.org/gmane.comp.statistics.madlib.devel]]  ([[subscribe|http://madlib.net/mailman/listinfo/devel]])
 
 ### Guides:
 * [[Contribution Guide]]
