@@ -2,13 +2,13 @@
 
 ## For Users:
 * [[Bug Reporting]]
-* [[User Forum|http://groups.google.com/group/madlib-user-forum ]]
+* [[User Forum|http://dir.gmane.org/gmane.comp.statistics.madlib.user ]]  [[subscribe|http://madlib.net/mailman/listinfo/user]]
 * [[Installation Guide|Installation Guide]]
 * [[User Documentation|http://doc.madlib.net]]
 * [[Platform Support Matrix]]
 
 ## For Developers:
-* [[Developers' Forum | https://groups.google.com/forum/#!forum/madlib-dev-forum]]
+* [[Developers' Forum |http://dir.gmane.org/gmane.comp.statistics.madlib.devel]]  [[subscribe|http://madlib.net/mailman/listinfo/devel]]
 
 ### Guides:
 * [[Contribution Guide]]
@@ -32,3 +32,4 @@
 * [[Semantic Versioning|http://semver.org]]
 * [[MADlib Installer Specs]]
 * [[MADlib Benchmark Requirements]]
+* [[MADlib Design document|http://madlib.net/design.pdf]]
