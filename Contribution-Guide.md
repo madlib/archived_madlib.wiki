@@ -55,4 +55,10 @@ Done with coding? Follow this to get your code checked-in:
 * Code comments are easy to add on Github. JIRA better serves as a high level log tracker.
 * Once the code is merged: 
   * Github pull request closes automagically
-  * JIRA must be closed manually, this will be done by the Committer who merges the pull request.
+  * JIRA must be resolved manually, this will be done by the Committer who merges the pull request.
+
+## Step 6: Testing by an independent Tester
+Once the code is developed all work is not yet done.  A functional test suite must be developed and added to the testsuite repository to ensure that automated test cases are run regularly. 
+* A Tester will review Resolved issues and work with the Developer to put together a test plan.
+* The test plan will be implemented and integrated into the testsuite github fork.
+* Once all tests are passing and the issue has been verified the Tester will transition the Jira from Resolved to Closed.
