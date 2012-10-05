@@ -19,7 +19,7 @@ Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
 
             yum install $MADLIB_PACKAGE --nogpgcheck
    
-3.  Make sure the MADlib in-database registration utility (madack) will be able
+3.  Make sure the MADlib in-database registration utility (madpack) will be able
     to locate your database installation:
     * For Greenplum, run `source /path/to/greenplum/greenplum_path.sh`
     * For PostgreSQL, make sure that `psql` is in PATH.
