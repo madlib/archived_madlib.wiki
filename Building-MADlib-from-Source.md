@@ -138,7 +138,7 @@ root directory) for more options, after having run `cmake` the first time.
 
     If GNU gcc is used to build MADlib and link against the GNU libstdc++, this
     option may be used to set the maximum version of libstdc++ acceptable as a
-    runtime-dependency (not supported on Mac OS X). E.g., if MADlib should
+    runtime dependency (not supported on Mac OS X). E.g., if MADlib should
     require no more than the libstdc++ shipped with gcc 4.1.2, call
     `./configure` with `-DLIBSTDCXX_COMPAT=40102`.
     
@@ -147,7 +147,7 @@ root directory) for more options, after having run `cmake` the first time.
     gcc 4.6.x.
     
     Setting this option will enable workarounds in
-    `src/ports/linux/utils/libstdcxx-compatibility.cpp`.
+    `src/utils/libstdcxx-compatibility.cpp`.
 
 - `BOOST_TAR_SOURCE` (default: *empty*)
 
