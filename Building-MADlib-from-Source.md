@@ -22,13 +22,14 @@ Building and Installing from Source
 Optional:
 
 - For generating user-level documentation (using `make doc`, see below):
-  + doxygen >= 1.7.3 to generate the user-level API reference in HTML format
+  + doxygen >= 1.7.3, flex >= 2.5.33, and bison >= 2.4 to generate the
+    user-level API reference in HTML format
   + A recent LaTeX installation for generating the formulas in the user-level
     documentation.
   + graphviz >= 2.28 to generate graphs for the doxygen documentation
 
 - For generating developer-level documentation (using `make devdoc`, see below):
-  + doxygen as above
+  + doxygen, flex, and bison as above
   + git >= 1.7 to download/update the local MathJax installation, which is used
     for displaying formulas in the developer-level documentation
 
@@ -132,6 +133,21 @@ root directory) for more options, after having run `cmake` the first time.
     
     Note: If no `GREENPLUM<...>_PG_CONFIG` is specified, the build script will
     look for `/usr/local/greenplum-db/bin/pg_config`.
+
+- `LIBSTDCXX_COMPAT` (default: *empty*)
+
+    If GNU gcc is used to build MADlib and link against the GNU libstdc++, this
+    option may be used to set the maximum version of libstdc++ acceptable as a
+    runtime-dependency (not supported on Mac OS X). E.g., if MADlib should
+    require no more than the libstdc++ shipped with gcc 4.1.2, call
+    `./configure` with `-DLIBSTDCXX_COMPAT=40102`.
+    
+    The current minimum value supported for option `LIBSTDCXX_COMPAT` is
+    `40102`, and the latest version of gcc supported when setting this option is
+    gcc 4.6.x.
+    
+    Setting this option will enable workarounds in
+    `src/ports/linux/utils/libstdcxx-compatibility.cpp`.
 
 - `BOOST_TAR_SOURCE` (default: *empty*)
 
