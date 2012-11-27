@@ -6,8 +6,8 @@ Single Node: Greenplum >= 4.0 or PostgreSQL >= 8.4
 
 1.  Download the MADlib binary installation package that is appropriate for your
     version of Greenplum or PostgreSQL:
-    * [Mac OS X 10.6 or higher (Greenplum 32-bit, PostgreSQL 64-bit)](http://www.madlib.net/files/madlib-0.4-Darwin.dmg)
-    * [CentOS / Red Hat 5 or higher (64-bit)](http://www.madlib.net/files/madlib-0.4-Linux.rpm)
+    * [Mac OS X 10.6 or higher (Greenplum 32-bit, PostgreSQL 64-bit)](http://www.madlib.net/files/madlib-0.5-Darwin.dmg)
+    * [CentOS / Red Hat 5 or higher (64-bit)](http://www.madlib.net/files/madlib-0.5-Linux.rpm)
     
     In the following, we will use `$MADLIB_PACKAGE` as a placeholder for the downloaded
     file.
