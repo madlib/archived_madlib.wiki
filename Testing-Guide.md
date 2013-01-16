@@ -4,7 +4,7 @@ Unit tests will be used to help ensure code quality and enable developers to tak
 
 Assume that $MADLIB is the top-level MADlib directory.
 
-* You must already have installed Boost version >=1.46 and have built the Boost.Test unit test framework library (i.e. `libboost_unit_test_framework.so`).  When configuring or calling cmake, make sure to set BOOST_ROOT to this Boost directory if it is not included in the cmake module search path.
+* You must already have installed Boost version >=1.46 and have built the Boost.Test unit test framework library (i.e. `libboost_unit_test_framework.so`).  When configuring or calling cmake for MADlib, make sure to set BOOST_ROOT to this Boost directory if it is not included in the cmake module search path.
 * All unit test source files will be located in `$MADLIB/src/tests`
 * Every newly-developed compute, transition, merge, and final function should have a unit test associated with it.**
 * Unit tests associated with one module should all be contained in the same source file (e.g. svm_tests.cpp)
