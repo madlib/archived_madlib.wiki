@@ -21,7 +21,7 @@
 
 ## Step 3: Fork MADlib project
 * Go to [[GitHub MADlib repo|https://github.com/madlib/madlib]] and fork the project using the FORK button (top right). 
-  * This step will create a "connected" copy of madlib/madlib repo under yourGitHubAccount/madlib.
+  * This step will create a "tracked" copy of madlib/madlib repo under yourGitHubAccount/madlib.
   * Need some help with forking? Check [[here|http://help.github.com/fork-a-repo/]]
 
 ## Step 4: Develop away... 
