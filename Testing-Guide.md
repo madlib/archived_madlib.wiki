@@ -17,7 +17,7 @@ To create a unit test file, take a look at dummy_tests.cpp and t_test_tests.cpp 
 
 * Add `#include <boost/test/unit_test.hpp>` in the source file
 * Follow the Boost.Test API to create test cases and test suites ([[Boost Test Library: The Unit Test Framework|http://www.boost.org/doc/libs/1_52_0/libs/test/doc/html/utf.html]])
-* Once you are done editing your unit test source file, save it and run `make` then `make test` in the build directory.  This will create and run a test suite encompassing all unit tests in $MADLIB/src/tests for each port version.  You should see an output like the following (e.g. if you have Postgres 9.2.x and GPDB 4.2.x installed):
+* Once you are done editing your unit test source file, save it and run `make` then `make test` in the build directory.  This will create and run a test suite encompassing all unit tests in $MADLIB/src/tests for each port version found on your system.  You should see an output like the following (e.g. if you have Postgres 9.2.x and GPDB 4.2.x installed):
     ```
     $ make test
     Running tests...
