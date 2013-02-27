@@ -14,7 +14,7 @@ Building and Installing from Source
 ** Build-time Requirements (required read):
 -------------------------------------------
 
-- CMake >= 2.8.4
+- CMake  2.8.4 or 2.8.5  (CMake 2.8.6 changes the way specfiles are generated and is not currently recommended)
 
 - Internet connection to automatically download MADlib's dependencies if needed
   (Boost, Eigen). See configuration options below.
