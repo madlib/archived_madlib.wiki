@@ -22,6 +22,7 @@
 * [[MADlib Installer Notes (v0.2beta)]]
 * [[Directory Tree Definitions]]
 * [[People and Roles]]
+* [[Design Document|http://madlib.net/design.pdf]]
 
 ### Status:
 * [[MADlib Roadmap 2012|Madlib-Roadmap]]
