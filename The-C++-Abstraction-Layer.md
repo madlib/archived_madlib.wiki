@@ -1,7 +1,7 @@
 # Writing Code for the MADlib C++ Abstraction Layer
 
 ## Preamble
-The MADlib C++ Abstraction Layer provides a means for writing platform-independent user-defined functions in C++. It provides a complete abstraction, performs all necessary type checking and embraces the [Armadillo C++ library](http://arma.sourceforge.net) for providing an intuitive and clean interface to high-performance linear-algebra functions (LAPACK).
+The MADlib C++ Abstraction Layer provides a means for writing platform-independent user-defined functions in C++. It provides a complete abstraction, performs all necessary type checking and embraces the [Eigen C++ Library](http://eigen.tuxfamily.org/) for providing an intuitive and clean interface to high-performance linear-algebra functions (LAPACK).
 
 ## Example:
 ```cpp
