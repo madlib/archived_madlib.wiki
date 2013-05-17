@@ -44,11 +44,11 @@ Follow the single-node installation, except in step 2 run the following steps (2
      
       gpscp -f seg_host_file $MADLIB_PACKAGE "=:$(pwd)"
    
-2.2. Run the following as root to perform the installation on all nodes:
+2.2. Run the following as root to perform the installation on all nodes: (the below example uses MADlib v0.6 as a example. Substitute this with the version you wish to install)
     
       gpssh -f seg_host_file << EOF
          cd "$(pwd)"
-         yum install madlib-gpXX-pgXX-0.6-Linux.rpm --nogpgcheck
+         yum install madlib-0.6-Linux.rpm --nogpgcheck
       EOF
 
 Other operating systems
