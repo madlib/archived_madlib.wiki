@@ -16,7 +16,7 @@ logging into [[MADlib JIRA|http://jira.madlib.net]]. If you don't have an accoun
 
 ### To suggest an improvement or a new feature:
 
-* Create a new issue >> **New Fature**.
+* Create a new issue >> **New Feature**.
 * Fill in the required (and optional) fields.
 
 ### Submit the issue.
