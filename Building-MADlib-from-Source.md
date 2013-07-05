@@ -14,7 +14,7 @@ Building and Installing from Source
 ** Build-time Requirements (required read):
 -------------------------------------------
 
-- CMake  2.8.4 or 2.8.5  (CMake 2.8.6 changes the way specfiles are generated and is not currently recommended)
+- CMake >= 2.10.2
 
 - Internet connection to automatically download MADlib's dependencies if needed
   (Boost, Eigen). See configuration options below.
@@ -35,8 +35,8 @@ Optional:
 
 - For generating a complete installation package (RPM, Package Maker, etc.; see
   below):
-  + PostgreSQL 8.4, 9.0, 9.1
-  + Greenplum 4.0, 4.1, 4.2
+  + PostgreSQL 9.0, 9.1, 9.2
+  + Greenplum 4.1, 4.2
   + All requirements for generating user-level documentation (see above)
 
 
@@ -48,7 +48,7 @@ From the MADlib root directory, execute the following commands:
 	./configure
 	cd build/
 	make
-    
+
 To build the user-level documentation using doxygen, run:
 
     make doc
@@ -111,13 +111,13 @@ root directory) for more options, after having run `cmake` the first time.
 
     List (separated by `;` without trailing space) of additional search
     paths (for each `${PREFIX_PATH}` in `${CMAKE_PREFIX_PATH}`, binaries are
-    searched for in `${PREFIX_PATH}/bin`, headers are searched for in 
+    searched for in `${PREFIX_PATH}/bin`, headers are searched for in
     `${PREFIX_PATH}/include`, etc.)
-    
+
     For instance, if Boost header files are located under a non-standard
     location like `/opt/local/include/boost`, run
     `./configure -DCMAKE_PREFIX_PATH=/opt/local`.
-    
+
 - `CMAKE_INSTALL_PREFIX` (default: `/usr/local/madlib`)
 
     Prefix when installing MADlib with `make install`. All files will be
@@ -130,7 +130,7 @@ root directory) for more options, after having run `cmake` the first time.
     Path to `pg_config` of the respective DBMS. If none is set, the build
     script will check if `$(command -v pg_config)` points to a
     PostgreSQL/Greenplum installation.
-    
+
     Note: If no `GREENPLUM<...>_PG_CONFIG` is specified, the build script will
     look for `/usr/local/greenplum-db/bin/pg_config`.
 
@@ -141,11 +141,11 @@ root directory) for more options, after having run `cmake` the first time.
     runtime dependency (not supported on Mac OS X). E.g., if MADlib should
     require no more than the libstdc++ shipped with gcc 4.1.2, call
     `./configure` with `-DLIBSTDCXX_COMPAT=40102`.
-    
+
     The current minimum value supported for option `LIBSTDCXX_COMPAT` is
     `40102`, and the latest version of gcc supported when setting this option is
     gcc 4.6.x.
-    
+
     Setting this option will enable workarounds in
     `src/utils/libstdcxx-compatibility.cpp`.
 
