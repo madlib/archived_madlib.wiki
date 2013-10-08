@@ -6,7 +6,7 @@ Prerequisites
 1. An installed version of the Pivotal Greenplum Database or PostgreSQL (64-bit) 9.0 or higher with plpython support enabled.
   * For the Pivotal Greenplum Database see your Pivotal account representative (http://gopivotal.com)
   * For PostgreSQL here is one installation method for CentOS:
- 
+
               # Install 64 bit Postgres 9.2, including plpython
               $ rpm -i http://yum.postgresql.org/9.2/redhat/rhel-6-x86_64/pgdg-centos92-9.2-6.noarch.rpm
               $ sudo yum install postgresql92 postgresql92-server postgresql92-contrib postgresql92-devel postgresql92-plpython postgresql92-plperl
@@ -22,8 +22,8 @@ Prerequisites
                   CREATE DATABASE maddb;
                   \q
 
-              # Configure your postgresql connection configuration. The following is a very permissive 
-              # configuration, depending on your security needs you may want to be more conservative. 
+              # Configure your postgresql connection configuration. The following is a very permissive
+              # configuration, depending on your security needs you may want to be more conservative.
               # See the postgres documentation for configuring your pg_hba.conf file for details:
               #     http://www.postgresql.org/docs/9.2/static/auth-pg-hba-conf.html
               $ nano /var/lib/pgsql/9.2/data/pg_hba.conf
@@ -46,8 +46,8 @@ Single Node: Greenplum >= 4.1 or PostgreSQL >= 9.0
 
 1.  Download the MADlib binary installation package that is appropriate for your
     version of Greenplum or PostgreSQL:
-    * [Mac OS X 10.6 or higher (Greenplum 32-bit, PostgreSQL 64-bit)](http://www.madlib.net/files/madlib-1.2-Darwin.dmg)
-    * [CentOS / Red Hat 5 or higher (64-bit)](http://www.madlib.net/files/madlib-1.2-Linux.rpm)
+    * [Mac OS X 10.6 or higher (Greenplum 32-bit, PostgreSQL 64-bit)](http://www.madlib.net/files/madlib-1.3-Darwin.dmg)
+    * [CentOS / Red Hat 5 or higher (64-bit)](http://www.madlib.net/files/madlib-1.3-Linux.rpm)
 
     In the following, we will use `$MADLIB_PACKAGE` as a placeholder for the downloaded
     file.
