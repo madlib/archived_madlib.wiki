@@ -14,6 +14,8 @@ Building and Installing from Source
 ** Build-time Requirements (required read):
 -------------------------------------------
 
+- PostgreSQL 9.0, 9.1 or 9.2 or Greenplum 4.1 or 4.2 (make sure `pg_config` can be found in your `$PATH`)
+
 - CMake >= 2.10.2
 
 - Internet connection to automatically download MADlib's dependencies if needed
