@@ -2,7 +2,7 @@
 
 ## For Users:
 * [[Bug Reporting]]
-* [[User Forum|http://dir.gmane.org/gmane.comp.statistics.madlib.user ]]  ([[subscribe|http://madlib.net/mailman/listinfo/user]])
+* [[User Forum|http://dir.gmane.org/gmane.comp.statistics.madlib.user ]]  ([[subscribe|http://madlib.net/mailman/listinfo/user]] or [[archive|http://madlib.net/pipermail/user/]])
 * [[Installation Guide|Installation Guide]]
 * [[User Documentation|http://doc.madlib.net]]
 * [[Platform Support Matrix]]
