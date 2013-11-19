@@ -8,7 +8,7 @@
 * [[Platform Support Matrix]]
 
 ## For Developers:
-* [[Developers' Forum |http://dir.gmane.org/gmane.comp.statistics.madlib.devel]]  ([[subscribe|http://madlib.net/mailman/listinfo/devel]])
+* [[Developers' Forum |http://dir.gmane.org/gmane.comp.statistics.madlib.devel]]  ([[subscribe|http://madlib.net/mailman/listinfo/devel]], [[archive|http://madlib.net/pipermail/devel/]])
 
 ### Guides:
 * [[Contribution Guide]]
