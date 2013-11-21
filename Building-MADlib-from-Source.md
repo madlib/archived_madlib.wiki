@@ -74,6 +74,7 @@ Notes:
   processor cores in your machine.
 - MADlib depends on the linear-algebra library Eigen. We always copy it into the
   MADlib build directory during the build process.
+- PostgreSQL 9.3 is not officially supported yet, but build from source may work without warranty with GCC >= 4.5.4.
 
 
 Building an installation package (RPM, Package Maker, ...)
