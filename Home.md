@@ -11,6 +11,7 @@
 * [[Developers' Forum |http://dir.gmane.org/gmane.comp.statistics.madlib.devel]]  ([[subscribe|http://madlib.net/mailman/listinfo/devel]], [[archive|http://madlib.net/pipermail/devel/]])
 
 ### Guides:
+* [[Quick Start Guide]]
 * [[Contribution Guide]]
 * [[Developer Documentation|http://devdoc.madlib.net/master]]
 * [[Anatomy of a MADlib Module|MADlib Module Anatomy]]
