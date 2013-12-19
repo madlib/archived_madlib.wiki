@@ -16,20 +16,24 @@ Pivotal Greenplum Database:
 Postgres:
   * on OSX double click the installer package
   * on Redhat / CentOS run the following as root:
+
 		yum install <madlib_package> --nogpgcheck
 
 Pivotal Greenplum Database:
   * on Redhat / CentOS run the following as gpadmin
+
                 gppkg install <madlib_package>
 
 ### 3.  Ensure that the environment is setup for you database deployment and that the database is up and running.
 	
 * Ensure that psql, postgres, and pg_config are in your path
+
 		which psql
 		which postgres
 		which pg_config
 
 * Ensure that the database is started and running
+
 		psql –c 'select version()' -c
 
 The above may need user/port/password setting depending on how the database has been configured.
@@ -37,9 +41,11 @@ The above may need user/port/password setting depending on how the database has 
 ### 4.  Run the MADlib deployment utility to deploy madlib into each database that you want to use it in:
 
 On Postgres:
+
 	/usr/local/madlib/bin/madpack –p postgres 
 
 On Pivotal Greenplum Database:
+
 	/usr/local/madlib/bin/madpack –p greenplum
 
 The above may need user/port/password setting depending on how the database has been configured.
@@ -47,9 +53,11 @@ The above may need user/port/password setting depending on how the database has 
 ### 5. Test your installation to validate proper installation
 
 On Postgres:
+
         /usr/local/madlib/bin/madpack –p postgres install-check
 
 On Pivotal Greenplum Database:
+
         /usr/local/madlib/bin/madpack –p greenplum install-check
 
 The above may need user/port/password setting depending on how the database has been configured.
@@ -70,11 +78,13 @@ There are a couple structures used by MADlib that are worth mentioning including
 MADlib does make use of the native ARRAY of the database engine and utilizes this capability in many algorithms.  Often the independent variable list is passed to a training function as an array either explicitly as an array expression or implicitly as a column that happens to be an array.
 
 _Example 1:_
+
     SELECT * 
     FROM madlib.linregr_train('input_table','output_table', 
                               'y', 'array[1, x1, x2, x3]');
 
 _Example 2:_
+
     CREATE TABLE input_table_2 as 
         SELECT y, array[1, x1, x2, x3] as x from input table;
     SELECT * 
