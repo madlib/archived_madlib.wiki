@@ -3,7 +3,7 @@ Installing MADlib
 
 Prerequisites
 -------------
-1. An installed version of the Pivotal Greenplum Database or PostgreSQL (64-bit) 9.0 or higher with plpython support enabled.
+1. An installed version of the Pivotal Greenplum Database 4.2 or PostgreSQL (64-bit) 9.1 or higher with plpython support enabled.
   * For the Pivotal Greenplum Database see your Pivotal account representative (http://gopivotal.com)
   * For PostgreSQL here is one installation method for CentOS:
 
@@ -41,7 +41,7 @@ Prerequisites
 
 
 
-Single Node: Greenplum >= 4.1 or PostgreSQL >= 9.0
+Single Node: Greenplum >= 4.2 or PostgreSQL >= 9.1
 --------------------------------------------------
 
 1.  Download the MADlib binary installation package that is appropriate for your
@@ -75,7 +75,7 @@ Single Node: Greenplum >= 4.1 or PostgreSQL >= 9.0
 
         /usr/local/madlib/bin/madpack -p $DBMS -c $USER@$HOST/$DATABASE install-check
 
-Multi-Node Cluster: Greenplum >= 4.1 on RedHat / CentOS Linux
+Multi-Node Cluster: Greenplum >= 4.2 on RedHat / CentOS Linux
 -------------------------------------------------------------
 
 Follow the single-node installation, except in step 2 run the following steps (2.1 and 2.2) instead:
