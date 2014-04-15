@@ -169,6 +169,9 @@ root directory) for more options, after having run `cmake` the first time.
 Debugging
 =========
 
+For GPDB, connecting to segment with the following options can be useful:
+`PGOPTIONS='-c gp_session_role=utility' psql -p $SEGMENT_PORT`
+
 For debugging it is helpful to generate an IDE project (e.g., XCode) with cmake
 and then connect to the running database process:
 
