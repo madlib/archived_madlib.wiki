@@ -14,7 +14,7 @@ Building and Installing from Source
 ** Build-time Requirements (required read):
 -------------------------------------------
 
-- PostgreSQL 9.0, 9.1 or 9.2 or Greenplum 4.1 or 4.2 (make sure `pg_config` can be found in your `$PATH`)
+- PostgreSQL 9.2 or 9.3 or Greenplum 4.2 or 4.3 (make sure `pg_config` can be found in your `$PATH`)
 
 - CMake >= 2.8.4
 
@@ -37,8 +37,8 @@ Optional:
 
 - For generating a complete installation package (RPM, Package Maker, etc.; see
   below):
-  + PostgreSQL 9.0, 9.1, 9.2
-  + Greenplum 4.1, 4.2
+  + PostgreSQL 9.2, 9.3
+  + Greenplum 4.2, 4.3
   + All requirements for generating user-level documentation (see above)
 
 
@@ -74,7 +74,6 @@ Notes:
   processor cores in your machine.
 - MADlib depends on the linear-algebra library Eigen. We always copy it into the
   MADlib build directory during the build process.
-- PostgreSQL 9.3 is not officially supported yet, but build from source may work without warranty with GCC >= 4.5.4.
 
 
 Building an installation package (RPM, Package Maker, ...)
