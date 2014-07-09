@@ -90,8 +90,7 @@ To create a complete installation package (for all supported DBMSs, equivalent
 to what is offered on the MADlib web site), make sure that the build process is
 able to locate the DBMS installations. For complete control, run `./configure`
 with arguments `-D<DBMS>_PG_CONFIG=/path/to/pg_config` for all `<DBMS>` in
-`POSTGRESQL_8_4`, `POSTGRESQL_9_0`, `POSTGRESQL_9_1`, `GREENPLUM_4_0`,
-`GREENPLUM_4_1`, and `GREENPLUM_4_2`.
+`POSTGRESQL_9_2`, `POSTGRESQL_9_3`, `GREENPLUM_4_2`, and `GREENPLUM_4_3`.
 
 
 Configuration Options:
