@@ -175,8 +175,17 @@ and then connect to the running database process:
 
 0. Generate XCode project with CMake (in MADlib root directory):
    `mkdir -p build/Xcode && cd build/Xcode && cmake -G Xcode ../..`
-1. Add an executable in XCode that points to the postgres binary
+1. Add an executable in XCode that points to the postgres binary you use to run madlib
    (e.g., `/usr/local/bin/postgres`)
 2. Do a `select pg_backend_pid();` in psql
-3. Choose "Run" -> "Attach to Process" -> "Process ID..." in XCode and enter
+3. Run a madlib function so that the progress load symbols from libmadlib.so
+4. Choose "Run" -> "Attach to Process" -> "Process ID..." in XCode and enter
    the process ID obtained in psql
+
+For GDB:
+
+1. `$ gdb /path/to/postgres`
+2. Do a `select pg_backend_pid();` in psql
+3. Run a madlib function so that the progress load symbols from libmadlib.so
+4. `$ attach $PG_BACKEND_PID` ($PG_BACKEND_PID from 2.)
+5. run the query that trigger the bug
