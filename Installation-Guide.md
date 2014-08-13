@@ -44,6 +44,8 @@ Prerequisites
 Single Node: Greenplum >= 4.2 or PostgreSQL >= 9.2
 --------------------------------------------------
 
+Note: For PostgreSQL on Mac OS X, Homebrew formulae is available: https://github.com/Homebrew/homebrew-science/blob/master/madlib.rb
+
 1.  Download the MADlib binary installation package that is appropriate for your
     version of Greenplum or PostgreSQL:
     * [Mac OS X 10.6 or higher (Greenplum 32-bit, PostgreSQL 64-bit)](http://www.madlib.net/files/madlib-1.3-Darwin.dmg)
