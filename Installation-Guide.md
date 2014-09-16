@@ -4,8 +4,8 @@ Installing MADlib
 Prerequisites
 -------------
 1. An installed version of the Pivotal Greenplum Database 4.2 or PostgreSQL (64-bit) 9.2 or higher with plpython support enabled.
-  * For the Pivotal Greenplum Database see your Pivotal account representative (http://gopivotal.com)
-  * For PostgreSQL here is one installation method for CentOS:
+  * For the Pivotal Greenplum Database, see your Pivotal account representative (http://pivotal.io)
+  * For PostgreSQL, here is one installation method for CentOS:
 
               # Install 64 bit Postgres 9.2, including plpython
               $ rpm -i http://yum.postgresql.org/9.2/redhat/rhel-6-x86_64/pgdg-centos92-9.2-6.noarch.rpm
@@ -47,9 +47,7 @@ Single Node: Greenplum >= 4.2 or PostgreSQL >= 9.2
 Note: For PostgreSQL on Mac OS X, Homebrew formulae is available: https://github.com/Homebrew/homebrew-science/blob/master/madlib.rb
 
 1.  Download the MADlib binary installation package that is appropriate for your
-    version of Greenplum or PostgreSQL:
-    * [Mac OS X 10.6 or higher (Greenplum 32-bit, PostgreSQL 64-bit)](http://www.madlib.net/files/madlib-1.3-Darwin.dmg)
-    * [CentOS / Red Hat 5 or higher (64-bit)](http://www.madlib.net/files/madlib-1.3-Linux.rpm)
+    version of Greenplum or PostgreSQL. (http://madlib.net/download)
 
     In the following, we will use `$MADLIB_PACKAGE` as a placeholder for the downloaded
     file.
@@ -57,7 +55,7 @@ Note: For PostgreSQL on Mac OS X, Homebrew formulae is available: https://github
 2.  Start the MADlib installation.<br><br>
     _NOTE: If you already have MADlib installed on this machine this step will overwrite your previous MADlib binaries. If you would like to install it to a different location read the "Installing Multiple Versions of MADlib" section below._
     * Mac OS X: Double click on the installer package
-    * RedHat /CentOS Linux: Run the following as root:
+    * Red Hat / CentOS Linux: Run the following as root:
 
             yum install $MADLIB_PACKAGE --nogpgcheck
 
@@ -77,7 +75,7 @@ Note: For PostgreSQL on Mac OS X, Homebrew formulae is available: https://github
 
         /usr/local/madlib/bin/madpack -p $DBMS -c $USER@$HOST/$DATABASE install-check
 
-Multi-Node Cluster: Greenplum >= 4.2 on RedHat / CentOS Linux
+Multi-Node Cluster: Greenplum >= 4.2 on Red Hat / CentOS Linux
 -------------------------------------------------------------
 
 Follow the single-node installation, except in step 2 run the following steps (2.1 and 2.2) instead:
