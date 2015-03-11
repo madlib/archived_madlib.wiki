@@ -3,8 +3,8 @@ Installing MADlib
 
 Prerequisites
 -------------
-1. An installed version of the Pivotal Greenplum Database 4.2 or PostgreSQL (64-bit) 9.2 or higher with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default.
-  * For the Pivotal Greenplum Database, see your Pivotal account representative (http://pivotal.io)
+1. An installed version of the Pivotal HAWQ, Pivotal Greenplum Database 4.2+ or PostgreSQL (64-bit) 9.2+ with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default.
+  * For the Pivotal HAWQ and Greenplum Database, see your Pivotal account representative (http://pivotal.io)
   * For PostgreSQL, here is one installation method for CentOS:
 
               # Install 64 bit Postgres 9.2, including plpython
@@ -41,7 +41,7 @@ Prerequisites
 
 
 
-Single Node: Greenplum >= 4.2 or PostgreSQL >= 9.2
+Single Node: HAWQ >= 1.2, Greenplum >= 4.2 or PostgreSQL >= 9.2
 --------------------------------------------------
 
 Note: For PostgreSQL on Mac OS X, Homebrew formulae is available: https://github.com/Homebrew/homebrew-science/blob/master/madlib.rb
@@ -75,16 +75,16 @@ Note: For PostgreSQL on Mac OS X, Homebrew formulae is available: https://github
 
         /usr/local/madlib/bin/madpack -p $DBMS -c $USER@$HOST/$DATABASE install-check
 
-Multi-Node Cluster: Greenplum >= 4.2 on Red Hat / CentOS Linux
+Multi-Node Cluster: HAWQ >= 1.2 or Greenplum >= 4.2 on Red Hat / CentOS Linux
 -------------------------------------------------------------
 
-Follow the single-node installation, except in step 2 run the following steps (2.1 and 2.2) instead:
+Follow the single-node installation, except in step 2 run the following steps instead:
 
-2.1. Copy the installation package to the segment nodes:
+1. Copy the installation package to the segment nodes:
 
       gpscp -f seg_host_file $MADLIB_PACKAGE "=:$(pwd)"
 
-2.2. Run the following as root to perform the installation on all nodes:
+2. Run the following as root to perform the installation on all nodes:
 
       gpssh -f seg_host_file << EOF
          cd "$(pwd)"
