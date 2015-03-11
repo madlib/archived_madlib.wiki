@@ -3,7 +3,7 @@ Installing MADlib
 
 Prerequisites
 -------------
-1. An installed version of the Pivotal Greenplum Database 4.2 or PostgreSQL (64-bit) 9.2 or higher with plpython support enabled.
+1. An installed version of the Pivotal Greenplum Database 4.2 or PostgreSQL (64-bit) 9.2 or higher with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default.
   * For the Pivotal Greenplum Database, see your Pivotal account representative (http://pivotal.io)
   * For PostgreSQL, here is one installation method for CentOS:
 
