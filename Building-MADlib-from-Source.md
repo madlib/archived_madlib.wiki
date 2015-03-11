@@ -14,7 +14,7 @@ Building and Installing from Source
 ** Build-time Requirements (required read):
 -------------------------------------------
 
-- PostgreSQL 9.2 or 9.3 or Greenplum 4.2 or 4.3 (make sure `pg_config` can be found in your `$PATH`)
+- PostgreSQL 9.2/9.3/9.4, HAWQ 1.2/1.3 or Greenplum 4.2/4.3 (make sure `pg_config` can be found in your `$PATH`)
 
 - CMake >= 2.8.4
 
