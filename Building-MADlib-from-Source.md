@@ -46,7 +46,7 @@ Optional:
 ** Build instructions (required read):
 --------------------------------------
 
-From the MADlib root directory, execute the following commands:
+From the MADlib<sup>&reg;</sup> root directory, execute the following commands:
 
 	./configure
 	cd build/

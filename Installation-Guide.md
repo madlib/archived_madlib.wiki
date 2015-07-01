@@ -1,4 +1,4 @@
-Installing MADlib
+Installing MADlib<sup>&reg;</sup>
 =================
 
 Prerequisites

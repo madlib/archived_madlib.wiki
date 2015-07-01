@@ -1,4 +1,4 @@
-## Welcome to MADlib Wiki!
+## Welcome to MADlib<sup>&reg;</sup> Wiki!
 
 ## For Users:
 * [[Bug Reporting]]

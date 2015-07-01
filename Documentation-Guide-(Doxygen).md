@@ -1,4 +1,4 @@
-### MADlib Doxygen Sites:
+### MADlib<sup>&reg;</sup> Doxygen Sites:
 * Latest release:
   * User Doc [[http://doc.madlib.net/]]
   * Developer Doc [[http://devdoc.madlib.net/]]
@@ -16,11 +16,11 @@
     - Translate CREATE FUNCTION and CREATE AGGREGATE statements into empty C++ function definitions
     - Both inline (C-style) comments of the form `/** ... */` and end-of-line comments of the form `--! ...\n` are recognized as Doxygen comments
     - Since PostgreSQL and GP disallow labeling the arguments of aggregate functions, the filter will automatically uncomment C-style comments that start with `/*+` (currently only at spots where it makes sense). The same can be used for default arguments (This is useful when using function overloading to mimic default arguments, which are not supported by Greenplum or PostgreSQL <= 8.2). Example
-        
+
             CREATE AGGREGATE fancyAggregate(/*+ "identifierA" */ INTEGER) ( ... )
             CREATE FUNCTION amazingFn(val DOUBLE PRECISION /*+ DEFAULT .01 */) RETURNS INTEGER ...
         will be translated into:
-        
+
             <inferredReturnType> fancyAggregate(integer identifierA) { };
             integer amazingFn(float8 val = .01) { };
     - For aggregates, the return type will be automatically inferred from the transition state / final function

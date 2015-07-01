@@ -1,4 +1,4 @@
-### MADlib Source Directory:
+### MADlib<sup>&reg;</sup> Source Directory:
 
 ```text
 madlib/
@@ -10,13 +10,13 @@ madlib/
     src/                    # source code
         config/                 # configuration files
             Ports.yml               # list of all target ports
-            Version.yml             # MADlib version file        
+            Version.yml             # MADlib version file
             Modules.yml             # default/full list of MADlib modules
 
         madpack/                # MADPack source files
             madpack.py              # main executable
             configyml.py            # YML config files helper
-            plpy.py                 
+            plpy.py
             argparse.py
 
         modules/                # Modules directory
@@ -29,8 +29,8 @@ madlib/
                 linear.cpp
                 logistic.cpp
                 test/
-                    linear.sql_in      
-                    logistic.sql_in      
+                    linear.sql_in
+                    logistic.sql_in
             ...
 
         ports/
@@ -46,8 +46,8 @@ madlib/
                     regress/                # User-defined aggregates are currently platform-dependent
                         linear.sql_in
                         test/
-                            linear.sql_in      
-                            logistic.sql_in    
+                            linear.sql_in
+                            logistic.sql_in
                     ...
             greenplum/
                 CMakeLists.txt      # Build script for Greenplum (uses files form ../postgres)
@@ -56,7 +56,7 @@ madlib/
                 ...
 ```
 
-### MADlib Build/Target Directory: 
+### MADlib Build/Target Directory:
 
 ```text
 /usr/local/share/madlib/
@@ -80,7 +80,7 @@ madlib/
         Ports.yml
         Version.yml
         Modules.yml
-    
+
     modules/                # Platform/DBMS independent sources (i.e., standard SQL, generic Python modules)
         prob/
             student.sql_in
@@ -106,8 +106,8 @@ madlib/
                     logistic.py
                     logistic.sql_in
                     test/
-                        linear.sql_in      
-                        logistic.sql_in 
+                        linear.sql_in
+                        logistic.sql_in
                 ...
         postgres/
             config/
@@ -115,7 +115,7 @@ madlib/
             madpack/
                 pygresql/           # PygreSQL (requires build phase)
                     __init__.py
-                    _pg.so              
+                    _pg.so
                     pg.py
                     pgdb.py
             modules/
@@ -128,8 +128,8 @@ madlib/
 /usr/local
 
     bin/
-        madpack -> /usr/local/shared/madlib/bin/madpack   
-        
+        madpack -> /usr/local/shared/madlib/bin/madpack
+
     man/
         man3/
             madpack.1 -> ...

@@ -1,6 +1,6 @@
 # Installation
 
-## Steps for Installing MADlib:
+## Steps for Installing MADlib<sup>&reg;</sup>:
 
 ### 1. Download the MADlib binary
 
@@ -25,7 +25,7 @@ Pivotal Greenplum Database:
                 gppkg install <madlib_package>
 
 ### 3.  Ensure that the environment is setup for you database deployment and that the database is up and running.
-	
+
 * Ensure that psql, postgres, and pg_config are in your path
 
 		which psql
@@ -42,7 +42,7 @@ The above may need user/port/password setting depending on how the database has 
 
 On Postgres:
 
-	/usr/local/madlib/bin/madpack –p postgres 
+	/usr/local/madlib/bin/madpack –p postgres
 
 On Pivotal Greenplum Database:
 
@@ -79,15 +79,15 @@ MADlib does make use of the native ARRAY of the database engine and utilizes thi
 
 _Example 1:_
 
-    SELECT * 
-    FROM madlib.linregr_train('input_table','output_table', 
+    SELECT *
+    FROM madlib.linregr_train('input_table','output_table',
                               'y', 'array[1, x1, x2, x3]');
 
 _Example 2:_
 
-    CREATE TABLE input_table_2 as 
+    CREATE TABLE input_table_2 as
         SELECT y, array[1, x1, x2, x3] as x from input table;
-    SELECT * 
+    SELECT *
     FROM madlib.linregr_train('input_table_2','output_table', 'y','x');
 
 The second form can sometimes lead to faster model training because it avoids having to convert data into an array during the training process.
@@ -121,7 +121,7 @@ _Example 2 – Utilizing array unnesting_
 
 _Result:_
 
-      feature  |       coef        |     std_err      |    t_statistic    |      p_value       
+      feature  |       coef        |     std_err      |    t_statistic    |      p_value
     -----------+-------------------+------------------+-------------------+--------------------
      intercept |  46312.6200010276 | 40885.2454316128 |  1.13274653269461 |  0.281407589038714
      x1        |  28.0425364522841 | 14.2433210730314 |  1.96882007422977 | 0.0746820465711091
@@ -169,7 +169,7 @@ _Example: If we had data that described various demographic data and other featu
 
 
 ### Regression Methods
-When the desired output is continuous in nature we use regression methods to build a model that predicts the output value.  
+When the desired output is continuous in nature we use regression methods to build a model that predicts the output value.
 
 _Example: If we had data that described properties of real estate listings then we could build a model to predict the sale value for homes based on the known characteristics of the houses.  This is a regression because the output response is continuous in nature rather than categorical._
 
@@ -186,7 +186,7 @@ _Example: In customer segmentation analysis the goal is to identify specific gro
 Topic modeling is similar to clustering in that it attempts to identify clusters of documents that are similar to each other, but it is more specialized in a text domain where it is also trying to identify the main themes of those documents.
 
 ### Association Rule Mining
-Also called market basket analysis or frequent itemset mining, this is attempting to identify which items tend to occur together more frequently than random chance would indicate suggesting an underlying relationship between the items.  
+Also called market basket analysis or frequent itemset mining, this is attempting to identify which items tend to occur together more frequently than random chance would indicate suggesting an underlying relationship between the items.
 
 _Example: In an online web store association rule mining can be used to identify what products tend to be purchased together.  This can then be used as input into a product recommender engine to suggest items that may be of interest to the customer and provide upsell opportunities._
 

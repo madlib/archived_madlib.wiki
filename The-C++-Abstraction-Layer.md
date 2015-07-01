@@ -1,4 +1,4 @@
-# Writing Code for the MADlib C++ Abstraction Layer
+# Writing Code for the MADlib<sup>&reg;</sup> C++ Abstraction Layer
 
 ## Preamble
 The MADlib C++ Abstraction Layer provides a means for writing platform-independent user-defined functions in C++. It provides a complete abstraction, performs all necessary type checking and embraces the [Eigen C++ Library](http://eigen.tuxfamily.org/) for providing an intuitive and clean interface to high-performance linear-algebra functions (LAPACK).
@@ -11,13 +11,13 @@ AnyValue student_t_cdf(AbstractDBInterface &db, AnyValue args) {
     // Arguments from SQL call
     const int64_t nu = *arg++;
     const double t = *arg;
-    
+
     /* We want to ensure nu > 0 */
     if (nu <= 0)
         throw std::domain_error("Student-t distribution undefined for "
             "degree of freedom <= 0");
 
-    return studentT_cdf(nu, t);    
+    return studentT_cdf(nu, t);
 }
 ```
 

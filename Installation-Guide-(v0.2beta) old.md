@@ -1,12 +1,12 @@
-## Prerequisites for MADlib:
+## Prerequisites for MADlib<sup>&reg;</sup>:
 
-* Greenplum Database >= 3.3 or PostgreSQL >= 8.4 
+* Greenplum Database >= 3.3 or PostgreSQL >= 8.4
 * Python >= 2.6 and PyGreSQL module:
   * Greenplum: both come with the DB package
   * PostgreSQL: must be installed manually
 * LAPACK library and header files (http://www.netlib.org/lapack/):
   * Mac OSX : lapack comes preinstalled (as part of the Accelerate framework)
-  * RedHat/CentOS : lapack comes with with the lapack-devel package 
+  * RedHat/CentOS : lapack comes with with the lapack-devel package
   * Solaris : lapack comes with the Oracle Performance Studio
 
 ## Installing from Binaries:
@@ -29,8 +29,8 @@
 
 2. Download the latest MADlib source code from Beta or Master branch: https://github.com/madlib/madlib/zipball/master. Unzip it to any location (let's call it `$MADLIB_SOURCE`).
 
-3. Build MADlib package. 
-<br><br>**NOTE**: by default MADlib installs in `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory (let's call it `$MADLIB_TARGET`): 
+3. Build MADlib package.
+<br><br>**NOTE**: by default MADlib installs in `/usr/local/madlib` so if you run this as a non-root user you should chose a different directory (let's call it `$MADLIB_TARGET`):
 ```
    cd $MADLIB_SOURCE
    # ./configure is a wrapper around cmake. As such, you can supply CMake arguments, e.g.:
@@ -56,11 +56,11 @@
 ```
 
 5. To install MADlib objects into a database schema (for example: host=localhost:5432, db=testdb, user=gpadmin) run:
-<br><br>   * **Greenplum**: 
+<br><br>   * **Greenplum**:
 ```
    $MADLIB_TARGET/madlib/bin/madpack -p greenplum -c gpadmin@localhost:5432/testdb install
 ```
-<br>   * **PostgreSQL**: 
+<br>   * **PostgreSQL**:
 ```
    $MADLIB_TARGET/madlib/bin/madpack -p postgres -c postgres@localhost:5432/testdb install
 ```
@@ -79,9 +79,9 @@ To install another MADlib package (of any version) on a system with an existing 
 1. When building from source: adjust `CMAKE_INSTALL_PREFIX` variable to a desired new location, e.g.:
 <br><br>`./configure -DCMAKE_INSTALL_PREFIX=$NEW_MADLIB_TARGET`
 
-2. When installing from binaries, e.g. from RPM: add `--relocate` parameter: 
+2. When installing from binaries, e.g. from RPM: add `--relocate` parameter:
 <br><br>`rpm -i MADlib-ver_XYZ.rpm --relocate /usr/local=/new/madlib/target`
 
 3. When installing database objects from any MADlib package:
-   * Source the proper database environment. 
+   * Source the proper database environment.
    * Call `madpack` installer from the $NEW_MADLIB_TARGET and point the connection string to the desired database/schema.
