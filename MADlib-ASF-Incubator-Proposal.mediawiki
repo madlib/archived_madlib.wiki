@@ -114,6 +114,7 @@ Runtime dependencies:
    * eigen-3.2.2 (Mozilla Public License)
    * pyxb-1.2.4 (Apache license version 2)
    * python (Python Software Foundation License Version 2)
+   * mathjax-2.5 (Apache license version 2)
 
 Build only dependencies:
    * doxypy-0.4.2 (GPL) 
