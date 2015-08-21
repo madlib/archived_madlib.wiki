@@ -6,14 +6,14 @@ MADlib occupies a unique niche in the realm of data science and machine learning
 == Proposal ==
 The current open source community behind MADlib feels that aligning itself with HAWQ's community, governance model, infrastructure and roadmap will allow the project to accelerate adoption and community growth. Given HAWQ's trajectory of entering Apache Software Foundation family as an Incubating project, we feel that the best course of action for MADlib is to follow a similar route.
 
-MADlib and HAWQ are complementary technologies in that MADlib in-database analytical functions can run within the HAWQ execution engine. (MADlib also runs on Greenplum Database and PostreSQL today.) It is expected that contributors to MADlib will be cognizant of the HAWQ ASF project and may contribute to it as well.  Contributors may also look at the HAWQ project as a starting port for ports to other parallel database engines. In short, collaboration between the two communities will make both projects more vibrant and advance the respective technologies in potentially novel directions.
+MADlib and HAWQ are complementary technologies in that MADlib in-database analytical functions can run within the HAWQ execution engine. (MADlib also runs on Greenplum Database and PostgreSQL today.) It is expected that contributors to MADlib will be cognizant of the HAWQ ASF project and may contribute to it as well.  Contributors may also look at the HAWQ project as a starting port for ports to other parallel database engines. In short, collaboration between the two communities will make both projects more vibrant and advance the respective technologies in potentially novel directions.
 
-Thus, the goal of this proposal is to bring the existing MADlib open source community into ASF, change the project's governance model to be the "Apache Way" and transition project's codebase and infrastructure into ASF INFRA. The community has agreed to transfer the brand name "MADlib" to Apache Software Foundation as well.
+Thus, the goal of this proposal is to bring the existing MADlib open source community into ASF, change the project's governance model to the "Apache Way" and transition the project's codebase and infrastructure into ASF INFRA. The community has agreed to transfer the brand name "MADlib" to Apache Software Foundation as well.
 
 Pivotal Inc. on behalf of the MADlib open source community is submitting this proposal to transition source code and associated artifacts (documentation, web site content, wiki, etc.) to the Apache Software Foundation Incubator under the Apache License, Version 2.0 and is asking Incubator PMC to established a MADlib incubating project.
 
 == Background ==
-MADlib grew out of discussions between database-engine developers, data scientists, IT architects and academics interested in new approaches to scalable, sophisticated in-database analytics. These discussions were written up in a paper in VLDB 2009 that coined the term “MAD Skills” for data analysis. The MADlib software project began the following year as a collaboration between researchers at UC Berkeley and engineers and data scientists at Pivotal (former EMC/Greenplum).  
+MADlib grew out of discussions between database engine developers, data scientists, IT architects and academics interested in new approaches to scalable, sophisticated in-database analytics. These discussions were written up in a paper in VLDB 2009 that coined the term “MAD Skills” for data analysis. The MADlib software project began the following year as a collaboration between researchers at UC Berkeley and engineers and data scientists at Pivotal (former EMC/Greenplum).  
 
 The initial MADlib codebase came from EMC/Greenplum, UC Berkeley, the University of Wisconsin, and the University of Florida.  Today MADlib has contributors from around the world including both individuals and institutions.  For example, recent contributions have come from Pivotal, Stanford University, and the University of Illinois at Chicago.  
 
@@ -96,7 +96,7 @@ The documentation is currently licensed under 2-clause BSD license.
 Initial source code is available at: 
    * MADlib: https://github.com/madlib/madlib
    * Testsuite: https://github.com/madlib/testsuite
-   * Contribs: https://github.com/madlib/contrib
+   * Contributors: https://github.com/madlib/contrib
 
 The code is currently licensed under 2-clause BSD license.
 
@@ -107,10 +107,10 @@ As soon as MADlib is approved to join the Incubator, the source code will be tra
 
 Runtime dependencies:
    * boost-1.47.0 (Boost Software License)
-   * _m_widen_init (license TBD)
+   * _m_widen_init (MIT for this subcomponent of GCC)
    * python-argparse-1.2.1 (PSF LICENSE AGREEMENT FOR PYTHON 2.7.1)
    * pyyaml-3.10 (MIT license)
-   * cern_root-5.34 (LGPL)
+   * cern_root-5.34 (LGPL, however this dependency will be removed since the 2 cern modules used are being entirely re-written in MADlib)
    * eigen-3.2.2 (Mozilla Public License)
    * pyxb-1.2.4 (Apache license version 2)
    * python (Python Software Foundation License Version 2)
