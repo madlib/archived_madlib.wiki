@@ -39,7 +39,7 @@ Given the high velocity of innovation happening in the underlying Hadoop ecosyst
 == Initial Goals ==
 Our initial goals are to bring MADlib into the ASF, transition the engineering and governance processes to be in accordance with the "Apache Way" and foster a collaborative development model closely aligned with that of HAWQ.  
 
-Another important goal is encouraging efforts to support other execution engines.
+Another important goal is encouraging efforts to port to other execution engines.
 
 The MADlib project will continue developing new functionality in an open, community-driven way. We envision accelerating innovation under ASF governance, in order to meet the requirements of a wide variety of predictive analytics use cases.
 
