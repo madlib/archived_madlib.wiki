@@ -6,7 +6,9 @@ MADlib occupies a unique niche in the realm of data science and machine learning
 == Proposal ==
 The current open source community behind MADlib feels that aligning itself with HAWQ's community, governance model, infrastructure and roadmap will allow the project to accelerate adoption and community growth. Given HAWQ's trajectory of entering Apache Software Foundation family as an Incubating project, we feel that the best course of action for MADlib is to follow a similar route.
 
-MADlib and HAWQ are complementary technologies in that MADlib in-database analytical functions can run within the HAWQ execution engine. (MADlib also runs on Greenplum Database and PostgreSQL today.) It is expected that contributors to MADlib will be cognizant of the HAWQ ASF project and may contribute to it as well.  Contributors may also look at the HAWQ project as a starting port for ports to other parallel database engines. In short, collaboration between the two communities will make both projects more vibrant and advance the respective technologies in potentially novel directions.
+MADlib and HAWQ are complementary technologies in that MADlib in-database analytical functions can run within the HAWQ execution engine. (MADlib also runs on Greenplum Database and PostgreSQL today.) It is expected that contributors to MADlib will be cognizant of the HAWQ ASF project and may contribute to it as well.  In short, collaboration between the two communities will make both projects more vibrant and advance the respective technologies in potentially novel directions.
+
+Contributors may also look at the HAWQ project as a starting port for ports to other parallel database engines. This proposal highly encourages this type of work as it would help to further realize the original cross-platform goal of MADlib as envisioned by its originators.
 
 Thus, the goal of this proposal is to bring the existing MADlib open source community into ASF, change the project's governance model to the "Apache Way" and transition the project's codebase and infrastructure into ASF INFRA. The community has agreed to transfer the brand name "MADlib" to Apache Software Foundation as well.
 
@@ -17,7 +19,7 @@ MADlib grew out of discussions between database engine developers, data scientis
 
 The initial MADlib codebase came from EMC/Greenplum, UC Berkeley, the University of Wisconsin, and the University of Florida.  The project was publicly documented in a paper at VLDB 2012 (http://vldb.org/pvldb/vol5/p1700_joehellerstein_vldb2012.pdf).  Today MADlib has contributors from around the world including both individuals and institutions.  For example, recent contributions have come from Pivotal, Stanford University, and the University of Illinois at Chicago.  
 
-MADlib was conceived from the outset as a free, open source library for all to use and contribute to.  Since 2009, the community has steadily added new methods in the areas of mathematics, statistics, machine learning, and data transformation.  The current library includes over 30 principle algorithms as well as many additional operators and utility functions.
+MADlib was conceived from the outset as a free, open source library for all to use and contribute to.  Since its inception, the community has steadily added new methods in the areas of mathematics, statistics, machine learning, and data transformation.  The current library includes over 30 principle algorithms as well as many additional operators and utility functions.
 
 The methods in MADlib are designed both for in- or out-of-core execution, and for the shared-nothing, scale-out parallelism offered by modern parallel database engines, ensuring that computation is done close to the data. The core functionality is written in declarative SQL statements, which orchestrate data movement to and from disk, and across networked machines. Single-node inner loops take advantage of SQL extensibility to call out to high performance math libraries in user-defined scalar and aggregate functions. At the highest level, tasks that require iteration and/or structure definition are coded in Python driver routines, which are used only to kick off the data-rich computations that happen within the database engine.
 
@@ -35,7 +37,9 @@ Since MADlib is a SQL-based interface, organizations do not need to re-train the
 Given the high velocity of innovation happening in the underlying Hadoop ecosystem, any SQL-based predictive analytics technology that plays in this ecosystem must be commensurately agile to keep up with the community. We strongly believe that in the Big Data space, this can be optimally achieved through a vibrant, diverse, self-governed community collectively innovating around a single codebase while at the same time cross-pollinating with various other data management communities. Apache Software Foundation is the ideal place to meet those ambitious goals.
 
 == Initial Goals ==
-Our initial goals are to bring MADlib into the ASF, transition the engineering and governance processes to be in accordance with the "Apache Way" and foster a collaborative development model closely aligned with that of HAWQ.
+Our initial goals are to bring MADlib into the ASF, transition the engineering and governance processes to be in accordance with the "Apache Way" and foster a collaborative development model closely aligned with that of HAWQ.  
+
+Another important goal is encouraging efforts to support other execution engines.
 
 The MADlib project will continue developing new functionality in an open, community-driven way. We envision accelerating innovation under ASF governance, in order to meet the requirements of a wide variety of predictive analytics use cases.
 
