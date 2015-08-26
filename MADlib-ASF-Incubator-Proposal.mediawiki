@@ -76,6 +76,8 @@ So far, the project's governance model has explicitly been a "benevolent dictato
 === Orphaned products ===
 The community proposing MADlib for incubation is an independent open source community. Even though Pivotal happens to be the biggest corporate sponsor of the project (by means of employing the core team) the community goes beyond those affiliated with Pivotal. On top of that, Pivotal is fully committed to maintain its position as one of the leading providers of SQL-based analytics aimed squarely at data scientists. MADlib is the only game in town that can leverage SQL APIs ranging from traditional RDBMS technology all the way to data warehousing (Pivotal Greenplum Database) and into SQL-on-Hadoop (HAWQ). Moreover, Pivotal has a vested interest in making MADlib succeed by driving its close integration with sister ASF projects. We expect this to further reduces the risk of orphaning the product.
 
+Even in the absence of support by a particular vendor such as Pivotal, and in a worst-case scenario where HAWQ and Greenplum Database fail to gain traction in OSS, the existence of an established PostgreSQL OSS project means there’s will still be a working stack for MADlib.
+
 === Inexperience with Open Source ===
 MADlib has been an open source project from the outset. All developers working on the project (regardless of their employment affiliation) did so completely in the open. While the governance model of MADlib has been more of a benevolent dictator model, the project has always been receptive to accepting contributions from all sources and including them in future releases based on thorough code review, testing, and compliance with the project’s coding best practices.
 
