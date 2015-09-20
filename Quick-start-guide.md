@@ -1,0 +1,1 @@
+￼￼The tumor was analyzed by high resolution SNP array.
