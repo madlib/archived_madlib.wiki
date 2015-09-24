@@ -1,23 +1,21 @@
 ## Installation
 
-- `brew install gcc49` and add it to the path in front of the system default gcc
-- `brew install bison` and link the bin file to `/usr/local/bin`
-- `brew install flex` and link the bin file to `/usr/local/bin` as well as the include header file `FlexLexer.h` to `/usr/local/include`
-- install postgres with python support, e.g., `brew install postgresql --with-python`
-- set environment variables for postgres (see file .pg_profile). Particularly, set `$PGHOST`, `PGDATA`, `$PGPORT_94` and `$PGDATABASE`
-- `initdb`
-- start postgres, e.g., `pg_ctl -D $PGDATA -l /tmp/pg94_log start`
-- `createdb $PGDATABASE`
-- in the project root run the following commands
+Requirements for installing MADlib: 
+- gcc 
+- flex (>= 2.5.35)
+- bison (>= 2.4) -- (**verify this**)
+- An installed version of the Pivotal HAWQ, Pivotal Greenplum Database 4.2+ or PostgreSQL (64-bit) 9.2+ with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default.
+
+Steps to follow: 
+- Set environment variables for database. Particularly, set `$PGHOST`, `PGDATA`, `$PGPORT_94` and `$PGDATABASE`
+- In the project root run the following commands
 ```bash
 mkdir build
 cd build
 cmake ..
 make
 ```
-- install madlib in the database. In the build folder run `./src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install`
-- make sure psql runs
-    + type `psql`, or equivalently, `psql -d $PGDATABASE`.
+- Install madlib in the database. In the build folder run `./src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install`
 
 ## Adding A New Module
 
@@ -44,14 +42,13 @@ and create two folders:
 and 
 `./src/modules/hello_world`. The names of the folders need to match the name of the module specified in `Modules.yml`.
 
-
-
 #### Define the SQL functions
 Create file `avg_var.sql_in` under folder `./src/ports/postgres/modules/hello_world`. Inside this file we define the aggregate function and other helper functions for computing mean and variance. The actual implementations of those functions will be in separate C++ files which we will describe in the next section.
 
-At the beginning of file `avg_var.sql_in` the command `m4_include(`SQLCommon.m4')` includes all the necessary macro definitions. 
+At the beginning of file `avg_var.sql_in` the command `m4_include(`SQLCommon.m4')` is necessary to run the [m4 macro processor](http://www.gnu.org/software/m4/m4.html). M4 is used to add platform-specific commands in the SQL definitions. 
 
 We define the aggregate function `avg_var` using built-in PostgreSQL command [`CREATE AGGREGATE`](http://www.postgresql.org/docs/9.4/static/sql-createaggregate.html). 
+
 ```sql
 DROP AGGREGATE IF EXISTS MADLIB_SCHEMA.avg_var(DOUBLE PRECISION);
 CREATE AGGREGATE MADLIB_SCHEMA.avg_var(
@@ -67,15 +64,15 @@ CREATE AGGREGATE MADLIB_SCHEMA.avg_var(
 We also define parameters passed to `CREATE AGGREGATE`:
 
 - `SFUNC`
-    + the name of the state transition function to be called for each input row. The state transition function, or avg_var_transition in this example, is defined in the same file `avg_var.sql_in` and implemented later in C++.
+    + the name of the state transition function to be called for each input row. The state transition function, or `avg_var_transition` in this example, is defined in the same file `avg_var.sql_in` and implemented later in C++.
 - `FINALFUNC`
-    + the name of the final function called to compute the aggregate's result after all input rows have been traversed. The final function, or avg_var_final in this example, is defined in the same file `avg_var.sql_in` and implemented later in C++.
+    + the name of the final function called to compute the aggregate's result after all input rows have been traversed. The final function, or `avg_var_final` in this example, is defined in the same file `avg_var.sql_in` and implemented later in C++.
 - `PREFUNC`
-    + the name of the merge function called to combine the aggregate's state values after each segment, or partition, of data has been traversed. The merge function is only needed when the data is split into several segments and stored in a distributed fashion. For PostgreSQL the data is stored locally and the merge function is not necessary. For completeness we implement a merge function called `avg_var_merge_states` in this guide.
+    + the name of the merge function called to combine the aggregate's state values after each segment, or partition, of data has been traversed. The merge function is needed for distributed datasets on Greenplum and HAWQ. For PostgreSQL, the data is stored locally and the merge function is not necessary. For completeness we implement a merge function called `avg_var_merge_states` in this guide.
 - `INITCOND`
-    + the initial condition for the state value. In this example it is a all-zero double array corresponding to the values of mean, variance and the number of rows, respectively.
+    + the initial condition for the state value. In this example it is an all-zero double array corresponding to the values of mean, variance, and the number of rows, respectively.
 
-The transition, merge and final functions are defined in the same file `avg_var.sql_in` as the aggregate function. More details about those functions can be found in the [PostgreSQL documentation](http://www.postgresql.org/docs/9.4/static/sql-createaggregate.html). 
+The transition, merge, and final functions are defined in the same file `avg_var.sql_in` as the aggregate function. More details about those functions can be found in the [PostgreSQL documentation](http://www.postgresql.org/docs/devel/static/sql-createaggregate.html). 
 
 #### Implement the functions in C++
 Create the header and the source files, `avg_var.hpp` and `avg_var.cpp`, under the folder `./src/modules/hello_world`. In the header file we declare the transition, merge and final functions using the macro `DECLARE_UDF(MODULE, NAME)`. For example, the transition function `avg_var_transition` is declared as `DECLARE_UDF(hello_world, avg_var_transition)`. The macro `DECLARE_UDF` is defined in the file `dbconnector.hpp` under `./src/ports/postgres/dbconnector`.
@@ -112,7 +109,7 @@ avg_var_transition::run(AnyType& args) {
     return state;
 }
 ```
-- there are two arguments for `avg_var_transition`, as specified in `avg_var.sql_in`. The first one is an array of SQL double type, corresponding to the current mean, variance and number of rows traversed, and the second one is a double representing the current row value.
+- there are two arguments for `avg_var_transition`, as specified in `avg_var.sql_in`. The first one is an array of SQL double type, corresponding to the current mean, variance, and number of rows traversed and the second one is a double representing the current row value.
 - we will describe class `AvgVarTransitionState` later. Basically it takes `args[0]`, a SQL double array, passes the data to the appropriate C++ types and store them in the `state` instance.
 - both the mean and the variance are updated in an on-line fashion to avoid accumulating intermediate large sum.
 
@@ -181,7 +178,7 @@ AvgVarTransitionState &operator+=(
     return *this;
 }
 ```
-- given the mean, variance and the size of two data sets, this method, derived from [Welford’s method](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance), computes the mean and variance of the two data sets combined.
+- Given the mean, variance and the size of two data sets, [Welford’s method](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance), computes the mean and variance of the two data sets combined.
 
 #### Register the C++ header files
 The SQL functions defined in `avg_var.sql_in` need to be able to locate the actual implementations from the C++ files. This is done by simply adding the following line to the file `declarations.hpp` under `./src/modules/`
