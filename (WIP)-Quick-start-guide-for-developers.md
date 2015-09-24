@@ -4,7 +4,7 @@ Requirements for installing MADlib:
 - gcc 
 - flex (>= 2.5.35)
 - bison (>= 2.4) -- (**verify this**)
-- An installed version of the Pivotal HAWQ, Pivotal Greenplum Database 4.2+ or PostgreSQL (64-bit) 9.2+ with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default.
+- An installed version of Pivotal HAWQ, Pivotal Greenplum Database 4.2+ or PostgreSQL (64-bit) 9.2+ with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default.
 
 Steps to follow: 
 - Set environment variables for database. Particularly, set `$PGHOST`, `PGDATA`, `$PGPORT_94` and `$PGDATABASE`
