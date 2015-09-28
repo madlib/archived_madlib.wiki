@@ -32,7 +32,7 @@ Below are the main steps we will go through in this guide:
 3. implement the functions in C++
 4. register the C++ header files
 
-#### Register the module
+#### 1. Register the module
 Add the following line to the file called `Modules.yml` under `./src/config/`
 ```yaml
 - name: hello_world
@@ -42,7 +42,7 @@ and create two folders:
 and 
 `./src/modules/hello_world`. The names of the folders need to match the name of the module specified in `Modules.yml`.
 
-#### Define the SQL functions
+#### 2. Define the SQL functions
 Create file `avg_var.sql_in` under folder `./src/ports/postgres/modules/hello_world`. Inside this file we define the aggregate function and other helper functions for computing mean and variance. The actual implementations of those functions will be in separate C++ files which we will describe in the next section.
 
 At the beginning of file `avg_var.sql_in` the command `m4_include(`SQLCommon.m4')` is necessary to run the [m4 macro processor](http://www.gnu.org/software/m4/m4.html). M4 is used to add platform-specific commands in the SQL definitions. 
@@ -74,7 +74,7 @@ We also define parameters passed to `CREATE AGGREGATE`:
 
 The transition, merge, and final functions are defined in the same file `avg_var.sql_in` as the aggregate function. More details about those functions can be found in the [PostgreSQL documentation](http://www.postgresql.org/docs/devel/static/sql-createaggregate.html). 
 
-#### Implement the functions in C++
+#### 3. Implement the functions in C++
 Create the header and the source files, `avg_var.hpp` and `avg_var.cpp`, under the folder `./src/modules/hello_world`. In the header file we declare the transition, merge and final functions using the macro `DECLARE_UDF(MODULE, NAME)`. For example, the transition function `avg_var_transition` is declared as `DECLARE_UDF(hello_world, avg_var_transition)`. The macro `DECLARE_UDF` is defined in the file `dbconnector.hpp` under `./src/ports/postgres/dbconnector`.
 
 Under the hood, each of the three UDFs is declared as a subclass of `dbconnector::postgres::UDF`. The behavior of those UDFs is solely determined by its member function 
@@ -180,8 +180,124 @@ AvgVarTransitionState &operator+=(
 ```
 - Given the mean, variance and the size of two data sets, [Welford’s method](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance), computes the mean and variance of the two data sets combined.
 
-#### Register the C++ header files
+#### 4. Register the C++ header files
 The SQL functions defined in `avg_var.sql_in` need to be able to locate the actual implementations from the C++ files. This is done by simply adding the following line to the file `declarations.hpp` under `./src/modules/`
 ```c++
 #include "hello_world/avg_var.hpp"
 ```
+
+## Adding An Iterative UDF
+
+In this session we demonstrate a slightly more complicated example which requires invoking a UDA iteratively. Such cases can often be found in many machine learning modules where the underlying optimization algorithm take iterative steps towards the optimum of the objective. In this example we 
+implement a simple logistic regression solver as an iterative UDF. Particularly, the user will be able to type the following command in `psql` to train a logistic regression classifier:
+```sql
+SELECT madlib.logregr_simple_train('patients','out', 'second_attack', 'ARRAY[1, treatment, trait_anxiety]')
+```
+and to see the results:
+```sql
+SELECT * FROM out
+```
+Here the data is stored in a SQL TABLE called `patients`. The target for logistic regression is the column `second_attach` and the features are columns `treatment` and `trait_anxiety`. The `1` entry in the `ARRAY` denotes an additional bias term in the model.
+
+We add the solver to the `hello_world` module created above. Here are the main steps to follow:
+
+- in `./src/ports/postgres/modules/hello_world`
+    + create file `__init__.py_in`
+    + create file `simple_logistic.py_in`
+    + create file `simple_logistic.sql_in`
+- in `./src/modules/hello_world`
+    + create file `simple_logistic.cpp`
+    + create file `simple_logistic.hpp`
+- in `./src/modules`
+    + modify file `declarations.hpp` -- appending a new line `#include "hello_world/simple_logistic.hpp"` to the end.
+
+Compared to the steps presented in the last session, here we do not need to modify the `Modules.yml` file because we are not creating new module. Another main difference is that we create an additional `.py_in` python file along with the `.sql_in` file. And that is where most of the iterative logic will be implemented. 
+
+#### Overview
+
+The overall logic is split into three parts. All the UDF and UDA are defined in `simple_logistic.sql_in`. The `transition`, `merge` and `final` functions are implemented in C++. Those functions together constitute the UDA called `__logregr_simple_step` which takes one step from the current state to decrease the logistic regression objective. And finally in `simple_logistic.py_in` the `plpy` package is used to implement in python a UDF called `logregr_simple_train` which invokes `__logregr_simple_step` iteratively until convergence. 
+
+Note that The SQL function `logregr_simple_train` is defined in `simple_logistic.sql_in` as following:
+```sql
+CREATE OR REPLACE FUNCTION MADLIB_SCHEMA.logregr_simple_train (
+    source_table        VARCHAR,
+    out_table           VARCHAR,
+    dependent_varname   VARCHAR,
+    independent_varname VARCHAR,
+    max_iter            INTEGER,
+    tolerance           DOUBLE PRECISION,
+    verbose             BOOLEAN
+) RETURNS VOID AS $$
+PythonFunction(hello_world, simple_logistic, logregr_simple_train)
+$$ LANGUAGE plpythonu
+m4_ifdef(`__HAS_FUNCTION_PROPERTIES__', `MODIFIES SQL DATA', `');
+```
+where `PythonFunction(hello_world, simple_logistic, logregr_simple_train)` denotes that the actual implementation is provided by a python function `logregr_simple_train` inside the file `simple_logistic` in module `hello_world`, as shown below:
+```python
+def logregr_simple_train(
+        schema_madlib, source_table, out_table, dependent_varname,
+        independent_varname, max_iter=None, 
+        tolerance=None, verbose=None, **kwargs):
+    """
+    Train logistic model
+
+    @param schema_madlib Name of the MADlib schema, properly escaped/quoted
+    @param source_table Name of relation containing the training data
+    @param out_table Name of relation where model will be outputted
+    @param dependent_varname Name of dependent column in training data (of type BOOLEAN)
+    @param independent_varname Name of independent column in training data (of type
+                   DOUBLE PRECISION[])
+    @param max_iter The maximum number of iterations that are allowed.
+    @param tolerance The precision that the results should have
+    @param kwargs We allow the caller to specify additional arguments (all of
+           which will be ignored though). The purpose of this is to allow the
+           caller to unpack a dictionary whose element set is a superset of
+           the required arguments by this function.
+
+    @return A composite value which is __logregr_simple_result defined in simple_logistic.sql_in
+    """
+
+    return __logregr_train_compute(
+        schema_madlib, source_table, out_table, dependent_varname,
+        independent_varname, max_iter, tolerance,
+        verbose, **kwargs)
+```
+
+#### Iterative procedures in `plpy`
+
+The iterative logic is implemented using the [PL/Python procedural language](http://www.postgresql.org/docs/9.4/static/plpython.html). In the beginning of `simple_logistic.py_in` we import a Python module called `plpy` which provides several functions to execute database commands. Implementing the iterative logic using `plpy` is simple, as demonstrated below:
+```python 
+update_plan = plpy.prepare(
+    """
+    SELECT
+        {schema_madlib}.__logregr_simple_step(
+            ({dep_col})::boolean,
+            ({ind_col})::double precision[],
+            ($1))
+    FROM {tbl_source}
+    """.format(
+        tbl_output=tbl_output,
+        schema_madlib=schema_madlib,
+        dep_col=dep_col,
+        ind_col=ind_col,
+        tbl_source=tbl_source), ["double precision[]"])
+
+state = None
+for it in range(0, max_iter):
+    res_tuple = plpy.execute(update_plan, [state])
+    state = res_tuple[0].values()[0]
+```
+- the `__logregr_simple_step` is a UDA defined in `simple_logistic.sql_in` and implemented using `transition`, `merge` and `final` functions provided in C++ files in `./src/modules/hello_world`.
+- `__logregr_simple_step` takes three arguments, the target, the features and the previous state.
+- the state is initialized as `None` which is interpreted as `null` value in SQL by `plpy`.
+- a more sophisticated iterative scheme for logistic regression will also involve optimality verification and convergence guarantee procedures which are neglected on purpose here for simplicity.
+- for a production-level implementation of logistic regression, refer to the module `regress`.
+
+
+
+
+
+
+
+
+
