@@ -1,0 +1,158 @@
+Quick Start Guide for Users
+===========================
+
+This page explains how to quickly start using the powerful _in-database_ distributed machine learning functionalities provided by MADlib and applying them to large-scale data science problems.
+
+1. Install MADlib
+2. Logistic Regression in-database Training
+3. Where to Go from Here
+
+## Install MADlib
+
+A quick install from binary files are available in [Installation Guide for MADlib]((WIP)-Installation-Guide), as well as step-by-step descriptions on compiling from source.
+
+## Logistic Regression in-database Training
+
+1. Interactive data analysis with MADlib can be easily done through the standard `psql` terminal provided by database system. In this example, we launch `psql` and create the following training data table.
+    ```sql
+    CREATE TABLE patients( id INTEGER NOT NULL,
+                           second_attack INTEGER,
+                           treatment INTEGER,
+                           trait_anxiety INTEGER);
+    COPY patients FROM STDIN WITH DELIMITER '|';
+      1 |             1 |         1 |            70
+      3 |             1 |         1 |            50
+      5 |             1 |         0 |            40
+      7 |             1 |         0 |            75
+      9 |             1 |         0 |            70
+     11 |             0 |         1 |            65
+     13 |             0 |         1 |            45
+     15 |             0 |         1 |            40
+     17 |             0 |         0 |            55
+     19 |             0 |         0 |            50
+      2 |             1 |         1 |            80
+      4 |             1 |         0 |            60
+      6 |             1 |         0 |            65
+      8 |             1 |         0 |            80
+     10 |             1 |         0 |            60
+     12 |             0 |         1 |            50
+     14 |             0 |         1 |            35
+     16 |             0 |         1 |            50
+     18 |             0 |         0 |            45
+     20 |             0 |         0 |            60
+    \.
+    ```
+
+2. Call MADlib built-in functions to train a classification model.
+    ```sql
+    SELECT madlib.logregr_train( 
+        'patients',                                 -- source table
+        'patients_logregr',                         -- output table
+        'second_attack',                            -- labels
+        'ARRAY[1, treatment, trait_anxiety]',       -- features
+        NULL,                                       -- grouping columns
+        20,                                         -- max number of iteration
+        'irls'                                      -- optimizer
+        );
+    ```
+
+3. View the training results.
+    ```sql
+    -- Set extended display on for easier reading of output
+    \x on
+    SELECT * from patients_logregr;
+    Result:
+    coef           | {5.59049410898112,2.11077546770772,-0.237276684606453}
+    log_likelihood | -467.214718489873
+    std_err        | {0.318943457652178,0.101518723785383,0.294509929481773}
+    z_stats        | {17.5281667482197,20.7919819024719,-0.805666162169712}
+    p_values       | {8.73403463417837e-69,5.11539430631541e-96,0.420435365338518}
+    odds_ratios    | {267.867942976278,8.2546400100702,0.788773016471171}
+    condition_no   | 179.186118573205
+    num_iterations | 9
+    -- Alternatively, unnest the arrays in the results for easier reading of output:
+    \x off
+    SELECT unnest(array['intercept', 'treatment', 'trait_anxiety']) as attribute,
+           unnest(coef) as coefficient,
+           unnest(std_err) as standard_error,
+           unnest(z_stats) as z_stat,
+           unnest(p_values) as pvalue,
+           unnest(odds_ratios) as odds_ratio
+    FROM patients_logregr;
+    ```
+4. Predicting dependent variable using the logistic regression model. (This example uses the original data table to perform the prediction. Typically a different test dataset with the same features as the original training dataset would be used for prediction.)
+
+    ```sql
+    \x off
+    -- Display prediction value along with the original value
+    SELECT p.id, madlib.logregr_predict(coef, ARRAY[1, treatment, trait_anxiety]),
+           p.second_attack
+    FROM patients p, patients_logregr m
+    ORDER BY p.id;
+    -- Predicting the probability of the dependent variable being TRUE.
+    \x off
+    -- Display prediction value along with the original value
+    SELECT p.id, madlib.logregr_predict_prob(coef, ARRAY[1, treatment, trait_anxiety])
+    FROM patients p, patients_logregr m
+    ORDER BY p.id;
+    ```
+
+## Where to Go from Here
+
+- For an in-depth overview of the machine learning functionalities provided by MADlib, head to [User Documentation](http://doc.madlib.net/latest/)
+- To add new modules to MADlib, see the [Quick Start Guide for Developers](Quick-start-guide-for-developers)
+
+<!-- ## On Mac OS X
+
+- install [Homebrew](http://brew.sh/) 
+- install gcc 4.9 and create the link in `/usr/local/bin`, e.g., 
+```bash
+brew install gcc49
+ln -s /usr/local/bin/gcc-4.9 /usr/local/bin/gcc
+ln -s /usr/local/bin/g++-4.9 /usr/local/bin/g++
+```
+- install bison (>= 2.4) and create the link in `/usr/local/bin`. E.g., suppose the version of installed bison is 3.0.4, 
+```bash
+brew install bison
+ln -s /usr/local/Cellar/bison/3.0.4/bin/bison /usr/local/bin/bison
+```
+- install flex (>= 2.5.35), create the link in `/usr/local/bin` and create the link to the header file `FlexLexer.h` in `/usr/local/include`, e.g., 
+```bash
+brew install flex
+ln -s /usr/local/Cellar/flex/2.5.39/bin/flex /usr/local/bin/flex
+ln -s /usr/local/opt/flex/include/FlexLexer.h /usr/local/include/FlexLexer.h
+```
+- install Pivotal HAWQ, Pivotal Greenplum Database 4.2+ or PostgreSQL (64-bit) 9.2+ with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default. E.g., 
+```bash
+brew install postgresql --with-python
+```
+    - set environment variables for postgres, in particular, `$PGHOST`, `PGDATA`, `$PGPORT_94` and `$PGDATABASE`. For example, create the folder `database` in your `$HOME` and set those variables as follows,
+    ```bash
+    export PGHOME_94=$HOME/database/binaries/pg94
+    export PGDATA_94=$HOME/database/data/pg94
+    export PGPORT_94=5094
+    export PGHOME=$PGHOME_94
+    export PGDATA=$PGDATA_94
+    export PGPORT=$PGPORT_94
+    export MASTER_HOSTNAME=127.0.0.1
+    export PGHOST=$MASTER_HOSTNAME
+    export PGDATABASE=madlibtest
+    ```
+    - finish creating the datbabase: `initdb`
+    - start a PostgreSQL server: `pg_ctl -D $PGDATA -l /tmp/pg94_log start`
+    - create a new PostgreSQL database: `createdb $PGDATABASE`
+- clone the repository to your local machine: 
+```bash
+git clone https://github.com/madlib/madlib.git
+```
+- inside the project root run the following commands
+```bash
+cd madlib
+mkdir build
+cd build
+cmake ..
+make
+```
+- install madlib in the database. In the build folder run `./src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install`
+- make sure psql works
+    + run `psql`, or equivalently, `psql -d $PGDATABASE`. -->
