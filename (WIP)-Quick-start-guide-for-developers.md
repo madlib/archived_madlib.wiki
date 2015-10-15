@@ -1,22 +1,19 @@
+Quick Start Guide for Developers
+===========================
+
+This guide explains all the elements needed to successfully develop and plug in a new MADlib module. 
+
+1. Install MADlib
+2. Module Anatomy Explained
+3. Adding A New Module
+4. Adding An Iterative UDF
+
 ## Installation
 
+Follow steps in [Installation Guide for MADlib]((WIP)-Installation-Guide)
 
-Requirements for installing MADlib: 
-- gcc 
-- flex (>= 2.5.35)
-- bison (>= 2.4) -- (**verify this**)
-- An installed version of Pivotal HAWQ, Pivotal Greenplum Database 4.2+ or PostgreSQL (64-bit) 9.2+ with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default.
-
-Steps to follow: 
-- Set environment variables for database. Particularly, set `$PGHOST`, `PGDATA`, `$PGPORT_94` and `$PGDATABASE`
-- In the project root run the following commands
-```bash
-mkdir build
-cd build
-cmake ..
-make
-```
-- Install madlib in the database. In the build folder run `./src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install`
+## Module Anatomy Explained
+**(WIP)**
 
 ## Adding A New Module
 
@@ -111,7 +108,7 @@ avg_var_transition::run(AnyType& args) {
 }
 ```
 - there are two arguments for `avg_var_transition`, as specified in `avg_var.sql_in`. The first one is an array of SQL double type, corresponding to the current mean, variance, and number of rows traversed and the second one is a double representing the current row value.
-- we will describe class `AvgVarTransitionState` later. Basically it takes `args[0]`, a SQL double array, passes the data to the appropriate C++ types and store them in the `state` instance.
+- we will describe class `AvgVarTransitionState` later. Basically it takes `args[0]`, a SQL double array, passes the data to the appropriate C++ types and stores them in the `state` instance.
 - both the mean and the variance are updated in an on-line fashion to avoid accumulating intermediate large sum.
 
 ##### `Merge function`
@@ -212,7 +209,7 @@ We add the solver to the `hello_world` module created above. Here are the main s
 - in `./src/modules`
     + modify file `declarations.hpp` -- appending a new line `#include "hello_world/simple_logistic.hpp"` to the end.
 
-Compared to the steps presented in the last session, here we do not need to modify the `Modules.yml` file because we are not creating new module. Another main difference is that we create an additional `.py_in` python file along with the `.sql_in` file. And that is where most of the iterative logic will be implemented. 
+Compared to the steps presented in the last session, here we do not need to modify the `Modules.yml` file because we are not creating new module. Another difference is that we create an additional `.py_in` python file along with the `.sql_in` file. And that is where most of the iterative logic will be implemented. 
 
 #### Overview
 
