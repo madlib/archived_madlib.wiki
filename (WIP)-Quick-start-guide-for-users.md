@@ -185,6 +185,8 @@ Please refer to the [Installation Guide for MADlib]((WIP)-Installation-Guide) on
     +------+------------------------+
     ```
 
+  If the probability is greater than 0.5, the prediction is given as `True`.  Otherwise it is given as `False`.
+
 ## Next Steps
 
 - For details on all of the machine learning functions provided by MADlib, please refer to [User Documentation](http://doc.madlib.net/latest/)
