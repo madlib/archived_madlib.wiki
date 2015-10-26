@@ -13,7 +13,9 @@ Please refer to the [Installation Guide for MADlib]((WIP)-Installation-Guide) on
 
 ## Sample Problem Using Logistic Regression
 
-1. The sample data set and an introduction to logistic regression are located [here](http://faculty.cas.usf.edu/mbrannick/regression/Logistic.html).
+1. The sample data set and an introduction to logistic regression are located [here](http://faculty.cas.usf.edu/mbrannick/regression/Logistic.html).  
+
+  The MADlib function used in this example is described in the [MADlib logistic regression documentation](http://doc.madlib.net/latest/group__grp__logreg.html).
 
   Suppose that we are working with doctors on heart attack patients. The dependent variable in the data set is whether the patient has had a second heart attack within 1 year (yes = 1). We have two independent variables: one is whether the patient completed a treatment on anger control (yes=1). The other is a score on a trait anxiety scale (a higher score means more anxious).
 
@@ -109,7 +111,7 @@ Please refer to the [Installation Guide for MADlib]((WIP)-Installation-Guide) on
     | trait_anxiety |      0.119045 |         0.054979 |  2.16528  | 0.0303664 |   1.12642    |
     +---------------+---------------+------------------+-----------+-----------+--------------+
     ```
-4. Now use the model to predict the dependent variable (second heart attack within 1 year) using the logistic regression model. For the purpose of demonstration, we will use the original data table to perform the prediction. Typically a different test dataset with the same features as the original training dataset would be used for prediction.
+5. Now use the model to predict the dependent variable (second heart attack within 1 year) using the logistic regression model. For the purpose of demonstration, we will use the original data table to perform the prediction. Typically a different test dataset with the same features as the original training dataset would be used for prediction.
 
     ```sql
     \x off
@@ -183,10 +185,10 @@ Please refer to the [Installation Guide for MADlib]((WIP)-Installation-Guide) on
     +------+------------------------+
     ```
 
-## Where to Go from Here
+## Next Steps
 
-- For an in-depth overview of the machine learning functionalities provided by MADlib, head to [User Documentation](http://doc.madlib.net/latest/)
-- To add new modules to MADlib, see the [Quick Start Guide for Developers](Quick-start-guide-for-developers)
+- For details on all of the machine learning functions provided by MADlib, please refer to [User Documentation](http://doc.madlib.net/latest/)
+- To contribute new modules to MADlib, please refer to the [Quick Start Guide for Developers](Quick-start-guide-for-developers)
 
 <!-- ## On Mac OS X
 
