@@ -1,19 +1,28 @@
 Quick Start Guide for Users
 ===========================
 
-This page explains how to quickly start using the powerful _in-database_ distributed machine learning functionalities provided by MADlib and applying them to large-scale data science problems.
+This page explains how to quickly start using MADlib using a sample problem.
 
 1. Install MADlib
-2. Logistic Regression in-database Training
-3. Where to Go from Here
+2. Sample problem using logistic regression
+3. Next steps
 
 ## Install MADlib
 
-A quick install from binary files are available in [Installation Guide for MADlib]((WIP)-Installation-Guide), as well as step-by-step descriptions on compiling from source.
+Please refer to the [Installation Guide for MADlib]((WIP)-Installation-Guide) on how to install from binaries, as well as step-by-step descriptions on how to compile from source.
 
-## Logistic Regression in-database Training
+## Sample Problem Using Logistic Regression
 
-1. Interactive data analysis with MADlib can be easily done through the standard `psql` terminal provided by database system. In this example, we launch `psql` and create the following training data table.
+1. The sample data set and an introduction to logistic regression are located [here](http://faculty.cas.usf.edu/mbrannick/regression/Logistic.html).
+
+  Suppose that we are working with doctors on heart attack patients. The dependent variable in the data set is whether the patient has had a second heart attack within 1 year (yes = 1). We have two independent variables: one is whether the patient completed a treatment on anger control (yes=1). The other is a score on a trait anxiety scale (a higher score means more anxious).
+
+  The idea is to train a model using labeled data, then use this model to predict second heart attack occurrence for other patients.
+
+2. To interact with the data using MADlib, use the standard `psql` terminal provided by database. You could also use a tool like `pgAdmin`. 
+
+  In this example, we launch `psql` and create the following training data table:
+
     ```sql
     CREATE TABLE patients( id INTEGER NOT NULL,
                            second_attack INTEGER,
@@ -43,7 +52,8 @@ A quick install from binary files are available in [Installation Guide for MADli
     \.
     ```
 
-2. Call MADlib built-in functions to train a classification model.
+3. Call MADlib built-in function to train a classification model using the training data table as input:
+
     ```sql
     SELECT madlib.logregr_train( 
         'patients',                                 -- source table
@@ -56,7 +66,8 @@ A quick install from binary files are available in [Installation Guide for MADli
         );
     ```
 
-3. View the training results.
+4. View the model that has just been trained:
+
     ```sql
     -- Set extended display on for easier reading of output
     \x on
@@ -98,7 +109,7 @@ A quick install from binary files are available in [Installation Guide for MADli
     | trait_anxiety |      0.119045 |         0.054979 |  2.16528  | 0.0303664 |   1.12642    |
     +---------------+---------------+------------------+-----------+-----------+--------------+
     ```
-4. Predicting dependent variable using the logistic regression model. (This example uses the original data table to perform the prediction. Typically a different test dataset with the same features as the original training dataset would be used for prediction.)
+4. Now use the model to predict the dependent variable (second heart attack within 1 year) using the logistic regression model. For the purpose of demonstration, we will use the original data table to perform the prediction. Typically a different test dataset with the same features as the original training dataset would be used for prediction.
 
     ```sql
     \x off
@@ -231,3 +242,4 @@ make
 - install madlib in the database. In the build folder run `./src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install`
 - make sure psql works
     + run `psql`, or equivalently, `psql -d $PGDATABASE`. -->
+***
