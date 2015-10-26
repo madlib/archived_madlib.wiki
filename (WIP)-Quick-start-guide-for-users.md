@@ -61,15 +61,22 @@ A quick install from binary files are available in [Installation Guide for MADli
     -- Set extended display on for easier reading of output
     \x on
     SELECT * from patients_logregr;
-    Result:
-    coef           | {5.59049410898112,2.11077546770772,-0.237276684606453}
-    log_likelihood | -467.214718489873
-    std_err        | {0.318943457652178,0.101518723785383,0.294509929481773}
-    z_stats        | {17.5281667482197,20.7919819024719,-0.805666162169712}
-    p_values       | {8.73403463417837e-69,5.11539430631541e-96,0.420435365338518}
-    odds_ratios    | {267.867942976278,8.2546400100702,0.788773016471171}
-    condition_no   | 179.186118573205
-    num_iterations | 9
+    
+    -- ************ --
+    --    Result    --
+    -- ************ --
+    coef                     | [-6.36346994178187, -1.02410605239327, 0.119044916668606]
+    log_likelihood           | -9.41018298389
+    std_err                  | [3.21389766375094, 1.17107844860319, 0.0549790458269309]
+    z_stats                  | [-1.97998524145759, -0.874498248699549, 2.16527796868918]
+    p_values                 | [0.0477051870698128, 0.38184697353045, 0.0303664045046168]
+    odds_ratios              | [0.0017233763092323, 0.359117354054954, 1.12642051220895]
+    condition_no             | 326.081922792
+    num_rows_processed       | 20
+    num_missing_rows_skipped | 0
+    num_iterations           | 5
+    variance_covariance      | [[10.3291381930637, -0.47430466519573, -0.171995901260052], [-0.47430466519573, 1.37142473278285, -0.00119520703381598], [-0.171995901260052, -0.00119520703381598, 0.00302269548003977]]
+    
     -- Alternatively, unnest the arrays in the results for easier reading of output:
     \x off
     SELECT unnest(array['intercept', 'treatment', 'trait_anxiety']) as attribute,
@@ -79,6 +86,17 @@ A quick install from binary files are available in [Installation Guide for MADli
            unnest(p_values) as pvalue,
            unnest(odds_ratios) as odds_ratio
     FROM patients_logregr;
+
+    -- ************ --
+    --    Result    --
+    -- ************ --
+    +---------------+---------------+------------------+-----------+-----------+--------------+
+    | attribute     |   coefficient |   standard_error |    z_stat |    pvalue |   odds_ratio |
+    |---------------+---------------+------------------+-----------+-----------+--------------|
+    | intercept     |     -6.36347  |         3.2139   | -1.97999  | 0.0477052 |   0.00172338 |
+    | treatment     |     -1.02411  |         1.17108  | -0.874498 | 0.381847  |   0.359117   |
+    | trait_anxiety |      0.119045 |         0.054979 |  2.16528  | 0.0303664 |   1.12642    |
+    +---------------+---------------+------------------+-----------+-----------+--------------+
     ```
 4. Predicting dependent variable using the logistic regression model. (This example uses the original data table to perform the prediction. Typically a different test dataset with the same features as the original training dataset would be used for prediction.)
 
@@ -89,12 +107,69 @@ A quick install from binary files are available in [Installation Guide for MADli
            p.second_attack
     FROM patients p, patients_logregr m
     ORDER BY p.id;
+
+    -- ************ --
+    --    Result    --
+    -- ************ --
+    +------+-------------------+-----------------+
+    |   id | logregr_predict   |   second_attack |
+    |------+-------------------+-----------------|
+    |    1 | True              |               1 |
+    |    2 | True              |               1 |
+    |    3 | False             |               1 |
+    |    4 | True              |               1 |
+    |    5 | False             |               1 |
+    |    6 | True              |               1 |
+    |    7 | True              |               1 |
+    |    8 | True              |               1 |
+    |    9 | True              |               1 |
+    |   10 | True              |               1 |
+    |   11 | True              |               0 |
+    |   12 | False             |               0 |
+    |   13 | False             |               0 |
+    |   14 | False             |               0 |
+    |   15 | False             |               0 |
+    |   16 | False             |               0 |
+    |   17 | True              |               0 |
+    |   18 | False             |               0 |
+    |   19 | False             |               0 |
+    |   20 | True              |               0 |
+    +------+-------------------+-----------------+
+
     -- Predicting the probability of the dependent variable being TRUE.
     \x off
     -- Display prediction value along with the original value
     SELECT p.id, madlib.logregr_predict_prob(coef, ARRAY[1, treatment, trait_anxiety])
     FROM patients p, patients_logregr m
     ORDER BY p.id;
+
+    -- ************ --
+    --    Result    --
+    -- ************ --
+    +------+------------------------+
+    |   id |   logregr_predict_prob |
+    |------+------------------------|
+    |    1 |              0.720223  |
+    |    2 |              0.894355  |
+    |    3 |              0.19227   |
+    |    4 |              0.685513  |
+    |    5 |              0.167748  |
+    |    6 |              0.798098  |
+    |    7 |              0.928568  |
+    |    8 |              0.959306  |
+    |    9 |              0.877576  |
+    |   10 |              0.685513  |
+    |   11 |              0.586701  |
+    |   12 |              0.19227   |
+    |   13 |              0.116032  |
+    |   14 |              0.0383829 |
+    |   15 |              0.0674976 |
+    |   16 |              0.19227   |
+    |   17 |              0.545871  |
+    |   18 |              0.267675  |
+    |   19 |              0.398619  |
+    |   20 |              0.685513  |
+    +------+------------------------+
     ```
 
 ## Where to Go from Here
