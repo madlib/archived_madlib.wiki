@@ -109,7 +109,7 @@ Deploy MADlib into the database with MADlib package manager `madpack` located un
 
     - for more information on the usage of `madpack`, run `$BUILD_ROOT/src/bin/madpack --help`
 
-### Defining environment variables
+## Defining environment variables
 
 The below variables will be automatically used by the `madpack` installer if no connection string is provided. 
 
