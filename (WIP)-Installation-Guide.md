@@ -3,18 +3,31 @@ Installation Guide for MADlib<sup>&reg;</sup>
 
 <!-- relevant  -->
 <!-- MADlib-getting-started-guide -->
-## Quick Start With Binaries
+## A) Quick Start With Binaries
+
+1. Install and configure the database of choice.  MADlib currently supports the following platforms:
+
+* PostgreSQL
+* Greenplum database
+* Apache HAWQ (incubating) 
+
+This guide describes the installation steps for PostgreSQL and Greenplum.  (HAWQ installation steps will be added at a later date.)
+
+PostgreSQL platform notes:
+
+* Ensure that you install PostgreSQL with Python extension specified
+* Setting certain PostgreSQL environment variables can save you some typing.  See the bottom of this page for the list.
 
 1. Download the MADlib binary
 
     - Postgres:
-        * on OSX download the [.dmg binary](http://bitcast-a.v1.o1.sjc1.bitgravity.com/greenplum/MADlib/files/madlib-1.8-Darwin.dmg) from madlib.net
-        * on Redhat/CentOS download the [.rpm binary](http://bitcast-a.v1.o1.sjc1.bitgravity.com/greenplum/MADlib/files/madlib-1.8-Linux.rpm) from madlib.net
+        * on OSX download from the [MADlib download page](http://madlib.net/download/)
+        * on Redhat/CentOS download from the [MADlib download page](http://madlib.net/download/)
 
     - Pivotal Greenplum Database:
-        * on Redhat/CentOS download the .gppkg binary from subscribe.net
+        * on Redhat/CentOS download the .gppkg binary from [Pivotal Network](https://network.pivotal.io/)
 
-2.  Install the package at the OS level. 
+1. Install the package at the OS level. 
 
     - Postgres:
         * on OSX double click the installer package
@@ -27,7 +40,7 @@ Installation Guide for MADlib<sup>&reg;</sup>
 
                     gppkg install <madlib_package>
 
-3.  Ensure that the environment is setup for you database deployment and that the database is up and running.
+4.  Ensure that the environment is setup for your database deployment and that the database is up and running.
     
     - Ensure that psql, postgres, and pg_config are in your path
 
@@ -37,14 +50,18 @@ Installation Guide for MADlib<sup>&reg;</sup>
 
     - Ensure that the database is started and running
 
-            psql –c 'select version()' -c
+            psql –c 'select version()'
 
     The above may need user/port/password setting depending on how the database has been configured.
 
-4.  Run the MADlib deployment utility to deploy madlib into each database that you want to use it in:
+5.  Run the MADlib deployment utility to install MADlib into each database that you want to use it in:
     - Postgres:
   
-            /usr/local/madlib/bin/madpack –p postgres
+            /usr/local/madlib/bin/madpack -s madlib –p postgres install
+
+if PostgreSQL environment variables are defined.  Otherwise use a fully defined connection string:
+
+/usr/local/madlib/bin/madpack -s madlib -p postgres -c  [user[/password]@][host][:port][/database] install
 
     - Pivotal Greenplum Database:
 
@@ -56,7 +73,7 @@ Installation Guide for MADlib<sup>&reg;</sup>
 
     - Postgres:
 
-              /usr/local/madlib/bin/madpack –p postgres install-check
+              /usr/local/madlib/bin/madpack -s madlib –p postgres install-check
 
     - Pivotal Greenplum Database:
 
@@ -68,7 +85,7 @@ Installation Guide for MADlib<sup>&reg;</sup>
 <!-- relevant -->
 <!-- building-madlib-from-source -->
 <!-- installation-guide -->
-## Compile from source
+## B) Compile From Source
 
 ### Prerequisites
 
@@ -121,8 +138,8 @@ Steps to follow:
     - finish creating the datbabase: `initdb`
     - start a PostgreSQL server: `pg_ctl -D $PGDATA -l /tmp/pg94_log start`
     - create a new PostgreSQL database: `createdb $PGDATABASE`
+
 2. Install MADlib into the database with MADlib package manager `madpack` located under `$BUILD_ROOT/src/bin`. In this case, `$BUILD_ROOT` is just `$MADLIB_ROOT/build` since we `make` everything inside the `build` folder.
     - to install, run `$BUILD_ROOT/src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install`
     - to make sure that the installation is successful, run `$BUILD_ROOT/src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install-check`
     - for more information on the usage of `madpack`, run `$BUILD_ROOT/src/bin/madpack --help`
-
