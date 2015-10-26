@@ -53,7 +53,7 @@ PostgreSQL platform notes:
     
             /usr/local/madlib/bin/madpack -s madlib –p postgres install
 
-     if [environment variables are defined](Defining environment variables).  Otherwise use a fully defined connection string:
+     if [environment variables are defined](#defining-environment-variables).  Otherwise use a fully defined connection string:
     
           /usr/local/madlib/bin/madpack -s madlib -p postgres -c  [user[/password]@][host][:port][/database] install
 
