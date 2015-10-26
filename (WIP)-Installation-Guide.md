@@ -16,19 +16,13 @@ This guide describes the installation steps for PostgreSQL and Greenplum.  (HAWQ
 PostgreSQL platform notes:
 
 * Ensure that you install PostgreSQL with Python extension specified
-* Setting certain PostgreSQL environment variables can save you some typing.  See the bottom of this page for the list.
+* Setting certain PostgreSQL environment variables can save you some typing.  See the end of this page for the list.
 
 1. Download the MADlib binary
+    - Postgres: Get either the OSX or Redhat/CentOS binary from the [MADlib download page](http://madlib.net/download/)
+    - Pivotal Greenplum Database: Download the .gppkg binary from [Pivotal Network](https://network.pivotal.io/)
 
-    - Postgres:
-        * on OSX download from the [MADlib download page](http://madlib.net/download/)
-        * on Redhat/CentOS download from the [MADlib download page](http://madlib.net/download/)
-
-    - Pivotal Greenplum Database:
-        * on Redhat/CentOS download the .gppkg binary from [Pivotal Network](https://network.pivotal.io/)
-
-1. Install the package at the OS level. 
-
+2. Install the package at the OS level. 
     - Postgres:
         * on OSX double click the installer package
         * on Redhat / CentOS run the following as root:
@@ -40,7 +34,7 @@ PostgreSQL platform notes:
 
                     gppkg install <madlib_package>
 
-4.  Ensure that the environment is setup for your database deployment and that the database is up and running.
+3.  Ensure that the environment is setup for your database deployment and that the database is up and running.
     
     - Ensure that psql, postgres, and pg_config are in your path
 
@@ -54,17 +48,17 @@ PostgreSQL platform notes:
 
     The above may need user/port/password setting depending on how the database has been configured.
 
-5.  Run the MADlib deployment utility to install MADlib into each database that you want to use it in:
+4.  Run the MADlib deployment utility to install MADlib into each database that you want to use it in:
     - Postgres:
-  
+    
             /usr/local/madlib/bin/madpack -s madlib –p postgres install
 
-if PostgreSQL environment variables are defined.  Otherwise use a fully defined connection string:
-
-/usr/local/madlib/bin/madpack -s madlib -p postgres -c  [user[/password]@][host][:port][/database] install
+     if [environment variables are defined](Defining environment variables).  Otherwise use a fully defined connection string:
+    
+          /usr/local/madlib/bin/madpack -s madlib -p postgres -c  [user[/password]@][host][:port][/database] install
 
     - Pivotal Greenplum Database:
-
+    
             /usr/local/madlib/bin/madpack –p greenplum
 
     The above may need user/port/password setting depending on how the database has been configured.
@@ -73,13 +67,13 @@ if PostgreSQL environment variables are defined.  Otherwise use a fully defined 
 
     - Postgres:
 
-              /usr/local/madlib/bin/madpack -s madlib –p postgres install-check
+            /usr/local/madlib/bin/madpack -s madlib –p postgres install-check
 
     - Pivotal Greenplum Database:
 
-              /usr/local/madlib/bin/madpack –p greenplum install-check
+            /usr/local/madlib/bin/madpack –p greenplum install-check
 
-    The above may need user/port/password setting depending on how the database has been configured.
+     The above may need user/port/password setting depending on how the database has been configured.
 
 
 <!-- relevant -->
@@ -91,26 +85,11 @@ if PostgreSQL environment variables are defined.  Otherwise use a fully defined 
 
 Requirements for installing MADlib: 
 
-- gcc 
-- flex (>= 2.5.35)
-- bison (>= 2.4) -- (**verify this**)
+- gcc (For OSX, Clang will work for compiling the source, but not for documentation.) 
 - An installed version of Pivotal HAWQ, Pivotal Greenplum Database 4.2+ or PostgreSQL (64-bit) 9.2+ with plpython support enabled. Note: plpython may not be enabled in PostgreSQL by default.
 
-##### Single Node
-
-_HAWQ >= 1.2, Greenplum >= 4.2 or PostgreSQL >= 9.2_
-
-**(WIP)**
-
-
-##### Multi-Node Cluster
-
-_HAWQ >= 1.2 or Greenplum >= 4.2 on Red Hat / CentOS Linux_
-
-**(WIP)**
-
 ### Installing MADlib
-In the `$MADLIB_ROOT` run the following commands
+In the `$MADLIB_ROOT` (location of MADlib source) run the following commands
 ```bash
 mkdir build
 cd build
@@ -118,28 +97,32 @@ cmake ..
 make
 ```
 
+Above, we built the executables in the `build` folder. This can, however, be any user-named folder (henceforth called `$BUILD_ROOT`). 
+
 ### Deploying MADlib
 
-Steps to follow: 
+Deploy MADlib into the database with MADlib package manager `madpack` located under `$BUILD_ROOT/src/bin`.
 
-1. Set environment variables for postgres, in particular, `$PGHOST`, `PGDATA`, `$PGPORT_94` and `$PGDATABASE`. For example, create the folder `database` in your `$HOME` and set those variables as follows,
-    - set environment variables for postgres, in particular, `$PGHOST`, `PGDATA`, `$PGPORT_94` and `$PGDATABASE`. For example, create the folder `database` in your `$HOME` and set those variables as follows,
-    ```bash
-    export PGHOME_94=$HOME/database/binaries/pg94
-    export PGDATA_94=$HOME/database/data/pg94
-    export PGPORT_94=5094
-    export PGHOME=$PGHOME_94
-    export PGDATA=$PGDATA_94
-    export PGPORT=$PGPORT_94
-    export MASTER_HOSTNAME=127.0.0.1
-    export PGHOST=$MASTER_HOSTNAME
-    export PGDATABASE=madlibtest
-    ```
-    - finish creating the datbabase: `initdb`
-    - start a PostgreSQL server: `pg_ctl -D $PGDATA -l /tmp/pg94_log start`
-    - create a new PostgreSQL database: `createdb $PGDATABASE`
+    - to install, run `$BUILD_ROOT/src/bin/madpack -p postgres -c [user[/password]@][host][:port][/database]  install`
 
-2. Install MADlib into the database with MADlib package manager `madpack` located under `$BUILD_ROOT/src/bin`. In this case, `$BUILD_ROOT` is just `$MADLIB_ROOT/build` since we `make` everything inside the `build` folder.
-    - to install, run `$BUILD_ROOT/src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install`
-    - to make sure that the installation is successful, run `$BUILD_ROOT/src/bin/madpack -p postgres -c $USER@$PGHOST:$PGPORT_94/$PGDATABASE install-check`
+    - to make sure that the installation is successful, run `$BUILD_ROOT/src/bin/madpack -p postgres -c [user[/password]@][host][:port][/database] install-check`
+
     - for more information on the usage of `madpack`, run `$BUILD_ROOT/src/bin/madpack --help`
+
+### Defining environment variables
+
+The below variables will be automatically used by the `madpack` installer if no connection string is provided. 
+
+   1. User: `PGUSER` or `USER` (defaults to OS username)
+   2. Password: `PGPASSWORD` (defaults to empty)
+   3. Host: `PGHOST` (defaults to 'localhost')
+   4. Database: `PGDATABASE` (defaults to OS username)
+   5. Port: `PGPORT` (defaults to 5432)
+
+An example of deploying MADlib using the environment variables: 
+
+    export PGPORT=5430
+    export PGHOST=127.0.0.1
+    export PGDATABASE=madlibtest
+    $BUILD_ROOT/src/bin/madpack -p postgres install
+    
