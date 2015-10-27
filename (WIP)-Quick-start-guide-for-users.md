@@ -185,6 +185,8 @@ Please refer to the [Installation Guide for MADlib]((WIP)-Installation-Guide) on
     +------+------------------------+
     ```
 
+  The `1` entry in the `ARRAY` denotes an additional bias term in the model in the standard way, to allow for a non-zero intercept value.
+
   If the probability is greater than 0.5, the prediction is given as `True`.  Otherwise it is given as `False`.
 
 ## Next Steps
