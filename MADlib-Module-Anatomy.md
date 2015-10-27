@@ -25,7 +25,7 @@ Say you want to write a new MADlib module called **NewModule** (code name: **new
             modules/
                 newmod/
                     newmod.sql_in    # (REQUIRED) SQL file to create DB objects
-                    newmod.py_in     # (optional) Python code
+                    newmod.py_in     # (optional) Python code (helpful for iterative algorithms)
                     test/            # (optional) directory for SQL test scripts
                         newmod.sql_in    # (optional) test scripts that will be run during install-check
                     ...
@@ -39,8 +39,10 @@ This file is preprocessed with m4 during installation phase and currently uses t
   * PLPYTHON_LIBDIR - used inside PL/Python routines (UDFs) and will be replaced with a path to a directory with the Python module of each method 
   * MODULE_PATHNAME - used inside C routines (UDFs) and will be replaced with a path to a directory with the C/C++ module of each method 
 
-- **newmod.py_in** - Python code for newmod module (preprocessed during build phase for each DB platform)
-- **newmod.c/cpp** - C/C++ code for newmod module
+- **newmod.py_in** - Python code for newmod module. A Python layer helps in pre/post-processing data before the module logic kicks in and is also useful in running iterative algorithms. This logic can be implemented in the [PostgreSQL procedural language](http://www.postgresql.org/docs/8.2/static/plpgsql.html), but is usually simplified in Python.
+
+- **newmod.c/cpp** - C/C++ code for newmod module. This is the logic that is executed in each iteration. Implementing in C++ leads to performant code when compared with implementing in SQL or PL/pgSQL. 
+
 - **test/newmod.sql_in** - SQL test script that is executed during install-check
 
 ### 3. Configuration:
