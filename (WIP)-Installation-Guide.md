@@ -5,7 +5,9 @@ Installation Guide for MADlib<sup>&reg;</sup>
 <!-- MADlib-getting-started-guide -->
 ## A) Quick Start With Binaries
 
-1. Install and configure the database of choice.  MADlib currently supports the following platforms:
+### Prerequisites
+
+Install and configure the database of choice.  MADlib currently supports the following platforms:
 
 * PostgreSQL
 * Greenplum database
@@ -16,7 +18,9 @@ This guide describes the installation steps for PostgreSQL and Greenplum.  (HAWQ
 PostgreSQL platform notes:
 
 * Ensure that you install PostgreSQL with Python extension specified
-* Setting certain PostgreSQL environment variables can save you some typing.  See the end of this page for the list.
+* If [environment variables are defined](#defining-environment-variables), this can save you some typing.
+
+### Installing MADlib
 
 1. Download the MADlib binary
     - Postgres: Get either the OSX or Redhat/CentOS binary from the [MADlib download page](http://madlib.net/download/)
@@ -34,7 +38,7 @@ PostgreSQL platform notes:
 
                     gppkg install <madlib_package>
 
-3.  Ensure that the environment is setup for your database deployment and that the database is up and running.
+3. Ensure that the environment is setup for your database deployment and that the database is up and running.
     
     - Ensure that psql, postgres, and pg_config are in your path
 
@@ -48,7 +52,7 @@ PostgreSQL platform notes:
 
     The above may need user/port/password setting depending on how the database has been configured.
 
-4.  Run the MADlib deployment utility to install MADlib into each database that you want to use it in:
+4. Run the MADlib deployment utility to install MADlib into each database that you want to use it in:
     - Postgres:
     
             /usr/local/madlib/bin/madpack -s madlib –p postgres install
@@ -59,9 +63,13 @@ PostgreSQL platform notes:
 
     - Pivotal Greenplum Database:
     
-            /usr/local/madlib/bin/madpack –p greenplum
+            /usr/local/madlib/bin/madpack –p greenplum install
 
     The above may need user/port/password setting depending on how the database has been configured.
+
+    For more information on madpack:
+
+            /usr/local/madlib/bin/madpack --help
 
 5. Test your installation to validate proper installation
 
