@@ -18,7 +18,9 @@ MADlib source code is organized such that the core logic of a machine learning o
 
 ## Adding A New Module
 
-Let us add a new module called **hello_world**. Inside this module we implement a UDA, or User-Defined SQL Aggregate function, called `avg_var` which computes the mean and variance for a given numerical column of a table. Unlike ordinary UDA of PostgreSQL, `avg_var` will also work on a distributed database and take advantage of the underlying distributed network for parallel computations. The usage of `avg_var` is very simple -- users simply run the following command in `psql`:
+Let us add a new module called **hello_world**. Inside this module we implement a [User-Defined SQL Aggregate](http://www.postgresql.org/docs/8.2/static/xaggr.html) (UDA), called `avg_var` which computes the mean and variance for a given numerical column of a table. We'll implement a distributed version of [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance#Online_algorithm) for computing the mean and variance. 
+
+Unlike ordinary UDA of PostgreSQL, `avg_var` will also work on a distributed database and take advantage of the underlying distributed network for parallel computations. The usage of `avg_var` is very simple -- users simply run the following command in `psql`:
 ```sql
 select avg_var(bath) from houses
 ```
@@ -44,15 +46,13 @@ and
 #### 2. Define the SQL functions
 Create file `avg_var.sql_in` under folder `./src/ports/postgres/modules/hello_world`. Inside this file we define the aggregate function and other helper functions for computing mean and variance. The actual implementations of those functions will be in separate C++ files which we will describe in the next section.
 
-At the beginning of file `avg_var.sql_in` the command `m4_include(`SQLCommon.m4')` is necessary to run the [m4 macro processor](http://www.gnu.org/software/m4/m4.html). M4 is used to add platform-specific commands in the SQL definitions. 
+At the beginning of file `avg_var.sql_in` the command `m4_include(`SQLCommon.m4')` is necessary to run the [m4 macro processor](http://www.gnu.org/software/m4/m4.html). M4 is used to add platform-specific commands in the SQL definitions and is run while deploying MADlib to the database. 
 
 We define the aggregate function `avg_var` using built-in PostgreSQL command [`CREATE AGGREGATE`](http://www.postgresql.org/docs/9.4/static/sql-createaggregate.html). 
 
 ```sql
 DROP AGGREGATE IF EXISTS MADLIB_SCHEMA.avg_var(DOUBLE PRECISION);
-CREATE AGGREGATE MADLIB_SCHEMA.avg_var(
-        DOUBLE PRECISION) (
-
+CREATE AGGREGATE MADLIB_SCHEMA.avg_var(DOUBLE PRECISION) (
     SFUNC=MADLIB_SCHEMA.avg_var_transition,
     STYPE=double precision[],
     FINALFUNC=MADLIB_SCHEMA.avg_var_final,
@@ -63,11 +63,11 @@ CREATE AGGREGATE MADLIB_SCHEMA.avg_var(
 We also define parameters passed to `CREATE AGGREGATE`:
 
 - `SFUNC`
-    + the name of the state transition function to be called for each input row. The state transition function, or `avg_var_transition` in this example, is defined in the same file `avg_var.sql_in` and implemented later in C++.
+    + the name of the state transition function to be called for each input row. The state transition function, `avg_var_transition` in this example, is defined in the same file `avg_var.sql_in` and implemented later in C++.
 - `FINALFUNC`
-    + the name of the final function called to compute the aggregate's result after all input rows have been traversed. The final function, or `avg_var_final` in this example, is defined in the same file `avg_var.sql_in` and implemented later in C++.
+    + the name of the final function called to compute the aggregate's result after all input rows have been traversed. The final function, `avg_var_final` in this example, is defined in the same file `avg_var.sql_in` and implemented later in C++.
 - `PREFUNC`
-    + the name of the merge function called to combine the aggregate's state values after each segment, or partition, of data has been traversed. The merge function is needed for distributed datasets on Greenplum and HAWQ. For PostgreSQL, the data is stored locally and the merge function is not necessary. For completeness we implement a merge function called `avg_var_merge_states` in this guide.
+    + the name of the merge function called to combine the aggregate's state values after each segment, or partition, of data has been traversed. The merge function is needed for distributed datasets on Greenplum and HAWQ. For PostgreSQL, the data is not distributed, and the merge function is not necessary. For completeness we implement a merge function called `avg_var_merge_states` in this guide.
 - `INITCOND`
     + the initial condition for the state value. In this example it is an all-zero double array corresponding to the values of mean, variance, and the number of rows, respectively.
 
@@ -97,20 +97,22 @@ avg_var_transition::run(AnyType& args) {
     AvgVarTransitionState<MutableArrayHandle<double> > state = args[0];
     // get current row value
     double x = args[1].getAs<double>();
-    double d_ = (x - state.avg);
-    // online update mean
-    state.avg += d_ / static_cast<double>(state.numRows + 1);
     double d = (x - state.avg);
+
+    // online update mean
+    state.avg += d / static_cast<double>(state.numRows + 1);
+    double new_d = (x - state.avg);
     double a = static_cast<double>(state.numRows) / static_cast<double>(state.numRows + 1);
+
     // online update variance
-    state.var = state.var * a + d_ * d / static_cast<double>(state.numRows + 1);
+    state.var = state.var * a + d * new_d / static_cast<double>(state.numRows + 1);
     state.numRows ++;
     return state;
 }
 ```
-- there are two arguments for `avg_var_transition`, as specified in `avg_var.sql_in`. The first one is an array of SQL double type, corresponding to the current mean, variance, and number of rows traversed and the second one is a double representing the current row value.
+- there are two arguments for `avg_var_transition`, as specified in `avg_var.sql_in`. The first one is an array of SQL double type, corresponding to the current mean, variance, and number of rows traversed and the second one is a double representing the current tuple value.
 - we will describe class `AvgVarTransitionState` later. Basically it takes `args[0]`, a SQL double array, passes the data to the appropriate C++ types and stores them in the `state` instance.
-- both the mean and the variance are updated in an on-line fashion to avoid accumulating intermediate large sum.
+- both the mean and the variance are updated in an online manner to avoid accumulating large intermediate sum.
 
 ##### `Merge function`
 ```c++
@@ -184,6 +186,11 @@ The SQL functions defined in `avg_var.sql_in` need to be able to locate the actu
 ```c++
 #include "hello_world/avg_var.hpp"
 ```
+
+***
+
+***
+
 
 ## Adding An Iterative UDF
 
@@ -291,12 +298,3 @@ for it in range(0, max_iter):
 - the state is initialized as `None` which is interpreted as `null` value in SQL by `plpy`.
 - a more sophisticated iterative scheme for logistic regression will also involve optimality verification and convergence guarantee procedures which are neglected on purpose here for simplicity.
 - for a production-level implementation of logistic regression, refer to the module `regress`.
-
-
-
-
-
-
-
-
-
