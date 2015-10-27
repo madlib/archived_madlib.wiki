@@ -3,7 +3,10 @@ Installation Guide for MADlib<sup>&reg;</sup>
 
 <!-- relevant  -->
 <!-- MADlib-getting-started-guide -->
-## A) Quick Start With Binaries
+
+A quick start guide for [installing from binaries](#quick-start-with-binaries) or [compiling from source](#compile-from-source).
+ 
+## Quick Start With Binaries
 
 ### Prerequisites
 
@@ -87,7 +90,7 @@ PostgreSQL platform notes:
 <!-- relevant -->
 <!-- building-madlib-from-source -->
 <!-- installation-guide -->
-## B) Compile From Source
+## Compile From Source
 
 ### Prerequisites
 
