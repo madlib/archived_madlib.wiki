@@ -14,7 +14,7 @@ Follow steps in [Installation Guide for MADlib]((WIP)-Installation-Guide)
 
 ## Module Anatomy
 
-MADlib source code is organized such that the core logic of a machine learning or statistical module is placed in a common location and the database-port specific code is collected in to a `ports` folder. Since all currently supported databases are based on Postgres, the `postgres` port contains all the port-specific files, with `greenplum` and `hawq` inheriting from it. Before proceeding with this guide, it is recommended that you familiarize with the [[Module anatomy| MADlib Module Anatomy]]. 
+MADlib source code is organized such that the core logic of a machine learning or statistical module is placed in a common location and the database-port specific code is collected in a `ports` folder. Since all currently supported databases are based on Postgres, the `postgres` port contains all the port-specific files, with `greenplum` and `hawq` inheriting from it. Before proceeding with this guide, it is recommended that you familiarize yourself with the [[Module anatomy| MADlib Module Anatomy]]. 
 
 ## Adding A New Module
 
@@ -187,6 +187,8 @@ The SQL functions defined in `avg_var.sql_in` need to be able to locate the actu
 #include "hello_world/avg_var.hpp"
 ```
 
+#### 5. Running the new module
+TBD
 ***
 
 ***
@@ -219,7 +221,7 @@ We add the solver to the `hello_world` module created above. Here are the main s
 
 Compared to the steps presented in the last session, here we do not need to modify the `Modules.yml` file because we are not creating new module. Another difference is that we create an additional `.py_in` python file along with the `.sql_in` file. And that is where most of the iterative logic will be implemented. 
 
-#### Overview
+#### 1. Overview
 
 The overall logic is split into three parts. All the UDF and UDA are defined in `simple_logistic.sql_in`. The `transition`, `merge` and `final` functions are implemented in C++. Those functions together constitute the UDA called `__logregr_simple_step` which takes one step from the current state to decrease the logistic regression objective. And finally in `simple_logistic.py_in` the `plpy` package is used to implement in python a UDF called `logregr_simple_train` which invokes `__logregr_simple_step` iteratively until convergence. 
 
@@ -269,7 +271,7 @@ def logregr_simple_train(
         verbose, **kwargs)
 ```
 
-#### Iterative procedures in `plpy`
+#### 2. Iterative procedures in `plpy`
 
 The iterative logic is implemented using the [PL/Python procedural language](http://www.postgresql.org/docs/9.4/static/plpython.html). In the beginning of `simple_logistic.py_in` we import a Python module called `plpy` which provides several functions to execute database commands. Implementing the iterative logic using `plpy` is simple, as demonstrated below:
 ```python 
@@ -298,3 +300,6 @@ for it in range(0, max_iter):
 - the state is initialized as `None` which is interpreted as `null` value in SQL by `plpy`.
 - a more sophisticated iterative scheme for logistic regression will also involve optimality verification and convergence guarantee procedures which are neglected on purpose here for simplicity.
 - for a production-level implementation of logistic regression, refer to the module `regress`.
+
+#### 3. Running the new iterative module
+TBD
