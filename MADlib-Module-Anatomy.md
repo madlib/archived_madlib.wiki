@@ -16,7 +16,7 @@ Say you want to write a new MADlib module called **NewModule** (code name: **new
 ```
 ./src/
     modules/
-        newmod/              # (REQUIRED) new directory for the module code
+        newmod/              # (optional) new directory for the module code
             newmod.cpp       # (optional) C/C++ code for this module
             newmod.hpp       # (optional) C/C++ header for this module
             ...
