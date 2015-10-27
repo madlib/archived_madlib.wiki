@@ -188,7 +188,25 @@ The SQL functions defined in `avg_var.sql_in` need to be able to locate the actu
 ```
 
 #### 5. Running the new module
-TBD
+To use the new module, for example, we can launch `psql` terminal and apply it to the `patients` dataset, described [here][patients]. The result below shows that  half of the 20 patients have had second heart attacks within 1 year (yes = 1).
+
+```sql
+SELECT madlib.avg_var(second_attack) FROM patients;
+
+    -- ************ --
+    --    Result    --
+    -- ************ --
+    +-------------------+
+    | avg_var           |
+    |-------------------|
+    | [0.5, 0.25, 20.0] |
+    +-------------------+
+-- (average, variance, count) --
+
+```
+
+[patients]: (WIP)-Quick-start-guide-for-users#sample-problem-using-logistic-regression
+
 ***
 
 ***
