@@ -12,8 +12,9 @@ This guide explains all the elements needed to successfully develop and plug in 
 
 Follow steps in [Installation Guide for MADlib]((WIP)-Installation-Guide)
 
-## Module Anatomy Explained
-**(WIP)**
+## Module Anatomy
+
+MADlib source code is organized such that the core logic of a machine learning or statistical module is placed in a common location and the database-port specific code is collected in to a `ports` folder. Since all currently supported databases are based on Postgres, the `postgres` port contains all the port-specific files, with `greenplum` and `hawq` inheriting from it. Before proceeding with this guide, it is recommended that you familiarize with the [[Module anatomy| MADlib Module Anatomy]]. 
 
 ## Adding A New Module
 
