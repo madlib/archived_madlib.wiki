@@ -217,11 +217,11 @@ SELECT madlib.avg_var(second_attack) FROM patients;
 In this session we demonstrate a slightly more complicated example which requires invoking a UDA iteratively. Such cases can often be found in many machine learning modules where the underlying optimization algorithm take iterative steps towards the optimum of the objective. In this example we 
 implement a simple logistic regression solver as an iterative UDF. Particularly, the user will be able to type the following command in `psql` to train a logistic regression classifier:
 ```sql
-SELECT madlib.logregr_simple_train('patients','out', 'second_attack', 'ARRAY[1, treatment, trait_anxiety]')
+SELECT madlib.logregr_simple_train('patients','logreg_mdl', 'second_attack', 'ARRAY[1, treatment, trait_anxiety]')
 ```
 and to see the results:
 ```sql
-SELECT * FROM out
+SELECT * FROM logreg_mdl
 ```
 Here the data is stored in a SQL TABLE called `patients`. The target for logistic regression is the column `second_attach` and the features are columns `treatment` and `trait_anxiety`. The `1` entry in the `ARRAY` denotes an additional bias term in the model.
 
@@ -320,4 +320,22 @@ for it in range(0, max_iter):
 - for a production-level implementation of logistic regression, refer to the module `regress`.
 
 #### 3. Running the new iterative module
-TBD
+The example below demonstrates the usage of `madlib.logregr_simple_train` on the `patients` table. The trained classification model is stored in the table called `logreg_mdl` and can be viewed using standard SQL query.
+
+```sql
+SELECT madlib.logregr_simple_train( 
+    'patients',                                 -- source table
+    'logreg_mdl',                               -- output table
+    'second_attack',                            -- labels
+    'ARRAY[1, treatment, trait_anxiety]');      -- features
+SELECT * FROM logreg_mdl;
+
+-- ************ --
+--    Result    --
+-- ************ --
++--------------------------------------------------+------------------+
+| coef                                             |   log_likelihood |
+|--------------------------------------------------+------------------|
+| [-6.27176619714, -0.84168872422, 0.116267554551] |         -9.42379 |
++--------------------------------------------------+------------------+
+```
