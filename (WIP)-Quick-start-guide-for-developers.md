@@ -204,14 +204,11 @@ SELECT madlib.avg_var(second_attack) FROM patients;
 -- (average, variance, count) --
 
 ```
+***
+The files for above exercise can be found in the [examples](https://github.com/madlib/madlib/tree/master/examples/hello_world/non-iterative) folder of the source code. 
+***
 
 [patients]: (WIP)-Quick-start-guide-for-users#sample-problem-using-logistic-regression
-
-***
-
-***
-
-
 ## Adding An Iterative UDF
 
 In this session we demonstrate a slightly more complicated example which requires invoking a UDA iteratively. Such cases can often be found in many machine learning modules where the underlying optimization algorithm take iterative steps towards the optimum of the objective. In this example we 
@@ -339,3 +336,6 @@ SELECT * FROM logreg_mdl;
 | [-6.27176619714, -0.84168872422, 0.116267554551] |         -9.42379 |
 +--------------------------------------------------+------------------+
 ```
+***
+The files for above exercise can be found in the [examples](https://github.com/madlib/madlib/tree/master/examples/hello_world/iterative) folder of the source code. 
+***
