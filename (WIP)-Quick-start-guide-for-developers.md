@@ -3,6 +3,8 @@ Quick Start Guide for Developers
 
 This guide explains all the elements needed to successfully develop and plug in a new MADlib module. 
 
+The files for the exercises can be found in the [hello world](https://github.com/madlib/madlib/tree/master/examples/hello_world) folder of the source code. 
+
 1. [Install MADlib]((WIP)-Quick-start-guide-for-developers#installation)
 2. [Module Anatomy Explained]((WIP)-Quick-start-guide-for-developers#module-anatomy)
 3. [Adding A New Module]((WIP)-Quick-start-guide-for-developers#adding-a-new-module)
