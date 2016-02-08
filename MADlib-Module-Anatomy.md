@@ -33,7 +33,7 @@ Say you want to write a new MADlib module called **NewModule** (code name: **new
 
 ### 2. Module files explained:
 
-- **newmod.sql_in** - SQL file which creates database objects for this method. This is the only required code file, because there could me a module/method written completely in SQL. There would be no need for Python or C/C++ code in such case.
+- **newmod.sql_in** - SQL file which creates database objects for this method. This is the only required code file, because there could be a module/method written completely in SQL. There would be no need for Python or C/C++ code in such case.
 This file is preprocessed with m4 during installation phase and currently uses the following meta variables:
   * MADLIB_SCHEMA - will be replaced with the target schema name
   * PLPYTHON_LIBDIR - used inside PL/Python routines (UDFs) and will be replaced with a path to a directory with the Python module of each method 
