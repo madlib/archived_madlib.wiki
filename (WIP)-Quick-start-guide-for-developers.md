@@ -3,7 +3,7 @@ Quick Start Guide for Developers
 
 This guide explains all the elements needed to successfully develop and plug in a new MADlib module. 
 
-The files for the examples can be found in the [hello world](https://github.com/madlib/madlib/tree/master/examples/hello_world) folder of the source code. 
+The files for the examples can be found in the [hello world](https://github.com/madlib/madlib/tree/placeholder/examples/hello_world) folder of the source code. 
 
 1. [Install MADlib]((WIP)-Quick-start-guide-for-developers#installation)
 2. [Module Anatomy Explained]((WIP)-Quick-start-guide-for-developers#module-anatomy)
@@ -339,5 +339,5 @@ SELECT * FROM logreg_mdl;
 +--------------------------------------------------+------------------+
 ```
 ***
-The files for above exercise can be found in the [examples](https://github.com/madlib/madlib/tree/master/examples/hello_world/iterative) folder of the source code. 
+The files for above exercise can be found in the [examples](https://github.com/madlib/madlib/tree/placeholder/examples/hello_world/iterative) folder of the source code. 
 ***
