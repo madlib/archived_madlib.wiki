@@ -88,7 +88,7 @@ Follow the single-node installation, except in step 2 run the following steps in
 
       gpssh -f seg_host_file << EOF
          cd "$(pwd)"
-         yum install madlib-X.Y-Linux.rpm --nogpgcheck
+         yum -y install madlib-X.Y-Linux.rpm --nogpgcheck
       EOF
 
 
